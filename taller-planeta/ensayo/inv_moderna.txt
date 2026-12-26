@@ -1,0 +1,138 @@
+/Modular Building Kit - Modern City (Folder)
+/Modular Building Kit - Modern City/PrefabBuildings (Folder)
+Modular Building Kit - Modern City/PrefabBuildings/B | Model 216 p 0 s | 34.3 x 93.5 x 56.8
+Modular Building Kit - Modern City/PrefabBuildings/A | Model 225 p 0 s | 34.3 x 93.5 x 49.3
+Modular Building Kit - Modern City/PrefabBuildings/C | Model 151 p 0 s | 54.8 x 69.1 x 69.7
+Modular Building Kit - Modern City/PrefabBuildings/I | Model 456 p 0 s | 109.0 x 163.5 x 84.4
+Modular Building Kit - Modern City/PrefabBuildings/F | Model 210 p 0 s | 50.0 x 93.5 x 57.6
+Modular Building Kit - Modern City/PrefabBuildings/J | Model 295 p 0 s | 53.1 x 182.6 x 119.4
+Modular Building Kit - Modern City/PrefabBuildings/K | Model 280 p 0 s | 87.3 x 246.7 x 57.1
+Modular Building Kit - Modern City/PrefabBuildings/G | Model 109 p 0 s | 39.3 x 104.2 x 44.1
+Modular Building Kit - Modern City/PrefabBuildings/H | Model 379 p 8 s | 88.2 x 209.4 x 60.7
+Modular Building Kit - Modern City/PrefabBuildings/E | Model 222 p 0 s | 64.3 x 85.8 x 63.8
+Modular Building Kit - Modern City/PrefabBuildings/Model | Model 507 p 0 s | 35.0 x 77.5 x 32.3
+/Modular Building Kit - Modern City/Modular Building Kit (Folder)
+/Modular Building Kit - Modern City/Modular Building Kit/Modular Building Kit (Folder)
+/Modular Building Kit - Modern City/Modular Building Kit/Modular Building Kit/BLDG_C (Folder)
+Modular Building Kit - Modern City/Modular Building Kit/Modular Building Kit/BLDG_C/Bldg_C_Bot_15_Door_a | Model 6 p 0 s | 1.4 x 15.0 x 15.0
+Modular Building Kit - Modern City/Modular Building Kit/Modular Building Kit/BLDG_C/Bldg_C_Bot_15_Window_a | Model 4 p 0 s | 1.4 x 15.0 x 15.0
+Modular Building Kit - Modern City/Modular Building Kit/Modular Building Kit/BLDG_C/Bldg_C_Bot_7 | Model 4 p 0 s | 1.4 x 15.0 x 7.5
+Modular Building Kit - Modern City/Modular Building Kit/Modular Building Kit/BLDG_C/Bldg_C_Bot_c90o_Window_a | Model 4 p 0 s | 7.9 x 15.0 x 7.9
+Modular Building Kit - Modern City/Modular Building Kit/Modular Building Kit/BLDG_C/Bldg_C_Cap_30_Straight_a | Model 1 p 0 s | 1.4 x 2.5 x 30.0
+Modular Building Kit - Modern City/Modular Building Kit/Modular Building Kit/BLDG_C/Bldg_C_Cap_7.5_Straight_a | Model 1 p 0 s | 1.4 x 2.5 x 7.5
+Modular Building Kit - Modern City/Modular Building Kit/Modular Building Kit/BLDG_C/Bldg_C_Cap_c90o_a | Model 1 p 0 s | 7.9 x 2.5 x 7.9
+Modular Building Kit - Modern City/Modular Building Kit/Modular Building Kit/BLDG_C/Bldg_C_Top_30_WallShort_a | Model 3 p 0 s | 1.0 x 15.0 x 30.0
+Modular Building Kit - Modern City/Modular Building Kit/Modular Building Kit/BLDG_C/Bldg_C_Top_30_Wall_a | Model 3 p 0 s | 1.0 x 45.0 x 30.0
+Modular Building Kit - Modern City/Modular Building Kit/Modular Building Kit/BLDG_C/Bldg_C_Top_7.5_WallShort_a | Model 3 p 0 s | 1.0 x 15.0 x 7.5
+Modular Building Kit - Modern City/Modular Building Kit/Modular Building Kit/BLDG_C/Bldg_C_Top_7.5_Window_a | Model 3 p 0 s | 1.0 x 45.0 x 7.5
+Modular Building Kit - Modern City/Modular Building Kit/Modular Building Kit/BLDG_C/Bldg_C_Top_c90oShort_a | Model 3 p 0 s | 7.5 x 15.0 x 7.5
+Modular Building Kit - Modern City/Modular Building Kit/Modular Building Kit/BLDG_C/Bldg_C_Top_c90o_Window_a | Model 3 p 0 s | 7.5 x 45.0 x 7.5
+/Modular Building Kit - Modern City/Modular Building Kit/Modular Building Kit/BLDG_B (Folder)
+Modular Building Kit - Modern City/Modular Building Kit/Modular Building Kit/BLDG_B/Bldg_B_Bot_15_Door_b | Model 6 p 0 s | 3.9 x 15.0 x 15.0
+Modular Building Kit - Modern City/Modular Building Kit/Modular Building Kit/BLDG_B/Bldg_B_Bot_15_Window_a | Model 4 p 0 s | 1.4 x 15.0 x 15.0
+Modular Building Kit - Modern City/Modular Building Kit/Modular Building Kit/BLDG_B/Bldg_B_Bot_7 | Model 4 p 0 s | 1.4 x 15.0 x 7.5
+Modular Building Kit - Modern City/Modular Building Kit/Modular Building Kit/BLDG_B/Bldg_B_Bot_c90o_Window_a | Model 4 p 0 s | 7.9 x 15.0 x 7.9
+Modular Building Kit - Modern City/Modular Building Kit/Modular Building Kit/BLDG_B/Bldg_B_Cap_30_Straight_a | Model 1 p 0 s | 2.8 x 3.0 x 30.0
+Modular Building Kit - Modern City/Modular Building Kit/Modular Building Kit/BLDG_B/Bldg_B_Cap_7.5_Straight_a | Model 1 p 0 s | 2.8 x 3.0 x 7.5
+Modular Building Kit - Modern City/Modular Building Kit/Modular Building Kit/BLDG_B/Bldg_B_Cap_c90o_a | Model 1 p 0 s | 9.3 x 3.0 x 9.3
+Modular Building Kit - Modern City/Modular Building Kit/Modular Building Kit/BLDG_B/Bldg_B_Top_30_WallShort_a | Model 5 p 0 s | 1.4 x 15.0 x 30.0
+Modular Building Kit - Modern City/Modular Building Kit/Modular Building Kit/BLDG_B/Bldg_B_Top_30_Wall_a | Model 5 p 0 s | 1.4 x 45.0 x 30.0
+Modular Building Kit - Modern City/Modular Building Kit/Modular Building Kit/BLDG_B/Bldg_B_Top_7.5_WallShort_a | Model 5 p 0 s | 1.4 x 15.0 x 7.5
+Modular Building Kit - Modern City/Modular Building Kit/Modular Building Kit/BLDG_B/Bldg_B_Top_7.5_Window_a | Model 5 p 0 s | 1.4 x 45.0 x 7.5
+Modular Building Kit - Modern City/Modular Building Kit/Modular Building Kit/BLDG_B/Bldg_B_Top_c90oShort_a | Model 5 p 0 s | 8.1 x 15.0 x 8.1
+Modular Building Kit - Modern City/Modular Building Kit/Modular Building Kit/BLDG_B/Bldg_B_Top_c90o_Window_a | Model 5 p 0 s | 8.1 x 45.0 x 8.1
+Modular Building Kit - Modern City/Modular Building Kit/Modular Building Kit/BLDG_B/Bldg_B_Bot_15_Door_a | Model 6 p 0 s | 1.4 x 15.0 x 15.0
+/Modular Building Kit - Modern City/Modular Building Kit/Modular Building Kit/BLDG_D (Folder)
+Modular Building Kit - Modern City/Modular Building Kit/Modular Building Kit/BLDG_D/Bldg_D_Bot_15_Door_a | Model 7 p 0 s | 1.6 x 15.0 x 15.0
+Modular Building Kit - Modern City/Modular Building Kit/Modular Building Kit/BLDG_D/Bldg_D_Bot_15_Window_a | Model 5 p 0 s | 1.4 x 15.0 x 15.0
+Modular Building Kit - Modern City/Modular Building Kit/Modular Building Kit/BLDG_D/Bldg_D_Bot_7 | Model 5 p 0 s | 1.4 x 15.0 x 7.5
+Modular Building Kit - Modern City/Modular Building Kit/Modular Building Kit/BLDG_D/Bldg_D_Bot_c90o_Window_a | Model 5 p 0 s | 7.9 x 15.0 x 7.9
+Modular Building Kit - Modern City/Modular Building Kit/Modular Building Kit/BLDG_D/Bldg_D_Cap_30_Straight_a | Model 1 p 0 s | 3.1 x 3.5 x 30.0
+Modular Building Kit - Modern City/Modular Building Kit/Modular Building Kit/BLDG_D/Bldg_D_Cap_7.5_Straight_a | Model 1 p 0 s | 3.1 x 3.5 x 7.5
+Modular Building Kit - Modern City/Modular Building Kit/Modular Building Kit/BLDG_D/Bldg_D_Cap_c90o_a | Model 1 p 0 s | 9.6 x 3.5 x 9.6
+Modular Building Kit - Modern City/Modular Building Kit/Modular Building Kit/BLDG_D/Bldg_D_Top_30_WallShort_a | Model 4 p 0 s | 1.6 x 15.0 x 30.0
+Modular Building Kit - Modern City/Modular Building Kit/Modular Building Kit/BLDG_D/Bldg_D_Top_30_Wall_a | Model 4 p 0 s | 1.6 x 45.0 x 30.0
+Modular Building Kit - Modern City/Modular Building Kit/Modular Building Kit/BLDG_D/Bldg_D_Top_7.5_WallShort_a | Model 4 p 0 s | 1.6 x 15.0 x 7.5
+Modular Building Kit - Modern City/Modular Building Kit/Modular Building Kit/BLDG_D/Bldg_D_Top_7.5_Window_a | Model 4 p 0 s | 1.6 x 45.0 x 7.5
+Modular Building Kit - Modern City/Modular Building Kit/Modular Building Kit/BLDG_D/Bldg_D_Top_c90oShort_a | Model 4 p 0 s | 8.1 x 15.0 x 8.1
+Modular Building Kit - Modern City/Modular Building Kit/Modular Building Kit/BLDG_D/Bldg_D_Top_c90o_Window_a | Model 4 p 0 s | 8.1 x 45.0 x 8.1
+/Modular Building Kit - Modern City/Modular Building Kit/Modular Building Kit/BLDG_A (Folder)
+Modular Building Kit - Modern City/Modular Building Kit/Modular Building Kit/BLDG_A/Bldg_A_Top_7.5_WallShort_a | Model 4 p 0 s | 1.8 x 15.0 x 7.5
+Modular Building Kit - Modern City/Modular Building Kit/Modular Building Kit/BLDG_A/Bldg_A_Top_7.5_Window_a | Model 4 p 0 s | 1.8 x 45.0 x 7.5
+Modular Building Kit - Modern City/Modular Building Kit/Modular Building Kit/BLDG_A/Bldg_A_Top_c90o_WallShort_a | Model 4 p 0 s | 8.3 x 15.0 x 8.3
+Modular Building Kit - Modern City/Modular Building Kit/Modular Building Kit/BLDG_A/Bldg_A_Top_c90o_Window_a | Model 4 p 0 s | 8.3 x 45.0 x 8.3
+Modular Building Kit - Modern City/Modular Building Kit/Modular Building Kit/BLDG_A/Bldg_A_Bot_15_Window_a | Model 5 p 0 s | 1.8 x 15.0 x 15.0
+Modular Building Kit - Modern City/Modular Building Kit/Modular Building Kit/BLDG_A/Bldg_A_Bot_7.5_Window_a | Model 5 p 0 s | 1.8 x 15.0 x 7.5
+Modular Building Kit - Modern City/Modular Building Kit/Modular Building Kit/BLDG_A/Bldg_A_Bot_c90o_Window_a | Model 5 p 0 s | 8.3 x 15.0 x 8.3
+Modular Building Kit - Modern City/Modular Building Kit/Modular Building Kit/BLDG_A/Bldg_A_Cap_30_Straight_a | Model 1 p 0 s | 2.1 x 2.5 x 30.0
+Modular Building Kit - Modern City/Modular Building Kit/Modular Building Kit/BLDG_A/Bldg_A_Cap_7.5_Straight_a | Model 1 p 0 s | 2.1 x 2.5 x 7.5
+Modular Building Kit - Modern City/Modular Building Kit/Modular Building Kit/BLDG_A/Bldg_A_Cap_c90o_a | Model 1 p 0 s | 8.6 x 2.5 x 8.6
+Modular Building Kit - Modern City/Modular Building Kit/Modular Building Kit/BLDG_A/Bldg_A_Top_30_WallShort_a | Model 4 p 0 s | 1.8 x 15.0 x 30.0
+Modular Building Kit - Modern City/Modular Building Kit/Modular Building Kit/BLDG_A/Bldg_A_Top_30_Wall_a | Model 4 p 0 s | 1.8 x 45.0 x 30.0
+Modular Building Kit - Modern City/Modular Building Kit/Modular Building Kit/BLDG_A/Bldg_A_Bot_15_Door_a | Model 7 p 0 s | 1.4 x 15.0 x 15.0
+/Modular Building Kit - Modern City/Modular Building Kit/Modular Building Kit/BLDG_E (Folder)
+Modular Building Kit - Modern City/Modular Building Kit/Modular Building Kit/BLDG_E/Bldg_E_Cap_7.5_Straight_a | Model 1 p 0 s | 4.9 x 5.2 x 7.5
+Modular Building Kit - Modern City/Modular Building Kit/Modular Building Kit/BLDG_E/Bldg_E_Cap_30_Straight_a | Model 1 p 0 s | 4.9 x 5.2 x 30.0
+Modular Building Kit - Modern City/Modular Building Kit/Modular Building Kit/BLDG_E/Bldg_E_Bot_7.5_Wall_a | Model 2 p 0 s | 1.4 x 15.0 x 7.5
+Modular Building Kit - Modern City/Modular Building Kit/Modular Building Kit/BLDG_E/Bldg_E_Bot_15_Wall_a | Model 2 p 0 s | 1.4 x 15.0 x 15.0
+Modular Building Kit - Modern City/Modular Building Kit/Modular Building Kit/BLDG_E/Bldg_E_Bot_15_GarageDoor_a | Model 4 p 0 s | 1.8 x 15.0 x 15.0
+Modular Building Kit - Modern City/Modular Building Kit/Modular Building Kit/BLDG_E/Bldg_E_Top_30_WallShort_a | Model 1 p 0 s | 1.0 x 15.0 x 30.0
+Modular Building Kit - Modern City/Modular Building Kit/Modular Building Kit/BLDG_E/Bldg_E_Top_7.5_WallShort_a | Model 1 p 0 s | 1.0 x 15.0 x 7.5
+Modular Building Kit - Modern City/Modular Building Kit/Modular Building Kit/BLDG_E/Bldg_E_Cap_c90o_a | Model 1 p 0 s | 11.5 x 5.2 x 11.5
+Modular Building Kit - Modern City/Modular Building Kit/Modular Building Kit/BLDG_E/Bldg_E_Bot_c90o_Wall_a | Model 2 p 0 s | 7.9 x 15.0 x 7.9
+Modular Building Kit - Modern City/Modular Building Kit/Modular Building Kit/BLDG_E/Bldg_E_Top_Corner_Short_a_wall | MeshPart 1 p 0 s | 7.5 x 15.0 x 7.5
+Modular Building Kit - Modern City/Modular Building Kit/Modular Building Kit/BLDG_E/Bldg_E_Top_30_Wall_a | Model 1 p 0 s | 1.0 x 45.0 x 30.0
+Modular Building Kit - Modern City/Modular Building Kit/Modular Building Kit/BLDG_E/Bldg_E_Top_7.5_Wall_a | Model 1 p 0 s | 1.0 x 45.0 x 7.5
+Modular Building Kit - Modern City/Modular Building Kit/Modular Building Kit/BLDG_E/Bldg_E_Top_Corner_Tall_a_wall | MeshPart 1 p 0 s | 7.5 x 45.0 x 7.5
+/Modular Building Kit - Modern City/Modular Building Kit/Materials (Folder)
+/Modular Building Kit - Modern City/Modular Building Kit/Materials/SurfaceAppearance (Folder)
+Modular Building Kit - Modern City/Modular Building Kit/Materials/SurfaceAppearance/Concrete_Trim_GEO | MeshPart 1 p 0 s | 9.1 x 4.1 x 4.1
+Modular Building Kit - Modern City/Modular Building Kit/Materials/SurfaceAppearance/Concrete_Trim_Painted_GEO | MeshPart 1 p 0 s | 9.1 x 4.1 x 4.1
+Modular Building Kit - Modern City/Modular Building Kit/Materials/SurfaceAppearance/Metal_Trim_City_A_GEO | MeshPart 1 p 0 s | 9.1 x 4.1 x 4.1
+Modular Building Kit - Modern City/Modular Building Kit/Materials/SurfaceAppearance/Plaster_A_GEO | MeshPart 1 p 0 s | 9.1 x 4.1 x 4.1
+Modular Building Kit - Modern City/Modular Building Kit/Materials/SurfaceAppearance/Sidewalk_A_GEO | MeshPart 1 p 0 s | 9.1 x 4.1 x 4.1
+Modular Building Kit - Modern City/Modular Building Kit/Materials/SurfaceAppearance/Wood_Trim_A_GEO | MeshPart 1 p 0 s | 9.1 x 4.1 x 4.1
+Modular Building Kit - Modern City/Modular Building Kit/Materials/SurfaceAppearance/Metal_Trim_City_A_GEO | MeshPart 1 p 0 s | 9.1 x 4.1 x 4.1
+/Modular Building Kit - Modern City/Modular Building Kit/Materials/Decals/Overlay Textures (Folder)
+Modular Building Kit - Modern City/Modular Building Kit/Materials/Decals/Overlay Textures/Decal_BrickPaint | MeshPart 1 p 0 s | 8.3 x 0.0 x 8.3
+Modular Building Kit - Modern City/Modular Building Kit/Materials/Decals/Overlay Textures/Grunge_Patina | Part 1 p 0 s | 0.0 x 16.5 x 16.5
+Modular Building Kit - Modern City/Modular Building Kit/Materials/Decals/Overlay Textures/Decal_Drip | Part 1 p 0 s | 8.3 x 0.0 x 8.3
+Modular Building Kit - Modern City/Modular Building Kit/Materials/Decals/Overlay Textures/Decal_Gradient | Part 1 p 0 s | 18.3 x 0.0 x 1.9
+/Modular Building Kit - Modern City/Modular Building Kit/Building Addons (Folder)
+Modular Building Kit - Modern City/Modular Building Kit/Building Addons/Bldg_A_Addon_15_windowDeco_c | Model 1 p 0 s | 3.0 x 4.4 x 11.1
+Modular Building Kit - Modern City/Modular Building Kit/Building Addons/Bldg_A_Addon_7.5_windowDeco_c | Model 1 p 0 s | 3.0 x 4.4 x 6.5
+Modular Building Kit - Modern City/Modular Building Kit/Building Addons/Bldg_A_Addon_7.5_windowDeco_b | Model 1 p 0 s | 3.0 x 3.3 x 6.5
+Modular Building Kit - Modern City/Modular Building Kit/Building Addons/Bldg_A_Addon_15_windowDeco_a | Model 1 p 0 s | 1.8 x 2.9 x 11.1
+Modular Building Kit - Modern City/Modular Building Kit/Building Addons/Bldg_A_Addon_7.5_windowDeco_a | Model 1 p 0 s | 1.8 x 2.9 x 6.5
+Modular Building Kit - Modern City/Modular Building Kit/Building Addons/Bldg_A_Addon_15_windowDeco_b | Model 1 p 0 s | 3.0 x 3.3 x 11.3
+Modular Building Kit - Modern City/Modular Building Kit/Building Addons/Bldg_Addon_FireEscape_Upper_a | Model 1 p 0 s | 5.4 x 20.8 x 15.0
+Modular Building Kit - Modern City/Modular Building Kit/Building Addons/Bldg_Addon_FireEscape_Lower_a | Model 1 p 0 s | 7.1 x 25.1 x 15.0
+Modular Building Kit - Modern City/Modular Building Kit/Building Addons/Bldg_Addon_Billboard_A | Model 2 p 0 s | 30.0 x 21.8 x 11.4
+Modular Building Kit - Modern City/Modular Building Kit/Building Addons/Bldg_Addon_RooftopUnit_A | MeshPart 1 p 0 s | 9.3 x 7.6 x 13.8
+Modular Building Kit - Modern City/Modular Building Kit/Building Addons/Bldg_Addon_WindowUnit_A | MeshPart 1 p 0 s | 3.0 x 2.8 x 5.4
+Modular Building Kit - Modern City/Modular Building Kit/Building Addons/Bldg_A_Addon_15_Stairs_A | Model 1 p 0 s | 15.0 x 8.9 x 12.5
+Modular Building Kit - Modern City/Modular Building Kit/Building Addons/Bldg_Addon_Balcony_A | Model 2 p 0 s | 4.1 x 15.0 x 30.0
+Modular Building Kit - Modern City/Modular Building Kit/Building Addons/Bldg_A_Addon_15_Awning_A | Model 2 p 0 s | 2.5 x 3.9 x 15.1
+Modular Building Kit - Modern City/Modular Building Kit/Building Addons/Bldg_A_Addon_15_Awning_b | Model 2 p 0 s | 5.5 x 3.4 x 15.0
+Modular Building Kit - Modern City/Modular Building Kit/Building Addons/Bldg_A_Addon_15_Awning_c | Model 2 p 0 s | 2.0 x 3.5 x 15.1
+/Modular Building Kit - Modern City/Modular Building Kit/Set Dressing (Folder)
+/Modular Building Kit - Modern City/Modular Building Kit/Set Dressing/Building Set Dressing (Folder)
+Modular Building Kit - Modern City/Modular Building Kit/Set Dressing/Building Set Dressing/Hook | Model 1 p 0 s | 0.2 x 2.2 x 2.6
+Modular Building Kit - Modern City/Modular Building Kit/Set Dressing/Building Set Dressing/HangingMarigolds | Model 10 p 0 s | 2.9 x 5.1 x 2.7
+Modular Building Kit - Modern City/Modular Building Kit/Set Dressing/Building Set Dressing/PottedPlant_A | Model 4 p 0 s | 4.0 x 4.8 x 4.9
+Modular Building Kit - Modern City/Modular Building Kit/Set Dressing/Building Set Dressing/PottedPlant_B | Model 3 p 0 s | 3.8 x 4.9 x 3.7
+Modular Building Kit - Modern City/Modular Building Kit/Set Dressing/Building Set Dressing/PottedPlant_RubberPlant | Model 3 p 0 s | 2.8 x 6.5 x 2.8
+Modular Building Kit - Modern City/Modular Building Kit/Set Dressing/Building Set Dressing/Potted_Floral_Ivy_A | Model 4 p 0 s | 5.6 x 8.4 x 2.5
+Modular Building Kit - Modern City/Modular Building Kit/Set Dressing/Building Set Dressing/Potted_Ivy_A | Model 4 p 0 s | 8.3 x 14.2 x 3.5
+Modular Building Kit - Modern City/Modular Building Kit/Set Dressing/Building Set Dressing/Potted_Planter_A | Model 4 p 0 s | 1.1 x 1.9 x 1.1
+Modular Building Kit - Modern City/Modular Building Kit/Set Dressing/Building Set Dressing/Potted_Planter_B | Model 3 p 0 s | 0.8 x 1.2 x 0.8
+Modular Building Kit - Modern City/Modular Building Kit/Set Dressing/Building Set Dressing/Potted_Planter_C | Model 3 p 0 s | 0.8 x 1.5 x 0.8
+Modular Building Kit - Modern City/Modular Building Kit/Set Dressing/Building Set Dressing/Potted_Planter_D | Model 3 p 0 s | 0.6 x 1.1 x 0.6
+Modular Building Kit - Modern City/Modular Building Kit/Set Dressing/Building Set Dressing/Potted_Planter_E | Model 3 p 0 s | 0.8 x 1.1 x 0.8
+Modular Building Kit - Modern City/Modular Building Kit/Set Dressing/Building Set Dressing/Potted_Planter_F | Model 3 p 0 s | 0.5 x 0.6 x 0.5
+Modular Building Kit - Modern City/Modular Building Kit/Set Dressing/Building Set Dressing/Produce_Box | Model 1 p 0 s | 1.1 x 0.6 x 1.8
+Modular Building Kit - Modern City/Modular Building Kit/Set Dressing/Building Set Dressing/SolariumPottedPlant_F | Model 4 p 0 s | 9.0 x 12.9 x 8.4
+Modular Building Kit - Modern City/Modular Building Kit/Set Dressing/Building Set Dressing/Metal Shelve | MeshPart 1 p 0 s | 5.6 x 8.3 x 2.3
+Modular Building Kit - Modern City/Modular Building Kit/Set Dressing/Building Set Dressing/SoilABag | MeshPart 2 p 0 s | 2.8 x 0.9 x 2.0
+/Modular Building Kit - Modern City/Information Placards (Folder)
+Modular Building Kit - Modern City/Information Placards/Bldg_Addon_Billboard_A | Model 9 p 0 s | 88.1 x 65.6 x 88.1

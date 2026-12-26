@@ -1,0 +1,155 @@
+/City Road Pack (Folder)
+City Road Pack/Crosswalk_01_B | Model 1 p 0 s | 13.0 x 0.0 x 19.9
+City Road Pack/Manhole_Roblox_01_A | Model 1 p 0 s | 7.5 x 0.0 x 7.5
+City Road Pack/Road_DL_Turn_01_A | Model 4 p 0 s | 120.0 x 1.7 x 120.0
+City Road Pack/Road_DL_Turn_02_A | Model 4 p 0 s | 160.0 x 1.7 x 160.0
+/City Road Pack/Road_Intersection_01_A (Model)
+City Road Pack/Road_Intersection_01_A/Sidewalk_Corner_01_A | MeshPart 1 p 0 s | 20.0 x 0.7 x 20.0
+City Road Pack/Road_Intersection_01_A/Sidewalk_Corner_01_A | MeshPart 1 p 0 s | 20.0 x 0.7 x 20.0
+City Road Pack/Road_Intersection_01_A/Sidewalk_Corner_01_A | MeshPart 1 p 0 s | 20.0 x 0.7 x 20.0
+City Road Pack/Road_Intersection_01_A/Sidewalk_Corner_01_A | MeshPart 1 p 0 s | 20.0 x 0.7 x 20.0
+City Road Pack/Road_Intersection_01_A/Road_01_A | MeshPart 1 p 0 s | 120.0 x 1.0 x 120.0
+/City Road Pack/Road_Intersection_01_A/Crosswalks (Folder)
+City Road Pack/Road_Intersection_01_A/Crosswalks/Crosswalk_01_A | Model 1 p 0 s | 13.3 x 0.0 x 38.4
+City Road Pack/Road_Intersection_01_A/Crosswalks/Crosswalk_01_A | Model 1 p 0 s | 13.3 x 0.0 x 38.4
+City Road Pack/Road_Intersection_01_A/Crosswalks/Crosswalk_01_A | Model 1 p 0 s | 13.3 x 0.0 x 38.4
+City Road Pack/Road_Intersection_01_A/Crosswalks/Crosswalk_01_A | Model 1 p 0 s | 13.3 x 0.0 x 38.4
+City Road Pack/Road_Intersection_01_A/Crosswalks/Crosswalk_01_A | Model 1 p 0 s | 13.3 x 0.0 x 38.4
+City Road Pack/Road_Intersection_01_A/Crosswalks/Crosswalk_01_A | Model 1 p 0 s | 13.3 x 0.0 x 38.4
+City Road Pack/Road_Intersection_01_A/Crosswalks/Crosswalk_01_A | Model 1 p 0 s | 13.3 x 0.0 x 38.4
+City Road Pack/Road_Intersection_01_A/Crosswalks/Crosswalk_01_A | Model 1 p 0 s | 13.3 x 0.0 x 38.4
+/City Road Pack/Road_Intersection_01_A/Traffic_Light_01 (Model)
+City Road Pack/Road_Intersection_01_A/Traffic_Light_01/Backing | MeshPart 1 p 0 s | 1.0 x 4.8 x 18.8
+City Road Pack/Road_Intersection_01_A/Traffic_Light_01/Support | MeshPart 1 p 0 s | 0.4 x 3.8 x 17.3
+City Road Pack/Road_Intersection_01_A/Traffic_Light_01/Frame | MeshPart 1 p 0 s | 6.8 x 22.3 x 36.1
+City Road Pack/Road_Intersection_01_A/Traffic_Light_01/Brackets | MeshPart 1 p 0 s | 1.3 x 1.1 x 17.6
+City Road Pack/Road_Intersection_01_A/Traffic_Light_01/Lights | Model 6 p 0 s | 0.1 x 4.2 x 18.0
+City Road Pack/Road_Intersection_01_A/Traffic_Light_01/BASE | Part 1 p 0 s | 2.0 x 2.0 x 2.0
+City Road Pack/Road_Intersection_01_A/Traffic_Light_01/Signage | Model 2 p 0 s | 4.1 x 2.0 x 4.1
+/City Road Pack/Road_Intersection_01_A/Traffic_Light_01 (Model)
+City Road Pack/Road_Intersection_01_A/Traffic_Light_01/Backing | MeshPart 1 p 0 s | 1.0 x 4.8 x 18.8
+City Road Pack/Road_Intersection_01_A/Traffic_Light_01/Support | MeshPart 1 p 0 s | 0.4 x 3.8 x 17.3
+City Road Pack/Road_Intersection_01_A/Traffic_Light_01/Frame | MeshPart 1 p 0 s | 6.8 x 22.3 x 36.1
+City Road Pack/Road_Intersection_01_A/Traffic_Light_01/Brackets | MeshPart 1 p 0 s | 1.3 x 1.1 x 17.6
+City Road Pack/Road_Intersection_01_A/Traffic_Light_01/Lights | Model 6 p 0 s | 0.1 x 4.2 x 18.0
+City Road Pack/Road_Intersection_01_A/Traffic_Light_01/BASE | Part 1 p 0 s | 2.0 x 2.0 x 2.0
+City Road Pack/Road_Intersection_01_A/Traffic_Light_01/Signage | Model 2 p 0 s | 4.1 x 2.0 x 4.1
+/City Road Pack/Road_Intersection_01_A/Traffic_Light_01 (Model)
+City Road Pack/Road_Intersection_01_A/Traffic_Light_01/Backing | MeshPart 1 p 0 s | 1.0 x 4.8 x 18.8
+City Road Pack/Road_Intersection_01_A/Traffic_Light_01/Support | MeshPart 1 p 0 s | 0.4 x 3.8 x 17.3
+City Road Pack/Road_Intersection_01_A/Traffic_Light_01/Frame | MeshPart 1 p 0 s | 6.8 x 22.3 x 36.1
+City Road Pack/Road_Intersection_01_A/Traffic_Light_01/Brackets | MeshPart 1 p 0 s | 1.3 x 1.1 x 17.6
+City Road Pack/Road_Intersection_01_A/Traffic_Light_01/Lights | Model 6 p 0 s | 0.1 x 4.2 x 18.0
+City Road Pack/Road_Intersection_01_A/Traffic_Light_01/BASE | Part 1 p 0 s | 2.0 x 2.0 x 2.0
+City Road Pack/Road_Intersection_01_A/Traffic_Light_01/Signage | Model 2 p 0 s | 4.1 x 2.0 x 4.1
+/City Road Pack/Road_Intersection_01_A/Traffic_Light_01 (Model)
+City Road Pack/Road_Intersection_01_A/Traffic_Light_01/Backing | MeshPart 1 p 0 s | 1.0 x 4.8 x 18.8
+City Road Pack/Road_Intersection_01_A/Traffic_Light_01/Support | MeshPart 1 p 0 s | 0.4 x 3.8 x 17.3
+City Road Pack/Road_Intersection_01_A/Traffic_Light_01/Frame | MeshPart 1 p 0 s | 6.8 x 22.3 x 36.1
+City Road Pack/Road_Intersection_01_A/Traffic_Light_01/Brackets | MeshPart 1 p 0 s | 1.3 x 1.1 x 17.6
+City Road Pack/Road_Intersection_01_A/Traffic_Light_01/Lights | Model 6 p 0 s | 0.1 x 4.2 x 18.0
+City Road Pack/Road_Intersection_01_A/Traffic_Light_01/BASE | Part 1 p 0 s | 2.0 x 2.0 x 2.0
+City Road Pack/Road_Intersection_01_A/Traffic_Light_01/Signage | Model 2 p 0 s | 4.1 x 2.0 x 4.1
+/City Road Pack/Road_Intersection_02_A (Model)
+City Road Pack/Road_Intersection_02_A/Sidewalk_Corner_01_A | MeshPart 1 p 0 s | 20.0 x 0.7 x 20.0
+City Road Pack/Road_Intersection_02_A/Crosswalk_01_A | MeshPart 1 p 0 s | 13.3 x 0.1 x 38.4
+City Road Pack/Road_Intersection_02_A/Road_01_A | MeshPart 1 p 0 s | 120.0 x 1.0 x 60.0
+City Road Pack/Road_Intersection_02_A/Crosswalk_01_A | MeshPart 1 p 0 s | 13.3 x 0.1 x 38.4
+City Road Pack/Road_Intersection_02_A/Crosswalk_01_A | MeshPart 1 p 0 s | 13.3 x 0.1 x 38.4
+City Road Pack/Road_Intersection_02_A/Crosswalk_01_A | MeshPart 1 p 0 s | 13.3 x 0.1 x 38.4
+City Road Pack/Road_Intersection_02_A/Sidewalk_Corner_01_A | MeshPart 1 p 0 s | 20.0 x 0.7 x 20.0
+/City Road Pack/Road_Intersection_02_A/Traffic_Light_01 (Model)
+City Road Pack/Road_Intersection_02_A/Traffic_Light_01/Backing | MeshPart 1 p 0 s | 1.0 x 4.8 x 18.8
+City Road Pack/Road_Intersection_02_A/Traffic_Light_01/Support | MeshPart 1 p 0 s | 0.4 x 3.8 x 17.3
+City Road Pack/Road_Intersection_02_A/Traffic_Light_01/Frame | MeshPart 1 p 0 s | 6.8 x 22.3 x 36.1
+City Road Pack/Road_Intersection_02_A/Traffic_Light_01/Brackets | MeshPart 1 p 0 s | 1.3 x 1.1 x 17.6
+City Road Pack/Road_Intersection_02_A/Traffic_Light_01/Lights | Model 6 p 0 s | 0.1 x 4.2 x 18.0
+City Road Pack/Road_Intersection_02_A/Traffic_Light_01/BASE | Part 1 p 0 s | 2.0 x 2.0 x 2.0
+City Road Pack/Road_Intersection_02_A/Traffic_Light_01/Signage | Model 2 p 0 s | 4.1 x 2.0 x 4.1
+/City Road Pack/Road_Intersection_02_A/Traffic_Light_01 (Model)
+City Road Pack/Road_Intersection_02_A/Traffic_Light_01/Backing | MeshPart 1 p 0 s | 1.0 x 4.8 x 18.8
+City Road Pack/Road_Intersection_02_A/Traffic_Light_01/Support | MeshPart 1 p 0 s | 0.4 x 3.8 x 17.3
+City Road Pack/Road_Intersection_02_A/Traffic_Light_01/Frame | MeshPart 1 p 0 s | 6.8 x 22.3 x 36.1
+City Road Pack/Road_Intersection_02_A/Traffic_Light_01/Brackets | MeshPart 1 p 0 s | 1.3 x 1.1 x 17.6
+City Road Pack/Road_Intersection_02_A/Traffic_Light_01/Lights | Model 6 p 0 s | 0.1 x 4.2 x 18.0
+City Road Pack/Road_Intersection_02_A/Traffic_Light_01/BASE | Part 1 p 0 s | 2.0 x 2.0 x 2.0
+City Road Pack/Road_Intersection_02_A/Traffic_Light_01/Signage | Model 2 p 0 s | 4.1 x 2.0 x 4.1
+City Road Pack/Road_Intersection_03_A | Model 17 p 1 s | 60.0 x 23.8 x 61.6
+/City Road Pack/Road_Intersection_FourWay_01_A (Model)
+City Road Pack/Road_Intersection_FourWay_01_A/Crosswalk_01_A | MeshPart 1 p 0 s | 13.3 x 0.1 x 38.4
+City Road Pack/Road_Intersection_FourWay_01_A/Crosswalk_01_A | MeshPart 1 p 0 s | 13.3 x 0.1 x 38.4
+City Road Pack/Road_Intersection_FourWay_01_A/Crosswalk_01_A | MeshPart 1 p 0 s | 13.3 x 0.1 x 38.4
+City Road Pack/Road_Intersection_FourWay_01_A/Crosswalk_01_A | MeshPart 1 p 0 s | 13.3 x 0.1 x 38.4
+City Road Pack/Road_Intersection_FourWay_01_A/Sidewalk_Corner_01_A | MeshPart 1 p 0 s | 20.0 x 0.7 x 20.0
+City Road Pack/Road_Intersection_FourWay_01_A/Sidewalk_Corner_01_A | MeshPart 1 p 0 s | 20.0 x 0.7 x 20.0
+City Road Pack/Road_Intersection_FourWay_01_A/Sidewalk_Corner_01_A | MeshPart 1 p 0 s | 20.0 x 0.7 x 20.0
+City Road Pack/Road_Intersection_FourWay_01_A/Sidewalk_Corner_01_A | MeshPart 1 p 0 s | 20.0 x 0.7 x 20.0
+City Road Pack/Road_Intersection_FourWay_01_A/Road_02_A | MeshPart 1 p 0 s | 80.0 x 1.0 x 80.0
+/City Road Pack/Road_Intersection_FourWay_01_A/Traffic_Light_01 (Model)
+City Road Pack/Road_Intersection_FourWay_01_A/Traffic_Light_01/Backing | MeshPart 1 p 0 s | 1.0 x 4.8 x 18.8
+City Road Pack/Road_Intersection_FourWay_01_A/Traffic_Light_01/Support | MeshPart 1 p 0 s | 0.4 x 3.8 x 17.3
+City Road Pack/Road_Intersection_FourWay_01_A/Traffic_Light_01/Frame | MeshPart 1 p 0 s | 6.8 x 22.3 x 36.1
+City Road Pack/Road_Intersection_FourWay_01_A/Traffic_Light_01/Brackets | MeshPart 1 p 0 s | 1.3 x 1.1 x 17.6
+City Road Pack/Road_Intersection_FourWay_01_A/Traffic_Light_01/Lights | Model 6 p 0 s | 0.1 x 4.2 x 18.0
+City Road Pack/Road_Intersection_FourWay_01_A/Traffic_Light_01/BASE | Part 1 p 0 s | 2.0 x 2.0 x 2.0
+City Road Pack/Road_Intersection_FourWay_01_A/Traffic_Light_01/Signage | Model 2 p 0 s | 4.1 x 2.0 x 4.1
+/City Road Pack/Road_Intersection_FourWay_01_A/Traffic_Light_01 (Model)
+City Road Pack/Road_Intersection_FourWay_01_A/Traffic_Light_01/Backing | MeshPart 1 p 0 s | 1.0 x 4.8 x 18.8
+City Road Pack/Road_Intersection_FourWay_01_A/Traffic_Light_01/Support | MeshPart 1 p 0 s | 0.4 x 3.8 x 17.3
+City Road Pack/Road_Intersection_FourWay_01_A/Traffic_Light_01/Frame | MeshPart 1 p 0 s | 6.8 x 22.3 x 36.1
+City Road Pack/Road_Intersection_FourWay_01_A/Traffic_Light_01/Brackets | MeshPart 1 p 0 s | 1.3 x 1.1 x 17.6
+City Road Pack/Road_Intersection_FourWay_01_A/Traffic_Light_01/Lights | Model 6 p 0 s | 0.1 x 4.2 x 18.0
+City Road Pack/Road_Intersection_FourWay_01_A/Traffic_Light_01/BASE | Part 1 p 0 s | 2.0 x 2.0 x 2.0
+City Road Pack/Road_Intersection_FourWay_01_A/Traffic_Light_01/Signage | Model 2 p 0 s | 4.1 x 2.0 x 4.1
+/City Road Pack/Road_Intersection_T_01_A (Model)
+City Road Pack/Road_Intersection_T_01_A/Crosswalk_01_A | MeshPart 1 p 0 s | 13.3 x 0.1 x 38.4
+City Road Pack/Road_Intersection_T_01_A/Crosswalk_01_A | MeshPart 1 p 0 s | 13.3 x 0.1 x 38.4
+City Road Pack/Road_Intersection_T_01_A/Road_02_A | MeshPart 1 p 0 s | 60.0 x 1.0 x 80.0
+City Road Pack/Road_Intersection_T_01_A/Sidewalk_Corner_01_A | MeshPart 1 p 0 s | 20.0 x 0.7 x 20.0
+City Road Pack/Road_Intersection_T_01_A/Sidewalk_Corner_01_A | MeshPart 1 p 0 s | 20.0 x 0.7 x 20.0
+City Road Pack/Road_Intersection_T_01_A/Crosswalk_01_A | MeshPart 1 p 0 s | 13.3 x 0.1 x 38.4
+/City Road Pack/Road_Intersection_T_01_A/Traffic_Light_01 (Model)
+City Road Pack/Road_Intersection_T_01_A/Traffic_Light_01/Backing | MeshPart 1 p 0 s | 1.0 x 4.8 x 18.8
+City Road Pack/Road_Intersection_T_01_A/Traffic_Light_01/Support | MeshPart 1 p 0 s | 0.4 x 3.8 x 17.3
+City Road Pack/Road_Intersection_T_01_A/Traffic_Light_01/Frame | MeshPart 1 p 0 s | 6.8 x 22.3 x 36.1
+City Road Pack/Road_Intersection_T_01_A/Traffic_Light_01/Brackets | MeshPart 1 p 0 s | 1.3 x 1.1 x 17.6
+City Road Pack/Road_Intersection_T_01_A/Traffic_Light_01/Lights | Model 6 p 0 s | 0.1 x 4.2 x 18.0
+City Road Pack/Road_Intersection_T_01_A/Traffic_Light_01/BASE | Part 1 p 0 s | 2.0 x 2.0 x 2.0
+City Road Pack/Road_Intersection_T_01_A/Traffic_Light_01/Signage | Model 2 p 0 s | 4.1 x 2.0 x 4.1
+City Road Pack/Road_Patch_02_A | Model 1 p 0 s | 29.3 x 0.0 x 9.9
+City Road Pack/Road_Patch_03_A | Model 1 p 0 s | 7.9 x 0.1 x 12.9
+City Road Pack/Road_Patch_04_A | Model 1 p 0 s | 9.2 x 0.1 x 12.9
+City Road Pack/Road_Turn_01_A | Model 3 p 0 s | 80.0 x 1.7 x 80.0
+City Road Pack/Road_Turn_02_A | Model 3 p 0 s | 120.0 x 1.7 x 120.0
+City Road Pack/Road_Turn_03_A | Model 3 p 0 s | 160.0 x 1.7 x 160.0
+City Road Pack/Road_Turn_45_01_A | Model 3 p 0 s | 56.6 x 1.2 x 80.0
+City Road Pack/Road_Turn_45_02_A | Model 3 p 0 s | 91.7 x 1.2 x 84.9
+City Road Pack/Road_Turn_45_03_A | Model 4 p 0 s | 120.0 x 1.2 x 84.9
+City Road Pack/RobloxBillboard | Model 2 p 0 s | 129.1 x 89.3 x 47.0
+City Road Pack/StreetWear_01 | Model 1 p 0 s | 35.6 x 0.1 x 16.7
+City Road Pack/StreetWear_02 | Model 1 p 0 s | 25.3 x 0.1 x 25.8
+City Road Pack/StreetWear_03 | Model 1 p 0 s | 20.2 x 0.1 x 23.0
+City Road Pack/StreetWear_04 | Model 1 p 0 s | 15.5 x 0.1 x 11.4
+City Road Pack/Utility_Cover_01 | Model 1 p 0 s | 9.9 x 0.1 x 6.3
+City Road Pack/Utility_Cover_02 | Model 1 p 0 s | 3.3 x 0.1 x 4.7
+City Road Pack/Utility_Cover_03 | Model 1 p 0 s | 2.8 x 0.1 x 3.6
+City Road Pack/Utility_Cover_04 | Model 1 p 0 s | 2.4 x 0.1 x 2.4
+City Road Pack/Utility_Cover_05 | Model 1 p 0 s | 20.1 x 0.0 x 10.1
+City Road Pack/Road_01_A | MeshPart 1 p 0 s | 40.0 x 1.0 x 40.0
+City Road Pack/Road_02_A | MeshPart 1 p 0 s | 40.0 x 1.0 x 40.0
+City Road Pack/Road_03_A | MeshPart 1 p 0 s | 40.0 x 1.0 x 40.0
+City Road Pack/Road_03_B | MeshPart 1 p 0 s | 40.0 x 1.0 x 40.0
+City Road Pack/Road_03_C | MeshPart 1 p 0 s | 40.0 x 1.0 x 40.0
+City Road Pack/Sidewalk_01_A | MeshPart 1 p 0 s | 20.0 x 0.7 x 20.0
+City Road Pack/Sidewalk_01_B | MeshPart 1 p 0 s | 20.0 x 0.7 x 20.0
+City Road Pack/Sidewalk_01_C | MeshPart 1 p 0 s | 20.0 x 0.7 x 20.0
+City Road Pack/Sidewalk_02_A | MeshPart 1 p 0 s | 20.0 x 0.7 x 20.0
+City Road Pack/Sidewalk_02_B | MeshPart 1 p 0 s | 20.0 x 0.7 x 20.0
+City Road Pack/Sidewalk_02_C | MeshPart 1 p 0 s | 20.0 x 0.7 x 20.0
+City Road Pack/Sidewalk_03_A | MeshPart 1 p 0 s | 20.0 x 0.7 x 20.0
+City Road Pack/Sidewalk_03_B | MeshPart 1 p 0 s | 20.0 x 0.7 x 20.0
+City Road Pack/Sidewalk_03_C | MeshPart 1 p 0 s | 20.0 x 0.7 x 20.0
+City Road Pack/Sidewalk_04_A | MeshPart 1 p 0 s | 20.0 x 0.7 x 20.0
+City Road Pack/Sidewalk_04_B | MeshPart 1 p 0 s | 20.0 x 0.7 x 20.0
+City Road Pack/Sidewalk_04_C | MeshPart 1 p 0 s | 20.0 x 0.7 x 20.0
+City Road Pack/Sidewalk_Corner_01_A | MeshPart 1 p 0 s | 20.0 x 0.7 x 20.0

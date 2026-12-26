@@ -1,0 +1,7 @@
+* text=auto
+*.luau text eol=lf
+*.blend binary
+*.rbxl binary
+*.rbxm binary
+*.npz binary
+*.rbxlx -text

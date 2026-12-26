@@ -1,0 +1,11 @@
+planeta/*.npz
+planeta/t/
+planeta/planeta.png
+ensayo/*.jpg
+ensayo/l_*.txt
+__pycache__/
+redondo/fotos/
+redondo/listo.npz
+redondo/duenos.npz
+redondo/duo.json
+duo.json

@@ -1,0 +1,35 @@
+/City Props Pack (Folder)
+City Props Pack/AC_Unit_01_A | Model 1 p 0 s | 12.0 x 6.5 x 7.1
+City Props Pack/Bus_Stop_01_A | Model 2 p 0 s | 7.3 x 14.0 x 22.5
+City Props Pack/Crosswalk_Indicator_01_A | Model 1 p 0 s | 5.3 x 14.1 x 5.1
+City Props Pack/FireHydrant_01_A | Model 1 p 0 s | 1.5 x 3.3 x 1.7
+City Props Pack/FireHydrant_01_B | Model 1 p 0 s | 1.5 x 3.3 x 1.7
+City Props Pack/Garbage_Bin_01 | Model 1 p 0 s | 13.2 x 13.1 x 8.6
+City Props Pack/Kiosk_01_A | Model 1 p 0 s | 5.9 x 10.8 x 2.6
+City Props Pack/Mailbox_01_A | Model 1 p 0 s | 2.7 x 5.4 x 2.5
+City Props Pack/MetalBench_01_A | Model 1 p 0 s | 2.9 x 4.8 x 8.1
+City Props Pack/Newspaper_Stand_01_A | Model 2 p 0 s | 2.5 x 4.7 x 2.7
+City Props Pack/Newspaper_Stand_01_B | Model 2 p 0 s | 2.5 x 4.7 x 2.7
+City Props Pack/Newspaper_Stand_01_C | Model 2 p 0 s | 2.5 x 4.7 x 2.7
+City Props Pack/Newspaper_Stand_01_D | Model 2 p 0 s | 2.5 x 4.7 x 2.7
+City Props Pack/Pedestal_01_A | Model 2 p 0 s | 12.3 x 19.6 x 12.3
+City Props Pack/PlanterBase_01 | Model 10 p 0 s | 3.8 x 3.6 x 3.7
+City Props Pack/Planter_Rectangle_01_A | Model 10 p 0 s | 9.9 x 3.4 x 4.2
+City Props Pack/Planter_Round_01_A | Model 10 p 0 s | 9.7 x 5.4 x 9.7
+City Props Pack/Planter_Round_01_A | Model 6 p 0 s | 3.8 x 3.3 x 3.8
+City Props Pack/Planter_Square_01_A | Model 10 p 0 s | 9.0 x 3.6 x 6.9
+City Props Pack/Powerline_01_A | Model 1 p 0 s | 64.0 x 161.7 x 62.5
+City Props Pack/Railing_01_A | Model 3 p 0 s | 1.1 x 5.7 x 22.9
+City Props Pack/StreeBarrel_01_A | Model 1 p 0 s | 3.4 x 3.8 x 3.4
+City Props Pack/StreetLamp_Small_Var01 | Model 2 p 0 s | 1.1 x 5.0 x 1.1
+City Props Pack/StreetLightPole_01_A | Model 6 p 0 s | 9.9 x 35.3 x 1.8
+City Props Pack/Telephone_Pole_01_A | Model 1 p 0 s | 12.8 x 34.9 x 3.5
+/City Props Pack/Traffic_Light_01 (Model)
+City Props Pack/Traffic_Light_01/Backing | MeshPart 1 p 0 s | 1.0 x 4.8 x 18.8
+City Props Pack/Traffic_Light_01/Support | MeshPart 1 p 0 s | 0.4 x 3.8 x 17.3
+City Props Pack/Traffic_Light_01/Frame | MeshPart 1 p 0 s | 6.8 x 22.3 x 36.1
+City Props Pack/Traffic_Light_01/Brackets | MeshPart 1 p 0 s | 1.3 x 1.1 x 17.6
+City Props Pack/Traffic_Light_01/Lights | Model 6 p 0 s | 0.1 x 4.2 x 18.0
+City Props Pack/Traffic_Light_01/BASE | Part 1 p 0 s | 2.0 x 2.0 x 2.0
+City Props Pack/Traffic_Light_01/Signage | Model 2 p 0 s | 4.1 x 2.0 x 4.1
+City Props Pack/Traffic_Light_02 | Model 7 p 1 s | 5.1 x 22.6 x 3.9

@@ -1,0 +1,258 @@
+/Space Station Interior Props (Folder)
+Space Station Interior Props/Drink_Cart | Model 1 p 0 s | 3.2 x 3.5 x 3.9
+Space Station Interior Props/AC_Unit | Model 1 p 0 s | 2.2 x 3.6 x 4.4
+/Space Station Interior Props/Crates and Boxes (Folder)
+Space Station Interior Props/Crates and Boxes/CargoCrate_Pallete_4x4 | MeshPart 1 p 0 s | 3.7 x 0.5 x 3.6
+Space Station Interior Props/Crates and Boxes/Meshes/IntegratedShop01_BriefCase01 | MeshPart 1 p 0 s | 1.9 x 0.9 x 2.3
+Space Station Interior Props/Crates and Boxes/CargoCrate2x1x4 | Model 1 p 0 s | 2.2 x 1.2 x 3.7
+Space Station Interior Props/Crates and Boxes/CargoCrate4x2x4 | Model 1 p 0 s | 3.7 x 2.2 x 3.7
+Space Station Interior Props/Crates and Boxes/CargoCrate1x1x4 | Model 1 p 0 s | 1.7 x 1.2 x 3.7
+Space Station Interior Props/Crates and Boxes/CargoCrate4x4 | Model 1 p 0 s | 3.7 x 4.5 x 3.7
+Space Station Interior Props/Crates and Boxes/CargoCrate1x2x4 | Model 1 p 0 s | 1.7 x 2.2 x 3.7
+Space Station Interior Props/Crates and Boxes/Cardboard_Box_B | Model 1 p 0 s | 3.1 x 2.3 x 2.4
+Space Station Interior Props/Crates and Boxes/Cardboard_Box_A | Model 1 p 0 s | 1.8 x 1.8 x 1.8
+Space Station Interior Props/Crates and Boxes/Cardboard_Box_C | Model 1 p 0 s | 2.3 x 2.2 x 2.2
+Space Station Interior Props/Crates and Boxes/Cardboard_Box_E | Model 1 p 0 s | 2.9 x 2.5 x 4.5
+Space Station Interior Props/Crates and Boxes/PlasticCrate | Model 1 p 0 s | 3.2 x 1.7 x 2.3
+Space Station Interior Props/Crates and Boxes/Cardboard_Box_D | Model 1 p 0 s | 2.5 x 2.5 x 3.5
+/Space Station Interior Props/Floor_Signs (Folder)
+Space Station Interior Props/Floor_Signs/StandaloneVertTallSign_Notices | Model 2 p 0 s | 2.4 x 9.6 x 1.5
+Space Station Interior Props/Floor_Signs/StandaloneVertShortSign_CheckIn | Model 2 p 0 s | 2.9 x 6.5 x 0.7
+Space Station Interior Props/Floor_Signs/StandaloneVertShortSign_Notices | Model 2 p 0 s | 2.9 x 6.5 x 0.7
+Space Station Interior Props/Floor_Signs/StandaloneVertShortSign_Pods | Model 2 p 0 s | 2.9 x 6.5 x 0.7
+Space Station Interior Props/Floor_Signs/PropupSign | Model 1 p 0 s | 2.4 x 3.1 x 2.3
+Space Station Interior Props/Floor_Signs/RentalDisplay | Model 73 p 6 s | 11.0 x 15.0 x 11.0
+Space Station Interior Props/Floor_Signs/ExtraLargeMountedScreen | Model 4 p 4 s | 8.1 x 3.6 x 0.7
+Space Station Interior Props/Floor_Signs/Meshes/Hologram_Projector | MeshPart 1 p 0 s | 15.3 x 2.9 x 15.3
+Space Station Interior Props/Floor_Signs/Interact_Console_SM | Model 2 p 0 s | 1.4 x 3.5 x 1.1
+/Space Station Interior Props/Seating (Folder)
+/Space Station Interior Props/Seating/Couch_Tripple (Model)
+Space Station Interior Props/Seating/Couch_Tripple/Couch_Arm | MeshPart 2 p 0 s | 0.7 x 2.3 x 4.1
+Space Station Interior Props/Seating/Couch_Tripple/Couch_Seat  | MeshPart 1 p 0 s | 2.6 x 3.2 x 4.2
+Space Station Interior Props/Seating/Couch_Tripple/Couch_Seat  | MeshPart 1 p 0 s | 2.6 x 3.2 x 4.2
+Space Station Interior Props/Seating/Couch_Tripple/Couch_Seat  | MeshPart 1 p 0 s | 2.6 x 3.2 x 4.2
+Space Station Interior Props/Seating/Couch_Tripple/Couch_Arm | MeshPart 2 p 0 s | 0.7 x 2.3 x 4.1
+Space Station Interior Props/Seating/Couch_Tripple/Prox_Sit | Model 2 p 1 s | 2.0 x 0.8 x 2.0
+Space Station Interior Props/Seating/Couch_Tripple/Prox_Sit | Model 2 p 1 s | 2.0 x 0.8 x 2.0
+Space Station Interior Props/Seating/Couch_Tripple/Prox_Sit | Model 2 p 1 s | 2.0 x 0.8 x 2.0
+Space Station Interior Props/Seating/Meshes/CoffeeTables_pPipe1 | MeshPart 1 p 0 s | 6.3 x 1.8 x 2.4
+Space Station Interior Props/Seating/Meshes/CoffeeTables_pPipe2 | MeshPart 1 p 0 s | 2.6 x 2.5 x 1.1
+Space Station Interior Props/Seating/Couch_Single | Model 7 p 1 s | 3.9 x 3.8 x 4.2
+Space Station Interior Props/Seating/Couch_Double | Model 10 p 2 s | 6.6 x 3.8 x 4.2
+/Space Station Interior Props/Seating/Couch_Quad (Model)
+Space Station Interior Props/Seating/Couch_Quad/Couch_Arm | MeshPart 2 p 0 s | 0.7 x 2.3 x 4.1
+Space Station Interior Props/Seating/Couch_Quad/Couch_Seat  | MeshPart 1 p 0 s | 2.6 x 3.2 x 4.2
+Space Station Interior Props/Seating/Couch_Quad/Couch_Seat  | MeshPart 1 p 0 s | 2.6 x 3.2 x 4.2
+Space Station Interior Props/Seating/Couch_Quad/Couch_Seat  | MeshPart 1 p 0 s | 2.6 x 3.2 x 4.2
+Space Station Interior Props/Seating/Couch_Quad/Couch_Arm | MeshPart 2 p 0 s | 0.7 x 2.3 x 4.1
+Space Station Interior Props/Seating/Couch_Quad/Couch_Seat  | MeshPart 1 p 0 s | 2.6 x 3.2 x 4.2
+Space Station Interior Props/Seating/Couch_Quad/Prox_Sit | Model 2 p 1 s | 2.0 x 0.8 x 2.0
+Space Station Interior Props/Seating/Couch_Quad/Prox_Sit | Model 2 p 1 s | 2.0 x 0.8 x 2.0
+Space Station Interior Props/Seating/Couch_Quad/Prox_Sit | Model 2 p 1 s | 2.0 x 0.8 x 2.0
+Space Station Interior Props/Seating/Couch_Quad/Prox_Sit | Model 2 p 1 s | 2.0 x 0.8 x 2.0
+/Space Station Interior Props/Seating/Station_Seating_Quad (Model)
+Space Station Interior Props/Seating/Station_Seating_Quad/Station_Seating_Arm | Model 1 p 0 s | 0.1 x 1.8 x 1.1
+Space Station Interior Props/Seating/Station_Seating_Quad/Station_Seating_Arm | Model 1 p 0 s | 0.1 x 1.8 x 1.1
+Space Station Interior Props/Seating/Station_Seating_Quad/Station_Seating_Arm | Model 1 p 0 s | 0.1 x 1.8 x 1.1
+Space Station Interior Props/Seating/Station_Seating_Quad/Station_Seating_Arm | Model 1 p 0 s | 0.1 x 1.8 x 1.1
+Space Station Interior Props/Seating/Station_Seating_Quad/Station_Seating_Arm | Model 1 p 0 s | 0.1 x 1.8 x 1.1
+Space Station Interior Props/Seating/Station_Seating_Quad/Station_Seating_Legs | Model 1 p 0 s | 0.2 x 3.6 x 2.6
+Space Station Interior Props/Seating/Station_Seating_Quad/Station_Seating_Legs | Model 1 p 0 s | 0.2 x 3.6 x 2.6
+Space Station Interior Props/Seating/Station_Seating_Quad/Station_Seating_Seat | Model 1 p 0 s | 2.1 x 2.8 x 2.5
+Space Station Interior Props/Seating/Station_Seating_Quad/Station_Seating_Seat | Model 1 p 0 s | 2.1 x 2.8 x 2.5
+Space Station Interior Props/Seating/Station_Seating_Quad/Station_Seating_Seat | Model 1 p 0 s | 2.1 x 2.8 x 2.5
+Space Station Interior Props/Seating/Station_Seating_Quad/Station_Seating_Seat | Model 1 p 0 s | 2.1 x 2.8 x 2.5
+Space Station Interior Props/Seating/Station_Seating_Quad/Prox_Sit | Model 2 p 1 s | 2.0 x 0.8 x 2.0
+Space Station Interior Props/Seating/Station_Seating_Quad/Prox_Sit | Model 2 p 1 s | 2.0 x 0.8 x 2.0
+Space Station Interior Props/Seating/Station_Seating_Quad/Prox_Sit | Model 2 p 1 s | 2.0 x 0.8 x 2.0
+Space Station Interior Props/Seating/Station_Seating_Quad/Prox_Sit | Model 2 p 1 s | 2.0 x 0.8 x 2.0
+/Space Station Interior Props/Seating/Station_Seating_Tripple (Model)
+Space Station Interior Props/Seating/Station_Seating_Tripple/Station_Seating_Seat | Model 1 p 0 s | 2.1 x 2.8 x 2.5
+Space Station Interior Props/Seating/Station_Seating_Tripple/Station_Seating_Arm | Model 1 p 0 s | 0.1 x 1.8 x 1.1
+Space Station Interior Props/Seating/Station_Seating_Tripple/Station_Seating_Legs | Model 1 p 0 s | 0.2 x 3.6 x 2.6
+Space Station Interior Props/Seating/Station_Seating_Tripple/Station_Seating_Arm | Model 1 p 0 s | 0.1 x 1.8 x 1.1
+Space Station Interior Props/Seating/Station_Seating_Tripple/Station_Seating_Arm | Model 1 p 0 s | 0.1 x 1.8 x 1.1
+Space Station Interior Props/Seating/Station_Seating_Tripple/Station_Seating_Arm | Model 1 p 0 s | 0.1 x 1.8 x 1.1
+Space Station Interior Props/Seating/Station_Seating_Tripple/Station_Seating_Legs | Model 1 p 0 s | 0.2 x 3.6 x 2.6
+Space Station Interior Props/Seating/Station_Seating_Tripple/Station_Seating_Seat | Model 1 p 0 s | 2.1 x 2.8 x 2.5
+Space Station Interior Props/Seating/Station_Seating_Tripple/Station_Seating_Seat | Model 1 p 0 s | 2.1 x 2.8 x 2.5
+Space Station Interior Props/Seating/Station_Seating_Tripple/Prox_Sit | Model 2 p 1 s | 2.0 x 0.8 x 2.0
+Space Station Interior Props/Seating/Station_Seating_Tripple/Prox_Sit | Model 2 p 1 s | 2.0 x 0.8 x 2.0
+Space Station Interior Props/Seating/Station_Seating_Tripple/Prox_Sit | Model 2 p 1 s | 2.0 x 0.8 x 2.0
+Space Station Interior Props/Seating/Station_Seating_Single | Model 7 p 1 s | 2.2 x 3.7 x 2.8
+/Space Station Interior Props/Seating/Station_Seating_Double (Model)
+Space Station Interior Props/Seating/Station_Seating_Double/Station_Seating_Arm | Model 1 p 0 s | 0.1 x 1.8 x 1.1
+Space Station Interior Props/Seating/Station_Seating_Double/Station_Seating_Arm | Model 1 p 0 s | 0.1 x 1.8 x 1.1
+Space Station Interior Props/Seating/Station_Seating_Double/Station_Seating_Arm | Model 1 p 0 s | 0.1 x 1.8 x 1.1
+Space Station Interior Props/Seating/Station_Seating_Double/Station_Seating_Legs | Model 1 p 0 s | 0.2 x 3.6 x 2.6
+Space Station Interior Props/Seating/Station_Seating_Double/Station_Seating_Legs | Model 1 p 0 s | 0.2 x 3.6 x 2.6
+Space Station Interior Props/Seating/Station_Seating_Double/Station_Seating_Seat | Model 1 p 0 s | 2.1 x 2.8 x 2.5
+Space Station Interior Props/Seating/Station_Seating_Double/Station_Seating_Seat | Model 1 p 0 s | 2.1 x 2.8 x 2.5
+Space Station Interior Props/Seating/Station_Seating_Double/Prox_Sit | Model 2 p 1 s | 2.0 x 0.8 x 2.0
+Space Station Interior Props/Seating/Station_Seating_Double/Prox_Sit | Model 2 p 1 s | 2.0 x 0.8 x 2.0
+Space Station Interior Props/Seating/Meshes/CoffeeTables_pPipe3 | MeshPart 1 p 0 s | 2.6 x 3.8 x 1.1
+Space Station Interior Props/Seating/ArmChair | Model 5 p 1 s | 2.3 x 3.1 x 2.5
+Space Station Interior Props/Seating/Lounge_Stool | Model 5 p 1 s | 2.2 x 3.9 x 2.1
+Space Station Interior Props/Seating/Stool | Model 4 p 1 s | 2.0 x 2.6 x 2.0
+Space Station Interior Props/Seating/Meshes/Towel_D | MeshPart 1 p 0 s | 3.0 x 2.5 x 3.1
+Space Station Interior Props/Seating/Stool | Model 5 p 2 s | 2.3 x 3.0 x 2.5
+Space Station Interior Props/Seating/Lounge_Stool_Low | Model 5 p 1 s | 2.2 x 3.4 x 2.0
+/Space Station Interior Props/Seating/Bench (Model)
+Space Station Interior Props/Seating/Bench/WalkWay_Bench | MeshPart 1 p 0 s | 23.0 x 2.9 x 2.8
+Space Station Interior Props/Seating/Bench/CeilingRunnerLight | Part 1 p 0 s | 1.0 x 0.2 x 0.1
+Space Station Interior Props/Seating/Bench/CeilingRunnerLight | Part 1 p 0 s | 1.0 x 0.2 x 0.1
+Space Station Interior Props/Seating/Bench/CeilingRunnerLight | Part 1 p 0 s | 1.0 x 0.2 x 0.1
+Space Station Interior Props/Seating/Bench/CeilingRunnerLight | Part 1 p 0 s | 1.0 x 0.2 x 0.1
+Space Station Interior Props/Seating/Bench/Bench_Sign_Frame | MeshPart 1 p 0 s | 9.3 x 4.5 x 0.3
+Space Station Interior Props/Seating/Bench/Prox_Sit | Model 2 p 1 s | 2.0 x 0.8 x 2.0
+Space Station Interior Props/Seating/Bench/Prox_Sit | Model 2 p 1 s | 2.0 x 0.8 x 2.0
+Space Station Interior Props/Seating/Bench/Prox_Sit | Model 2 p 1 s | 2.0 x 0.8 x 2.0
+Space Station Interior Props/Seating/Bench/Prox_Sit | Model 2 p 1 s | 2.0 x 0.8 x 2.0
+/Space Station Interior Props/Trash (Folder)
+Space Station Interior Props/Trash/Trashbag | Model 1 p 0 s | 2.5 x 3.6 x 2.8
+Space Station Interior Props/Trash/TrashBin_Concrete_Var01 | Model 2 p 0 s | 2.9 x 3.5 x 2.9
+Space Station Interior Props/Trash/Trashcan_A | Model 1 p 0 s | 2.0 x 3.9 x 2.1
+Space Station Interior Props/Trash/Detritus_A | Model 3 p 0 s | 2.4 x 0.2 x 1.4
+Space Station Interior Props/Trash/Detritus_B | Model 1 p 0 s | 1.9 x 0.7 x 1.7
+Space Station Interior Props/Rope_Barrier | Model 14 p 0 s | 3.7 x 1.0 x 8.6
+/Space Station Interior Props/Aquarium_Standalone (Model)
+Space Station Interior Props/Aquarium_Standalone/AlienIvy_02 | Model 1 p 0 s | 4.0 x 3.6 x 1.3
+Space Station Interior Props/Aquarium_Standalone/Plants | Model 14 p 5 s | 22.9 x 15.0 x 12.0
+Space Station Interior Props/Aquarium_Standalone/Bubbles | Part 1 p 0 s | 2.1 x 1.1 x 1.3
+Space Station Interior Props/Aquarium_Standalone/Fish | Model 5 p 5 s | 2.1 x 4.6 x 15.0
+Space Station Interior Props/Aquarium_Standalone/StreamEffect | Part 1 p 0 s | 3.0 x 8.7 x 0.5
+Space Station Interior Props/Aquarium_Standalone/SandKickup | Part 1 p 0 s | 6.8 x 0.7 x 1.3
+Space Station Interior Props/Aquarium_Standalone/AquariumPlant_Base01 | MeshPart 1 p 0 s | 4.3 x 0.6 x 4.1
+Space Station Interior Props/Aquarium_Standalone/AquariumPlant_Base01 | MeshPart 1 p 0 s | 7.6 x 0.9 x 10.7
+Space Station Interior Props/Aquarium_Standalone/AquariumPlant_Base01 | MeshPart 1 p 0 s | 6.7 x 0.8 x 9.4
+Space Station Interior Props/Aquarium_Standalone/AquariumPlant_Base01 | MeshPart 1 p 0 s | 4.3 x 0.6 x 4.1
+Space Station Interior Props/Aquarium_Standalone/AquariumPlant_Base01 | MeshPart 1 p 0 s | 4.3 x 0.6 x 4.1
+Space Station Interior Props/Aquarium_Standalone/AquariumPlant_Base01 | MeshPart 1 p 0 s | 4.3 x 0.6 x 4.1
+Space Station Interior Props/Aquarium_Standalone/Bubbles | Part 1 p 0 s | 2.1 x 1.1 x 1.3
+Space Station Interior Props/Aquarium_Standalone/AquariumRockSmall | MeshPart 1 p 0 s | 0.7 x 0.4 x 0.6
+Space Station Interior Props/Aquarium_Standalone/Figurine | Model 17 p 0 s | 0.8 x 1.5 x 0.7
+Space Station Interior Props/Aquarium_Standalone/Glass | MeshPart 1 p 0 s | 23.2 x 8.5 x 9.6
+Space Station Interior Props/Aquarium_Standalone/InteriorLighting | MeshPart 1 p 0 s | 22.7 x 0.4 x 8.9
+Space Station Interior Props/Aquarium_Standalone/SandBase | MeshPart 1 p 0 s | 22.7 x 0.4 x 8.9
+Space Station Interior Props/Aquarium_Standalone/AlienIvy_02 | Model 1 p 0 s | 4.0 x 3.6 x 1.3
+Space Station Interior Props/Aquarium_Standalone/AlienIvy_02 | Model 1 p 0 s | 4.0 x 3.6 x 1.3
+Space Station Interior Props/Aquarium_Standalone/AlienIvy_02 | Model 1 p 0 s | 4.0 x 3.6 x 1.3
+Space Station Interior Props/Aquarium_Standalone/AlienIvy_02 | Model 1 p 0 s | 4.0 x 3.6 x 1.3
+Space Station Interior Props/Aquarium_Standalone/AlienIvy_02 | Model 1 p 0 s | 4.0 x 3.6 x 1.3
+Space Station Interior Props/Aquarium_Standalone/AlienIvy_02 | Model 1 p 0 s | 4.0 x 3.6 x 1.3
+Space Station Interior Props/Aquarium_Standalone/AlienIvy_02 | Model 1 p 0 s | 4.0 x 3.6 x 1.3
+Space Station Interior Props/Aquarium_Standalone/AlienIvy_02 | Model 1 p 0 s | 4.0 x 3.6 x 1.3
+Space Station Interior Props/Aquarium_Standalone/AlienIvy_02 | Model 1 p 0 s | 4.0 x 3.6 x 1.3
+Space Station Interior Props/Aquarium_Standalone/AlienIvy_02 | Model 1 p 0 s | 4.0 x 3.6 x 1.3
+Space Station Interior Props/Aquarium_Standalone/AlienIvy_02 | Model 1 p 0 s | 4.0 x 3.6 x 1.3
+Space Station Interior Props/Aquarium_Standalone/AlienIvy_02 | Model 1 p 0 s | 4.0 x 3.6 x 1.3
+Space Station Interior Props/Aquarium_Standalone/AlienIvy_02 | Model 1 p 0 s | 4.0 x 3.6 x 1.3
+Space Station Interior Props/Aquarium_Standalone/Fish_Tank_Base | MeshPart 1 p 0 s | 23.6 x 17.9 x 9.9
+Space Station Interior Props/Aquarium_Standalone/Top_light | MeshPart 1 p 0 s | 23.0 x 0.4 x 9.3
+Space Station Interior Props/Aquarium_Standalone/Part | Part 1 p 0 s | 21.7 x 1.0 x 7.9
+Space Station Interior Props/Aquarium_Standalone/AquariumRock | MeshPart 1 p 0 s | 4.3 x 2.0 x 1.9
+Space Station Interior Props/Aquarium_Standalone/AquariumRock | MeshPart 1 p 0 s | 4.3 x 2.0 x 1.9
+Space Station Interior Props/Aquarium_Standalone/AquariumRock | MeshPart 1 p 0 s | 4.3 x 2.0 x 1.9
+Space Station Interior Props/Aquarium_Standalone/AquariumRock | MeshPart 1 p 0 s | 4.3 x 2.0 x 1.9
+Space Station Interior Props/Aquarium_Standalone/AquariumRock | MeshPart 1 p 0 s | 6.0 x 2.9 x 2.7
+Space Station Interior Props/Aquarium_Standalone/AquariumRock | MeshPart 1 p 0 s | 4.3 x 2.0 x 1.9
+Space Station Interior Props/Aquarium_Standalone/AquariumRock | MeshPart 1 p 0 s | 4.3 x 2.0 x 1.9
+Space Station Interior Props/Aquarium_Standalone/AquariumRock | MeshPart 1 p 0 s | 4.3 x 2.0 x 1.9
+Space Station Interior Props/Aquarium_Standalone/AquariumRock | MeshPart 1 p 0 s | 6.0 x 2.9 x 2.7
+Space Station Interior Props/Aquarium_Standalone/AquariumRock | MeshPart 1 p 0 s | 6.0 x 2.9 x 2.7
+Space Station Interior Props/Aquarium_Standalone/AquariumRock | MeshPart 1 p 0 s | 6.0 x 2.9 x 2.7
+Space Station Interior Props/Aquarium_Standalone/AquariumRockSmall | MeshPart 1 p 0 s | 0.7 x 0.4 x 0.6
+Space Station Interior Props/Aquarium_Standalone/AquariumRockSmall | MeshPart 1 p 0 s | 0.7 x 0.4 x 0.6
+Space Station Interior Props/Aquarium_Standalone/AquariumRockSmall | MeshPart 1 p 0 s | 0.7 x 0.4 x 0.6
+Space Station Interior Props/Aquarium_Standalone/AquariumRockSmall | MeshPart 1 p 0 s | 0.7 x 0.4 x 0.6
+Space Station Interior Props/Aquarium_Standalone/AquariumRockSmall | MeshPart 1 p 0 s | 0.7 x 0.4 x 0.6
+Space Station Interior Props/Aquarium_Standalone/AquariumRockSmall | MeshPart 1 p 0 s | 1.3 x 0.8 x 1.2
+Space Station Interior Props/Aquarium_Standalone/AquariumRockSmall | MeshPart 1 p 0 s | 0.7 x 0.4 x 0.6
+Space Station Interior Props/Aquarium_Standalone/AquariumRockSmall | MeshPart 1 p 0 s | 0.7 x 0.4 x 0.6
+Space Station Interior Props/Aquarium_Standalone/AquariumRockSmall | MeshPart 1 p 0 s | 0.7 x 0.4 x 0.6
+Space Station Interior Props/Aquarium_Standalone/AquariumRockSmall | MeshPart 1 p 0 s | 0.7 x 0.4 x 0.6
+Space Station Interior Props/Aquarium_Standalone/AquariumRockSmall | MeshPart 1 p 0 s | 0.7 x 0.4 x 0.6
+Space Station Interior Props/Aquarium_Standalone/AquariumRockSmall | MeshPart 1 p 0 s | 0.7 x 0.4 x 0.6
+/Space Station Interior Props/Pipes (Folder)
+Space Station Interior Props/Pipes/Pipe_Insulated_90Degree | Model 1 p 0 s | 2.0 x 5.0 x 5.0
+Space Station Interior Props/Pipes/Pipe_Insulated_90Degree_C | Model 1 p 0 s | 2.0 x 5.0 x 5.0
+Space Station Interior Props/Pipes/Pipe_Insulated | Model 1 p 0 s | 2.0 x 16.0 x 2.0
+Space Station Interior Props/Pipes/Pipe_Insulated_B | Model 1 p 0 s | 2.0 x 16.0 x 2.0
+Space Station Interior Props/Pipes/Pipe_Insulated_C | Model 1 p 0 s | 2.0 x 16.0 x 2.0
+Space Station Interior Props/Pipes/Pipe_Insulated_D | Model 1 p 0 s | 2.0 x 16.0 x 2.0
+Space Station Interior Props/Pipes/Pipe_Insulated_90Degree_D | Model 1 p 0 s | 2.0 x 5.0 x 5.0
+Space Station Interior Props/Pipes/Pipe_Insulated_90Degree_B | Model 1 p 0 s | 2.0 x 5.0 x 5.0
+Space Station Interior Props/Pipes/Pipe_90_Degree_Lrg | Model 1 p 0 s | 3.0 x 3.0 x 1.0
+Space Station Interior Props/Pipes/Pipe_90_Degree_Sm | Model 1 p 0 s | 1.5 x 1.5 x 1.0
+Space Station Interior Props/Pipes/Pipe_Straight_2pnt5M | Model 1 p 0 s | 1.0 x 2.5 x 1.0
+Space Station Interior Props/Pipes/Pipe_T | Model 1 p 0 s | 1.7 x 1.4 x 1.0
+Space Station Interior Props/Pipes/Pipe_U_Bend | Model 1 p 0 s | 2.6 x 2.4 x 1.0
+Space Station Interior Props/Pipes/Pipe_Straight_5m | Model 1 p 0 s | 1.0 x 5.0 x 1.0
+Space Station Interior Props/Pipes/Pipe_Value | Model 1 p 0 s | 1.1 x 1.1 x 1.2
+/Space Station Interior Props/Kiosks (Folder)
+Space Station Interior Props/Kiosks/StandaloneKiosk_B | Model 5 p 0 s | 2.0 x 6.1 x 2.5
+Space Station Interior Props/Kiosks/DeskTop_Kiosk | Model 4 p 0 s | 1.7 x 1.7 x 1.2
+Space Station Interior Props/Kiosks/RubberFloorMat | Model 1 p 0 s | 5.8 x 0.1 x 3.5
+Space Station Interior Props/Kiosks/StandaloneKiosk_A | Model 5 p 1 s | 3.3 x 6.0 x 2.4
+Space Station Interior Props/Energy_Condenser | MeshPart 1 p 0 s | 0.9 x 0.9 x 2.3
+/Space Station Interior Props/Hangings (Folder)
+Space Station Interior Props/Hangings/Lanterns_GRP | Model 15 p 0 s | 2.0 x 2.4 x 15.5
+Space Station Interior Props/Hangings/Prayer_Flags | Model 6 p 0 s | 9.7 x 2.5 x 0.1
+Space Station Interior Props/Terrarium | Model 107 p 4 s | 6.7 x 10.0 x 8.3
+/Space Station Interior Props/Planters (Folder)
+Space Station Interior Props/Planters/Planter_Fern | Model 5 p 0 s | 1.5 x 1.6 x 1.5
+Space Station Interior Props/Planters/Planter_Fern | Model 5 p 0 s | 8.1 x 7.9 x 8.1
+Space Station Interior Props/Planters/Planter_BioLumFlower | Model 9 p 0 s | 4.6 x 3.7 x 5.3
+Space Station Interior Props/Planters/PlanterLarge_Fungus | Model 28 p 0 s | 6.7 x 10.1 x 11.2
+Space Station Interior Props/Planters/PlanterMedium_Alien_A | Model 5 p 0 s | 3.9 x 4.6 x 3.5
+Space Station Interior Props/Planters/PlanterMedium_Alien_B | Model 5 p 0 s | 6.2 x 4.4 x 4.8
+Space Station Interior Props/Planters/PlanterLarge_Tree | Model 74 p 0 s | 47.0 x 39.0 x 45.1
+/Space Station Interior Props/Decals (Folder)
+Space Station Interior Props/Decals/Sign_Danger_Decal | Model 1 p 0 s | 2.0 x 2.0 x 1.0
+Space Station Interior Props/Decals/Sign_Danger_Decal_Yellow | Model 1 p 0 s | 2.0 x 2.0 x 1.0
+/Space Station Interior Props/Alien Plants Pack (Folder)
+Space Station Interior Props/Alien Plants Pack/AlienFungus_Standalone01 | Model 4 p 0 s | 24.3 x 35.2 x 23.3
+Space Station Interior Props/Alien Plants Pack/AlienIvy_01 | Model 1 p 0 s | 29.2 x 19.0 x 6.1
+Space Station Interior Props/Alien Plants Pack/AlienIvy_02 | Model 1 p 0 s | 19.9 x 17.9 x 6.7
+Space Station Interior Props/Alien Plants Pack/AlienIvy_03 | Model 1 p 0 s | 19.7 x 14.3 x 7.1
+/Space Station Interior Props/Alien Plants Pack/AlienTreeStumpGroup (Model)
+Space Station Interior Props/Alien Plants Pack/AlienTreeStumpGroup/TreeStump | Model 1 p 0 s | 33.4 x 37.5 x 32.1
+Space Station Interior Props/Alien Plants Pack/AlienTreeStumpGroup/HangingFungus_Large | Model 2 p 0 s | 12.1 x 3.8 x 8.8
+Space Station Interior Props/Alien Plants Pack/AlienTreeStumpGroup/HangingFungus_Large | Model 2 p 0 s | 12.1 x 3.8 x 8.8
+Space Station Interior Props/Alien Plants Pack/AlienTreeStumpGroup/HangingFungus_Large | Model 2 p 0 s | 12.1 x 3.8 x 8.8
+Space Station Interior Props/Alien Plants Pack/AlienTreeStumpGroup/HangingFungus_Large | Model 2 p 0 s | 12.1 x 3.8 x 8.8
+Space Station Interior Props/Alien Plants Pack/AlienTreeStumpGroup/HangingFungus_Large | Model 2 p 0 s | 12.1 x 3.8 x 8.8
+Space Station Interior Props/Alien Plants Pack/AlienTreeStumpGroup/HangingFungus_Large | Model 2 p 0 s | 12.1 x 3.8 x 8.8
+Space Station Interior Props/Alien Plants Pack/AlienTreeStumpGroup/HangingFungus_Large | Model 2 p 0 s | 12.1 x 3.8 x 8.8
+Space Station Interior Props/Alien Plants Pack/AlienTreeStumpGroup/HangingFungus_Large | Model 2 p 0 s | 12.1 x 3.8 x 8.8
+Space Station Interior Props/Alien Plants Pack/AlienTreeStumpGroup/HangingFungus_Large | Model 2 p 0 s | 12.1 x 3.8 x 8.8
+Space Station Interior Props/Alien Plants Pack/AlienTreeStumpGroup/HangingFungus_Large | Model 2 p 0 s | 12.1 x 3.8 x 8.8
+Space Station Interior Props/Alien Plants Pack/AlienTreeStumpGroup/HangingFungus_Large | Model 2 p 0 s | 12.1 x 3.8 x 8.8
+/Space Station Interior Props/Alien Plants Pack/AlienVeins_Simple01 (Model)
+Space Station Interior Props/Alien Plants Pack/AlienVeins_Simple01/AlienVeins | MeshPart 1 p 0 s | 25.7 x 43.0 x 19.1
+Space Station Interior Props/Alien Plants Pack/AlienVeins_Simple01/Part | Part 1 p 0 s | 0.3 x 0.3 x 0.3
+Space Station Interior Props/Alien Plants Pack/AlienVeins_Simple01/Part | Part 1 p 0 s | 0.3 x 0.3 x 0.3
+Space Station Interior Props/Alien Plants Pack/AlienVeins_Simple01/Part | Part 1 p 0 s | 0.3 x 0.3 x 0.3
+Space Station Interior Props/Alien Plants Pack/AlienVeins_Simple01/Part | Part 1 p 0 s | 0.3 x 0.3 x 0.3
+Space Station Interior Props/Alien Plants Pack/AlienVeins_Simple01/Part | Part 1 p 0 s | 0.3 x 0.3 x 0.3
+Space Station Interior Props/Alien Plants Pack/AlienVeins_Simple01/Part | Part 1 p 0 s | 0.3 x 0.3 x 0.3
+Space Station Interior Props/Alien Plants Pack/AlienVeins_Simple01/Part | Part 1 p 0 s | 0.3 x 0.3 x 0.3
+Space Station Interior Props/Alien Plants Pack/AlienVeins_Simple01/AnimatedLights | Model 10 p 0 s | 12.7 x 15.6 x 5.3
+Space Station Interior Props/Alien Plants Pack/AlienVeins_Simple01/Part | Part 1 p 0 s | 0.3 x 0.3 x 0.3
+Space Station Interior Props/Alien Plants Pack/AlienVeins_Simple01/Part | Part 1 p 0 s | 0.3 x 0.3 x 0.3
+Space Station Interior Props/Alien Plants Pack/AlienVeins_Simple01/Part | Part 1 p 0 s | 0.3 x 0.3 x 0.3
+Space Station Interior Props/Alien Plants Pack/FernTallVar01 | Model 1 p 0 s | 11.8 x 7.3 x 11.7
+Space Station Interior Props/Alien Plants Pack/LargeAlienTree | Model 44 p 0 s | 39.3 x 37.6 x 36.8
+Space Station Interior Props/Alien Plants Pack/Mushroom | Model 1 p 0 s | 1.2 x 0.5 x 1.6
+Space Station Interior Props/Alien Plants Pack/Mushrooms_Glowing | Model 1 p 0 s | 2.3 x 0.9 x 3.0
+Space Station Interior Props/Alien Plants Pack/RhododendronVar02 | Model 6 p 0 s | 11.8 x 6.2 x 14.5
+Space Station Interior Props/Alien Plants Pack/RhododendronVar02 | Model 2 p 0 s | 11.1 x 5.9 x 13.7
+Space Station Interior Props/Alien Plants Pack/SmallAlien_BushGroup | Model 3 p 0 s | 3.2 x 2.2 x 3.2
+Space Station Interior Props/Alien Plants Pack/WideFrondShrub_01 | Model 2 p 0 s | 4.8 x 2.9 x 6.2
+Space Station Interior Props/Alien Plants Pack/WideFrondShrub_02 | Model 2 p 0 s | 4.6 x 3.8 x 4.7
+Space Station Interior Props/Alien Plants Pack/WildFlower01 | Model 5 p 0 s | 10.0 x 4.2 x 11.5
+Space Station Interior Props/StarterCharacter | Model 20 p 0 s | 2.9 x 6.6 x 1.6
+/Space Station Interior Props/Animated Objects (Folder)
+Space Station Interior Props/Animated Objects/ShoeBot01-Scared | Model 23 p 1 s | 10.5 x 3.5 x 4.3
+Space Station Interior Props/Animated Objects/ShoeBot01-Dancing | Model 23 p 1 s | 10.5 x 3.5 x 4.3
+Space Station Interior Props/Animated Objects/ShoeBot01-Bored | Model 23 p 1 s | 10.5 x 3.5 x 4.3

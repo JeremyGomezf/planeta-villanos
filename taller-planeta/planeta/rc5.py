@@ -1,0 +1,60 @@
+from motor import *; from motor import _h; from rc1 import ARBOL_MUERTO,PINAR,ROCAS,SUELTAS,espiral,_r; from rc2 import CALLE,FAROL,PARQUE,bordes
+def corona(q):   # un anillo de puntas de piedra alrededor de un jardín real
+    r=q.r+12*q.n(80,3,1); a=q.a; k=9; f=((a/(2*np.pi)*k+.12*q.n(90,2,2)+.2)%1)-.5; al=30+92*np.clip(1-np.abs(f)*2.1,0,1)**1.5; h=17+5*q.n(80,4,3)+paso(150,60,r)*18; pu=np.min([np.abs(np.angle(np.exp(1j*(a-x)))) for x in(.35,2.45,4.55)],0)*168; h=h+al*np.exp(-np.abs((r-170)/(17+9*np.clip(1-np.abs(f)*2,0,1)))**2.4)*paso(12,30,pu)*(.86+.3*q.c(30,4,4)); d=q.r+6*q.n(40,2,5); h=mezcla(h,37+.5*q.n(40,2,6),paso(76,64,d)); q.arenas.append((q.cx,q.cz+34,26)); q.quieto=np.maximum(q.quieto,paso(96,76,d))
+    for x in(.35,2.45,4.55): c,s=np.cos(x),np.sin(x); h=q.senda(h,[(236*c,236*s,14),(170*c,170*s,17),(110*c-12*s,110*s+12*c,26),(66*c,66*s,37)],9,9,6,PIEDRA_PULIDA)
+    suelta(q,"e1",0,-24,.52,180); [q.pon("Estatua" if i%2 else "Alto",58*np.cos(i*.9),6+58*np.sin(i*.9),1.8 if i%2 else .7,-np.degrees(i*.9)+90,.4) for i in range(7)]
+    q.viste(llano=(PASTO_VIVO,PASTO_VIVO,PASTO),ladera=ROCA_CLARA,roca=ROCA_BLANCA,base=ROCA_BLANCA,playa=ARENA_BLANCA,senda=PIEDRA_PULIDA); q.pinta((d<62)&(q.n(30,3,7)<.05),PIEDRA_PULIDA); q.erosiona=.3; q.flor([("Alto",2),("Cipres",1.5),("SauceM",2),("Sauce",1),("Redondo3",1)],5,(.6,1),(0,.4),(8,60),grupo=80,sep=15); q.flor([("Rododendro",2),("FlorMorada",2.5),("Laurel",1.5)],8,(1,1.5),(0,.4),(8,60),grupo=40,sep=6,chico=1); q.flor(["RocaMedia","Pila1"],1,(.6,1.5),(0,.9),sep=17,c=ROCA_BLANCA); return h
+
+def vigias(q):   # una estepa cruzada por huellas enormes que van hacia el horizonte
+    h=16+4*q.n(150,3,1)+.8*q.n(28,2,2); c_,s_=np.cos(-.5),np.sin(-.5); x=q.u*c_+q.v*s_+4*q.n(40,2,3); z=-q.u*s_+q.v*c_+4*q.n(40,2,4)
+    for i in range(5):
+        a=-190+i*92; b=34 if i%2 else -34; X,Z=x-a,z-b; pl=1.02 if i%2 else -1.02; e=np.minimum.reduce([np.hypot((X+24)/20,Z/15),np.hypot((X-4)/26,(Z-2*pl)/15),np.hypot((X-28)/16,(Z-3*pl)/19)]); h=h-12*paso(1.08,.86,e)+3.6*np.exp(-((e-1.2)/.12)**2)
+        for t in range(3): e2=np.hypot((X-50)/9,(Z-3*pl-(t-1)*12.5)/5.6); h=h-10*paso(1.1,.8,e2)
+    for u,v,al,ra in((-150,150,104,13),(180,96,90,12),(90,-190,112,13),(-60,-186,74,10)): d=np.hypot(q.u-u,q.v-v)+3.4*q.n(14,3,10); h=np.where(d<ra*2.4,smax(h,16+12*paso(ra*2.3,ra*.9,d),3),h); q.losa(d<ra*1.75,np.maximum(4.,7+al-(al+6)*paso(1.32,.8,d/ra)**.6),25+al-3*(d/ra/1.75)**2+2*q.n(9,2,12),ROCA_CLARA,ROCA)
+    h=q.llano(h,-20,120,44); q.viste(llano=(PASTO_SECO,PASTO,PASTO_SECO),ladera=TIERRA,roca=ROCA,base=TIERRA,playa=ARENA,orilla=3.2); q.pinta((h<9)&(q.r<230),BARRO); q.flor([("HojaAncha",1),("Cornejo",2),("SecoG",1),("HayaJoven",1)],1.3,(.8,1.3),(0,.3),(9,40),grupo=90,sep=20); q.flor([("Maleza",4),("Helecho",1),("Piedras",1)],8,(.8,1.4),(0,.4),(6,40),grupo=60,sep=6,chico=1); q.flor([("SecoA",1),("Tocon2",2),("TroncoMusgo",1)],1,(.8,1.2),(0,.6),(1,40),sep=18); return h
+
+def nuevo(q):   # un barrio en laderas que bajan a una bahía abierta al mar
+    x,z=q.u-30,q.v-120; b=np.hypot(x*(.86+.0*x),z*.94)+26*q.n(90,3,1)+7*q.n(30,3,5); boca=np.abs(x-18+22*q.n(80,2,6))-(44+.16*np.clip(z,0,None)); b=np.where(z>0,np.minimum(b,mezcla(b,92+boca*1.1,paso(40,96,z))),b)
+    h=12+38*paso(110,250,b)+9*q.n(120,3,2); h=mezcla(-10.,h,paso(88,132,b)); h=np.where((b>92)&(b<146),np.minimum(h,mezcla(-2.5,9,paso(96,146,b))),h); zo=bordes(q,28)*paso(150,166,b)
+    h=q.ciudad(h,98,80,17,.5,zo,lambda r,x,y,a,f: None if r.random()<.18 else (mete(r,["mB","mG","mE","mC","sO","mM"],a,f,(.55,.85)) if r.random()<.5 else tiendas(r,["s1","s2","s3","s4","s5","sA"],a,f,4,1.15)),22,4,k=1,gasto=.15,patio=PASTO); q.arenas.append((q.cx+30,q.cz+14,20))
+    q.viste(llano=(PASTO_VIVO,PASTO,HOJAS),ladera=TIERRA,roca=ROCA,base=ROCA,playa=ARENA,senda=ASFALTO_VIEJO); q.flor(PARQUE+[("Abedul3",1)],4,(.6,1),(0,.4),(6,80),grupo=60,sep=13); q.flor(CALLE+[("Jardinera",2)],3,(1,1),(0,.25),(6,80),sep=12,chico=1); q.flor(FAROL,1.6,(.8,.9),(0,.2),(6,80),sep=30); q.flor([("Palma",1),("PalmaG",2)],3,(.9,1.4),(0,.4),(2,10),mask=b<156,sep=12); return h
+
+def academia(q):   # bosque de otoño, un lago quieto y una casona sobre el prado
+    h=22+15*q.n(130,4,1)+2*q.n(30,3,2); d=np.hypot((q.u-70)*.78,(q.v-70)*1.05)+30*q.n(80,3,3)+6*q.n(24,3,8); h=mezcla(h,5+.35*(h-9),paso(130,84,d)); h=mezcla(h,mezcla(-8.,h,paso(40,82,d)),paso(92,82,d)); p=np.hypot((q.u+66)*.9,(q.v+40)*1.1)+26*q.n(70,3,4); h=mezcla(h,25+.4*q.n(40,2,5),paso(92,70,p)); q.quieto=np.maximum(q.quieto,paso(92,70,p)); q.arenas.append((q.cx-66,q.cz+0,28)); suelta(q,"e2",-66,-66,.6,0); h=q.senda(h,[(-66,-22,25),(-10,20,20),(30,130,12),(90,190,16)],6,8,9,TIERRA); h=q.senda(h,[(-66,-22,25),(-140,30,22),(-226,20,16)],8,10,6,ASFALTO_VIEJO)
+    q.viste(llano=(PASTO,OTONO,PASTO),ladera=OTONO,roca=ROCA,base=ROCA,playa=TIERRA,orilla=1.5); q.pinta((p>80)&(q.n(60,3,6)>-.02)&(h>8),OTONO); q.pinta(p<74,PASTO_VIVO); q.erosiona=.3; q.flor([("Arce",3),("Redondo1",2),("Redondo3",2),("Redondo5",1.5),("Abedul3",2),("Abedul1",1.5),("Haya",1)],11,(.7,1.2),(0,.6),(3,80),mask=p>86,grupo=110,sep=12); q.flor([("Helecho",2),("Laurel",1),("Hongos",1),("Rododendro",1)],7,(.9,1.4),(0,.5),(2,80),mask=p>76,grupo=50,sep=6,chico=1); q.flor([("Banca",1),("Farol",1.4)],2,(.9,.9),(0,.2),mask=p<74,sep=22); q.flor(ROCAS+[("TroncoMusgo",1)],1.4,(.7,1.4),(0,.8),sep=16); return h
+
+def hueco(q):   # un pozo tan ancho que tiene su propia selva en el fondo
+    r=np.hypot(q.u*.94,q.v*1.07)+27*q.n(90,3,1)+6*q.n(24,3,2); h=30+9*q.n(100,4,3)+9*np.exp(-((r-150)/20)**2); fo=-84+7*q.n(50,3,4); rp=escalones((r-104)*3.1,26,.5); h=np.where(r<150,np.minimum(h,np.maximum(fo,fo+np.clip(rp,0,200))),h); q.seco|=r<158; q.quieto=np.maximum(q.quieto,paso(160,146,r))
+    h=q.senda(h,espiral(158,92,32,-78,1.22,.8),8,6,4,TIERRA); h=mezcla(h,-82.,paso(50,38,np.hypot(q.u+8,q.v-10)+6*q.n(36,2,5))); q.arenas.append((q.cx-8,q.cz+10,36)); h=q.llano(h,-10,196,26)
+    q.cueva([(60,-60,-80,12,20),(120,-120,-70,12,18),(180,-150,-34,10,16),(226,-120,2,9,15)],8,5)
+    q.viste(llano=(PASTO,HOJAS,PASTO_FRIO),ladera=ROCA_MUSGO,roca=LIBROS,base=LIBROS,playa=ARENA); q.pinta((h<-60)&(q.r<130)&(q.n(24,3,6)>-.2),MUSGO); q.flor([("HojaAncha",3),("PalmaG",3),("Haya",1),("ArbolAlto",1)],15,(.7,1.2),(0,.6),(-95,-55),sep=10); q.flor([("Helecho",4),("Palma",2),("HongoG",.6),("Planta4",1)],26,(1,2),(0,.6),(-95,-55),grupo=30,sep=5,chico=1); q.flor(PINAR+[("Haya",1)],4,(.7,1.2),(0,.5),(10,70),grupo=80,sep=13); q.flor(ROCAS,1.6,(.7,1.7),(0,.9),(5,70),sep=16); q.flor([("Laurel",2),("Helecho",2)],5,(.9,1.4),(0,.5),(5,70),grupo=50,sep=6,chico=1); return h
+
+def hielo(q):   # un volcán que echa hielo: conos azules, coladas congeladas y un cráter brillante
+    d=np.hypot(q.U-6,q.V+6); c=q.c(60,5,1); vo=176*np.clip(1-d/196,0,1)**1.35*(1+.16*(c-.4)); h=9+4*q.n(70,4,2)+np.where(d<33,np.minimum(vo,96+3*q.n(20,2,3)),vo); q.quieto=np.maximum(q.quieto,paso(46,34,d)); q.arenas.append((q.cx+6,q.cz-6,27)); col=np.full(h.shape,99.)
+    for i,P in enumerate(([(20,20,128,8),(60,70,60,12),(90,130,24,17),(110,250,6,24)],[(-20,-10,128,8),(-80,-20,56,12),(-150,10,20,17),(-260,30,6,24)],[(16,-34,128,8),(50,-100,48,12),(60,-170,16,18),(80,-260,6,24)])): D,(y,w),_,_=q.linea(P,14,60,70+2*i); h=mezcla(h,np.minimum(h,y)+2.5*q.c(18,3,5),paso(w+9,w-2,D)); col=np.minimum(col,D-w)
+    h,_=agujas(q,h,52,5,10,18,50,lambda x,z:(np.hypot(x,z)>95)*1.,.66,k=2); h=q.senda(h,[(-70,190,12),(-130,120,24),(-120,30,62),(-60,-50,98),(-20,-46,118),(-6,-34,98)],7,8,7,NIEVE_GRIS); h=q.llano(h,-40,150,34); h=q.llano(h,150,-20,30)
+    q.viste(llano=(NIEVE,NIEVE,NIEVE_GRIS),ladera=GLACIAR,roca=ROCA_AZUL,base=GLACIAR,playa=NIEVE_GRIS); q.pinta(col<0,HIELO); q.pinta(d<30,HIELO); q.erosiona=.5; q.flor(PINAR+[("PinoSeco",1)],2,(.6,1.1),(0,.5),(6,60),grupo=80,sep=15); q.flor(["RocaMedia","Pila1","Pila3","AgujaR"],2.2,(.7,2),(0,.9),sep=15,c=GLACIAR); q.flor("Cristal",.7,(2,4.4),(0,.6),grupo=60,sep=16); return h
+
+def pretendientes(q):   # tres peñascos inclinados sobre un islote mínimo
+    h=np.full(q.X.shape,-26.,np.float32); d=np.hypot(q.u,q.v)+7*q.n(34,3,1); h=np.maximum(h,mezcla(-26.,7+q.n(20,2,2),paso(52,22,d)))
+    for i,a in enumerate((.4,2.5,4.6)):
+        for j in range(4): R_=58-j*5; d=np.hypot(q.u-R_*np.cos(a),q.v-R_*np.sin(a))+3*q.n(16,3,3+i); h=np.maximum(h,mezcla(-26.,(26,48,66,78)[j]*(.85+.13*i),paso((20,15.5,11.5,8)[j]*1.25,(20,15.5,11.5,8)[j]*.72,d)))
+    q.arenas.append((q.cx,q.cz,16)); q.quieto[:]=1; q.viste(llano=(PASTO_VIVO,PASTO,HOJAS),ladera=ROCA_CLARA,roca=ROCA_CLARA,base=ROCA_CLARA,playa=ARENA,orilla=3.4); q.pon("Sauce",2,-3,.62,30,.6); q.flor([("Helecho",2),("FlorMorada",3),("Laurel",1)],20,(.9,1.3),(0,.6),(3,14),sep=5,chico=1); q.flor([("HayaJoven",1),("PinoS",1)],10,(.6,.9),(0,.7),(30,90),sep=8); return h
+
+def abuelo(q):   # una sola colina, un solo árbol y una banca
+    d=np.hypot(q.u*.9,q.v*1.12)+22*q.n(64,3,1)+4*q.n(18,2,2); h=np.where(d<74,2.4+24*np.clip(1-d/74,0,1)**.9,np.maximum(-26,2.4-(d-74)*.4)); q.quieto[:]=1; q.arenas.append((q.cx+16,q.cz+18,14)); q.pon("Arce",-3,-4,1.75,20,.6); q.pon("Banca",9,6,1.,-40,.0); q.viste(llano=(PASTO,PASTO,PASTO),ladera=PASTO,roca=TIERRA,base=TIERRA,playa=ARENA,orilla=3.2); q.flor([("Maleza",2),("FlorMorada",1)],8,(.8,1.2),(0,.6),(4,40),sep=6,chico=1); return h
+
+def archivo(q):   # estantes de roca en capas, con pasillos entre ellos, como una biblioteca
+    an=.42; c_,s_=np.cos(an),np.sin(an); x=q.u*c_+q.v*s_+13*q.n(90,3,1)+2.5*q.n(20,2,2); z=-q.u*s_+q.v*c_+13*q.n(90,3,3)+2.5*q.n(20,2,4); b=9+1.5*q.n(60,3,5); fi=np.floor(z/44).astype(int); fz=(z/44-fi-.5)*44; H=np.zeros(q.X.shape); G=np.zeros(H.shape)
+    for f in np.unique(fi):
+        m=fi==f; of=_h(q.S,f)*90; k=np.floor((x+of)/104).astype(int); fx=((x+of)/104-k-.5)*104
+        for t in np.unique(k[m]): n=m&(k==t); r=_h(q.S,f,t,1); H=np.where(n,34+62*r,H); G=np.where(n,np.minimum(46-np.abs(fx)-10*_h(q.S,f,t,2),12.5+2.*_h(q.S,f,t,3)-np.abs(fz)),G)
+    ti=np.floor((x+7*q.n(30,2,6))/9); H=H-7*((ti*.618)%1); h=mezcla(b,b+H,paso(-1,3,G)*paso(q.R-6,q.R-34,q.rr)); li=paso(52,36,np.hypot(q.u-8,q.v+4)+8*q.n(40,3,7)); h=mezcla(h,b,li); q.arenas.append((q.cx+8,q.cz-4,34)); s=q.R-14-q.rr; h=np.where(s>0,mezcla(np.minimum(h,2+.12*s),h,paso(8,26,s)),np.maximum(-26,2+s*.4)); q.cueva([(-120,-60,9,8,14),(-60,-20,9,9,16),(0,60,9,8,14)],6)
+    q.viste(llano=(TIERRA,HOJAS,ARENISCA),ladera=LIBROS,roca=LIBROS,base=LIBROS,playa=ARENA,empina=(.6,.8),senda=TIERRA); q.pinta((h>26)&(q.n(16,2,8)>.0),MUSGO); q.flor([("SecoG",1),("Cornejo",2),("Laurel",1)],3,(.6,1),(0,.5),grupo=60,sep=13); q.flor([("Helecho",3),("Maleza",1),("Hongos",1)],7,(.9,1.5),(0,.5),grupo=40,sep=6,chico=1); q.flor(["RocaMedia","Pila1","Losa"],2,(.6,1.3),(0,.5),sep=13,c=ROCA_OCRE); q.flor([("PilarR",1),("Runa",1)],.6,(1.6,2.4),(0,.3),sep=30); return h
+
+def luna(q):   # una luna partida flota sobre un islote; se sube por piedras sueltas
+    d=np.hypot(q.u,q.v)+15*q.n(70,3,1)+4*q.n(22,3,2); h=np.where(d<118,3+15*np.clip(1-d/118,0,1)**.8+2.5*q.n(40,3,3)*paso(118,90,d),np.maximum(-26,3-(d-118)*.4)); h,_=q.crateres(h,7,10,20,92,.26,.1); R_=96; x,z=q.u-6,q.v+4; e=np.hypot(x,z)+4*q.n(44,3,4); mo=np.hypot(x-46,z-30)+7*q.n(30,3,5); on=(e<R_)&(mo>50); t=np.sqrt(np.clip(R_*R_-e*e,0,None)); bo=np.minimum(R_-e,mo-50); y=150.
+    ar=y+12+1.6*q.n(50,3,6)-5*paso(9,0,bo); 
+    for k in range(9): a=6.28*_h(q.S,k); r=78*_h(q.S,k,2)**.5; rr=8+13*_h(q.S,k,3); ar=ar+crater(np.hypot(x-r*np.cos(a),z-r*np.sin(a)),rr,rr*.34,rr*.1)
+    q.losa(on,y-6-.78*t*paso(0,34,bo)-3+4*q.c(24,3,7),ar,REGOLITO,ROCA_AZUL); P=[(-96,60,8),(-128,10,34),(-126,-62,60),(-84,-122,84),(-10,-150,106),(66,-138,128),(110,-90,150),(104,-52,164)]; q.escalera(P,REGOLITO,ROCA_AZUL,rad=8.5)
+    q.arenas.append((q.cx,q.cz+40,30)); q.viste(llano=(REGOLITO,CENIZA,PASTO_FRIO),ladera=ROCA_AZUL,roca=ROCA_AZUL,base=ROCA_AZUL,playa=ARENA_BLANCA,orilla=3.4); q.flor(["RocaMedia","Pila1","Pila2"],3,(.5,1.6),(0,.8),(1,60),sep=13,c=REGOLITO); q.flor([("Vena",1),("Cristal",2)],1.4,(.8,2.6),(0,.5),(3,60),grupo=50,sep=15); q.flor([("Tanque",2),("CajaC",3),("Antena",1),("Tubo",2),("RocaMedia",3),("Pila1",2)],4,(1.2,2),en="losa",sep=17); return h

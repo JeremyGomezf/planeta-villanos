@@ -1,0 +1,45 @@
+"""Materiales del terreno: los de Roblox (2-22) y los propios del planeta (23 en adelante) con su base y su color."""
+PASTO,PIZARRA,CONCRETO,LADRILLO,ARENA,TABLAS,ROCA,GLACIAR,NIEVE,ARENISCA,BARRO,BASALTO,TIERRA,LAVA,ASFALTO,ADOQUIN,HIELO,HOJAS,SAL,CALIZA,PAVIMENTO=range(2,23)
+FIJO={2:("Grass",(92,102,58)),3:("Slate",(106,100,90)),4:("Concrete",(142,138,130)),5:("Brick",(132,96,76)),6:("Sand",(186,166,126)),7:("WoodPlanks",(120,98,70)),8:("Rock",(120,113,101)),9:("Glacier",(206,220,228)),10:("Snow",(204,209,216)),
+ 11:("Sandstone",(158,126,92)),12:("Mud",(98,80,56)),13:("Basalt",(74,72,72)),14:("Ground",(122,99,66)),15:("CrackedLava",(214,96,44)),16:("Asphalt",(74,74,74)),17:("Cobblestone",(116,112,102)),18:("Ice",(176,204,220)),19:("LeafyGrass",(94,102,60)),20:("Salt",(188,183,174)),21:("Limestone",(176,165,142)),22:("Pavement",(138,134,126))}
+_N="""PASTO_SECO Grass 146 130 80
+BREZO Grass 112 88 88
+PASTO_VIVO Grass 88 116 54
+PASTO_GRIS Grass 102 102 80
+OTONO LeafyGrass 132 94 52
+ROCA_ROJA Rock 144 88 66
+ARENISCA_ROJA Sandstone 164 98 68
+ARENA_ROJA Sand 172 106 76
+ARENA_BLANCA Sand 180 171 151
+ROCA_BLANCA Limestone 164 159 148
+ROCA_NEGRA Basalt 50 48 50
+ROCA_MUSGO Rock 90 98 74
+ROCA_MORADA Rock 108 96 112
+SUELO_ROJO Ground 128 84 58
+CENIZA Sand 96 93 90
+BARRO_VERDE Mud 80 80 52
+OXIDO Slate 112 82 64
+ROCA_AZUL Rock 104 114 124
+REGOLITO Sand 146 144 140
+ROCA_OCRE Sandstone 184 148 100
+ROCA_ROSA Limestone 176 144 130
+MUSGO LeafyGrass 72 90 48
+NIEVE_GRIS Snow 184 190 196
+TERMITA Ground 156 106 68
+BRASA CrackedLava 206 84 36
+PIZARRA_OSCURA Rock 76 76 80
+ROCA_CLARA Rock 164 158 146
+PASTO_FRIO Grass 100 112 86
+PIEDRA_PULIDA Pavement 162 157 147
+ASFALTO_VIEJO Asphalt 88 86 82
+ADOQUIN_OSCURO Cobblestone 78 76 74
+CONCRETO_SUCIO Concrete 122 116 106"""
+COLOR={k:c for k,(_,c) in FIJO.items()}; BASE={k:b for k,(b,_) in FIJO.items()}; NOMBRE={}
+for i,l in enumerate(_N.split("\n")): n,b,r_,g_,b_=l.split(); globals()[n]=23+i; COLOR[23+i]=(int(r_),int(g_),int(b_)); BASE[23+i]=b; NOMBRE[23+i]=n
+# Capas de roca: el material cambia con la altura
+CANON,VETAS,PASTEL,LIBROS=64,65,66,67
+CAPAS={64:[ARENISCA_ROJA]*4+[ROCA_ROJA]*3+[ARENISCA_ROJA]*3+[ROCA_OCRE]+[ARENISCA_ROJA]*2+[ROCA_ROJA]*3,
+ 65:[ROCA_OCRE]*3+[ARENISCA]*2+[ROCA_ROSA]+[ROCA_OCRE]*3+[ARENISCA_ROJA]*2+[ARENISCA]*3+[ROCA_OCRE]*2,
+ 66:[ARENISCA]*3+[ROCA]*2+[ARENISCA]*2+[ROCA_CLARA]+[ROCA]*3+[ARENISCA]*3+[ROCA]*2,
+ 67:[ROCA]*3+[ROCA_CLARA]*2+[PIZARRA]*2+[ROCA]*3+[ROCA_CLARA]+[ROCA]*2+[PIZARRA]*2+[ROCA_CLARA]}
+for k,v in CAPAS.items(): COLOR[k]=COLOR[v[0]]

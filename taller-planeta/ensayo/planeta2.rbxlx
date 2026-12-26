@@ -1,0 +1,6 @@
+<roblox xmlns:xmime="http://www.w3.org/2005/05/xmlmime" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="4">
+	<Item class="Workspace" referent="RBX0"><Properties><string name="Name">Workspace</string></Properties>
+		<Item class="Part" referent="RBX1"><Properties><string name="Name">Base</string><bool name="Anchored">true</bool><Vector3 name="size"><X>64</X><Y>4</Y><Z>64</Z></Vector3></Properties></Item>
+	</Item>
+	<Item class="MaterialService" referent="RBX2"><Properties><string name="Name">MaterialService</string><bool name="Use2022MaterialsXml">true</bool></Properties></Item>
+</roblox>

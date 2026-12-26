@@ -1,0 +1,15 @@
+# Blender
+*.blend1
+*.blend2
+# Copias locales de Studio
+*.rbxl.lock
+*.rbxlx.lock
+sourcemap.json
+# Lo que dejan los programas del taller: se vuelve a crear al usarlos
+__pycache__/
+*.pkl
+taller-planeta/redondo/fotos/
+# Sistema y secretos
+.env
+Thumbs.db
+.DS_Store

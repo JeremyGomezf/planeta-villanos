@@ -1,0 +1,52 @@
+/City Building Pack (Folder)
+/City Building Pack/building_01_sections (Folder)
+City Building Pack/building_01_sections/building_01_top_floors | Model 3 p 0 s | 132.0 x 52.1 x 132.0
+City Building Pack/building_01_sections/Meshes/building_01_roof | MeshPart 1 p 0 s | 140.0 x 4.0 x 140.0
+City Building Pack/building_01_sections/building_01_ground_floor | Model 36 p 0 s | 140.1 x 61.0 x 140.2
+/City Building Pack/building_02_sections (Folder)
+City Building Pack/building_02_sections/building_02_ground_floor | Model 5 p 0 s | 137.9 x 34.3 x 137.9
+City Building Pack/building_02_sections/building_02_roof | Model 2 p 0 s | 130.0 x 15.0 x 130.0
+City Building Pack/building_02_sections/building_02_top_floors | Model 4 p 0 s | 126.0 x 47.2 x 126.0
+/City Building Pack/building_06_sections (Folder)
+City Building Pack/building_06_sections/building_06_ground_floor | Model 30 p 0 s | 231.3 x 41.0 x 162.0
+City Building Pack/building_06_sections/building_06_lower_floor_roof | Model 5 p 0 s | 223.0 x 21.0 x 150.0
+City Building Pack/building_06_sections/building_06_lower_floors | Model 4 p 0 s | 220.0 x 76.0 x 148.0
+City Building Pack/building_06_sections/building_06_top_floors | Model 4 p 0 s | 148.0 x 76.0 x 148.0
+City Building Pack/building_06_sections/building_06_top_floor_roof | MeshPart 1 p 0 s | 150.0 x 3.0 x 150.0
+/City Building Pack/building_07_sections (Folder)
+City Building Pack/building_07_sections/building_07_ground_floor | Model 23 p 0 s | 118.0 x 98.0 x 162.0
+City Building Pack/building_07_sections/building_07_top_floors | Model 4 p 0 s | 112.0 x 76.0 x 148.0
+City Building Pack/building_07_sections/Meshes/building_07_roof | MeshPart 1 p 0 s | 114.0 x 5.0 x 150.0
+/City Building Pack/building_08_sections (Folder)
+City Building Pack/building_08_sections/building_08_ground_floor | Model 27 p 0 s | 135.0 x 214.5 x 162.0
+City Building Pack/building_08_sections/building_08_top_floors | Model 4 p 0 s | 89.6 x 60.8 x 118.4
+City Building Pack/building_08_sections/Meshes/building_08_roof | MeshPart 1 p 0 s | 100.0 x 4.0 x 126.0
+/City Building Pack/building_09_sections (Folder)
+City Building Pack/building_09_sections/building_09_ground_floor | Model 28 p 0 s | 262.0 x 40.5 x 142.0
+City Building Pack/building_09_sections/building_09_top_floors | Model 4 p 0 s | 262.0 x 60.0 x 142.0
+City Building Pack/building_09_sections/Meshes/building_09_roof | MeshPart 1 p 0 s | 262.0 x 4.0 x 142.0
+/City Building Pack/building_10_sections (Folder)
+City Building Pack/building_10_sections/building_10_ground_floor | Model 22 p 0 s | 282.0 x 40.1 x 262.0
+City Building Pack/building_10_sections/building_10_top_floors | Model 4 p 0 s | 282.0 x 80.0 x 262.0
+City Building Pack/building_10_sections/Meshes/building_10_roof | MeshPart 1 p 0 s | 290.0 x 4.0 x 270.0
+/City Building Pack/building_11_sections (Folder)
+City Building Pack/building_11_sections/building_11_ground_floor | Model 36 p 0 s | 244.0 x 103.5 x 262.5
+City Building Pack/building_11_sections/building_11_top_floor | Model 4 p 0 s | 162.2 x 60.0 x 122.0
+City Building Pack/building_11_sections/Meshes/building_11_roof | MeshPart 1 p 0 s | 162.0 x 6.0 x 122.0
+/City Building Pack/building_12_sections (Folder)
+City Building Pack/building_12_sections/building_12_ground_floor | Model 33 p 0 s | 242.0 x 40.5 x 131.0
+City Building Pack/building_12_sections/building_12_top_floors | Model 4 p 0 s | 242.0 x 60.0 x 131.1
+City Building Pack/building_12_sections/Meshes/building_12_roof | MeshPart 1 p 0 s | 242.0 x 4.0 x 131.0
+City Building Pack/RobloxBillboard | Model 2 p 0 s | 196.1 x 135.6 x 71.3
+City Building Pack/building_01 | Model 40 p 0 s | 143.9 x 117.0 x 143.9
+City Building Pack/building_02 | Model 11 p 0 s | 139.6 x 79.0 x 139.6
+City Building Pack/building_03 | Model 22 p 0 s | 183.9 x 79.0 x 109.0
+City Building Pack/building_04 | Model 35 p 0 s | 212.3 x 135.5 x 133.9
+City Building Pack/building_05 | Model 35 p 0 s | 212.3 x 290.0 x 133.9
+City Building Pack/building_06 | Model 44 p 0 s | 234.3 x 215.0 x 162.0
+City Building Pack/building_07 | Model 28 p 0 s | 119.0 x 179.0 x 162.0
+City Building Pack/building_08 | Model 32 p 0 s | 135.0 x 278.8 x 162.0
+City Building Pack/building_09 | Model 33 p 0 s | 262.0 x 104.5 x 142.0
+City Building Pack/building_10 | Model 27 p 0 s | 290.0 x 124.0 x 270.0
+City Building Pack/building_11 | Model 41 p 0 s | 244.0 x 166.5 x 262.5
+City Building Pack/building_12 | Model 38 p 0 s | 242.0 x 104.5 x 131.1

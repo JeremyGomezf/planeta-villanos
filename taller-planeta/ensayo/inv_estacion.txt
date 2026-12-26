@@ -1,0 +1,724 @@
+/Space Station Architecture (Folder)
+/Space Station Architecture/Catwalk (Folder)
+Space Station Architecture/Catwalk/Insulation_Strips_Panel_Foil | Model 1 p 0 s | 16.0 x 16.0 x 1.3
+Space Station Architecture/Catwalk/Insulation_Strips_Panel | Model 1 p 0 s | 16.0 x 16.0 x 1.3
+Space Station Architecture/Catwalk/FloorPanelA_Railing_Long | Model 1 p 0 s | 15.3 x 4.5 x 0.7
+Space Station Architecture/Catwalk/Floor_Panel_B | Model 3 p 0 s | 16.0 x 0.5 x 8.0
+Space Station Architecture/Catwalk/FloorPanelAStair | Model 1 p 0 s | 15.3 x 6.7 x 8.9
+Space Station Architecture/Catwalk/FloorPanelC | Model 1 p 0 s | 8.0 x 0.5 x 8.0
+Space Station Architecture/Catwalk/FloorPanelA_Railing_Short | Model 1 p 0 s | 0.7 x 4.5 x 7.3
+Space Station Architecture/Catwalk/FloorPanelA_Railing_45 | Model 1 p 0 s | 7.8 x 4.5 x 7.8
+Space Station Architecture/Catwalk/Wall_Panel_B_Half_Open | Model 1 p 0 s | 8.0 x 16.0 x 1.8
+Space Station Architecture/Catwalk/Wall_Panel_B | Model 1 p 0 s | 16.0 x 16.0 x 1.8
+Space Station Architecture/Catwalk/Wall_Panel_B_Open | Model 1 p 0 s | 16.0 x 16.0 x 1.8
+Space Station Architecture/Catwalk/FloorPanelA_Railing_Long | Model 1 p 0 s | 15.3 x 4.5 x 0.7
+Space Station Architecture/Catwalk/FloorPanelA_Dark | Model 1 p 0 s | 16.0 x 0.5 x 8.0
+Space Station Architecture/Catwalk/FloorPanelC_Dark | Model 1 p 0 s | 8.0 x 0.5 x 8.0
+Space Station Architecture/Catwalk/FloorPanelA_Railing_45 | Model 1 p 0 s | 7.8 x 4.5 x 7.8
+Space Station Architecture/Catwalk/FloorPanelA_Railing_Short | Model 1 p 0 s | 0.7 x 4.5 x 7.3
+Space Station Architecture/Catwalk/FloorPanelAStair_Dark | Model 1 p 0 s | 15.3 x 6.7 x 8.9
+Space Station Architecture/Catwalk/Floor_Panel_B_Dark | Model 3 p 0 s | 16.0 x 0.5 x 8.0
+Space Station Architecture/Catwalk/FloorPanelA | Model 1 p 0 s | 16.0 x 0.5 x 8.0
+/Space Station Architecture/Walls (Folder)
+Space Station Architecture/Walls/Wall_Panel_A_Stair | Model 1 p 0 s | 16.0 x 27.0 x 3.5
+Space Station Architecture/Walls/Wall_Panel_A_Half | Model 1 p 0 s | 8.0 x 16.0 x 3.5
+Space Station Architecture/Walls/Wall_Stripes_Decal | Model 1 p 0 s | 40.0 x 4.0 x 2.0
+Space Station Architecture/Walls/Wall_Stripes_Decal | Model 1 p 0 s | 4.0 x 4.0 x 2.0
+Space Station Architecture/Walls/Wall_Stripes_Decal | Model 1 p 0 s | 4.0 x 4.0 x 2.0
+Space Station Architecture/Walls/Wall_Panel_A_Window_Split | Model 2 p 0 s | 16.0 x 16.0 x 3.5
+Space Station Architecture/Walls/Wall_Panel_A_Corner | Model 1 p 0 s | 3.5 x 16.0 x 3.5
+Space Station Architecture/Walls/Wall_Panel_A_Split | Model 2 p 0 s | 16.0 x 16.0 x 3.5
+Space Station Architecture/Walls/Wall_Panel_A_Half_Dark | Model 1 p 0 s | 8.0 x 16.0 x 3.5
+Space Station Architecture/Walls/Wall_Panel_A_Dark | Model 1 p 0 s | 16.0 x 16.0 x 3.5
+/Space Station Architecture/Walls/Door_Lrg (Model)
+Space Station Architecture/Walls/Door_Lrg/TargetR_Closed | MeshPart 2 p 0 s | 1.0 x 1.0 x 1.0
+Space Station Architecture/Walls/Door_Lrg/TargetL_Closed | MeshPart 2 p 0 s | 1.0 x 1.0 x 1.0
+Space Station Architecture/Walls/Door_Lrg/Trigger | Part 1 p 0 s | 25.0 x 12.8 x 17.9
+Space Station Architecture/Walls/Door_Lrg/Frame | Model 39 p 4 s | 32.0 x 16.0 x 3.7
+Space Station Architecture/Walls/Door_Lrg/TargetL_Open | MeshPart 1 p 0 s | 1.0 x 1.0 x 1.0
+Space Station Architecture/Walls/Door_Lrg/TargetR_Open | MeshPart 1 p 0 s | 1.0 x 1.0 x 1.0
+Space Station Architecture/Walls/Wall_Panel_Bot_Door | Model 12 p 0 s | 16.0 x 16.0 x 7.5
+Space Station Architecture/Walls/Wall_Panel_A | Model 1 p 0 s | 16.0 x 16.0 x 3.5
+Space Station Architecture/Walls/Arbor_Wall_Panel_B_Arch | Model 1 p 0 s | 35.9 x 35.9 x 5.9
+Space Station Architecture/Walls/Arbor_Wall_Truss | Model 1 p 0 s | 4.2 x 82.5 x 34.7
+/Space Station Architecture/Walls/Door_Sm_Split (Model)
+Space Station Architecture/Walls/Door_Sm_Split/TargetR_Open | MeshPart 1 p 0 s | 1.0 x 1.0 x 3.0
+Space Station Architecture/Walls/Door_Sm_Split/TargetL_Open | MeshPart 1 p 0 s | 1.0 x 1.0 x 3.0
+Space Station Architecture/Walls/Door_Sm_Split/Trigger | Part 1 p 0 s | 15.0 x 13.4 x 17.9
+Space Station Architecture/Walls/Door_Sm_Split/Frame | Model 36 p 2 s | 16.0 x 16.0 x 3.7
+Space Station Architecture/Walls/Door_Sm_Split/TargetL_Closed | MeshPart 7 p 0 s | 1.0 x 1.0 x 3.0
+Space Station Architecture/Walls/Door_Sm_Split/TargetR_Closed | MeshPart 7 p 0 s | 1.0 x 1.0 x 3.0
+Space Station Architecture/Walls/Arbor_Ceiling_Rib_B | Model 1 p 0 s | 32.0 x 7.9 x 5.9
+Space Station Architecture/Walls/Locked_Door_Dark | Model 24 p 1 s | 16.0 x 16.0 x 20.9
+/Space Station Architecture/Walls/Door_Template (Model)
+Space Station Architecture/Walls/Door_Template/TargetR_Open | MeshPart 1 p 0 s | 1.0 x 1.0 x 4.0
+Space Station Architecture/Walls/Door_Template/TargetL_Open | MeshPart 1 p 0 s | 1.0 x 1.0 x 4.0
+Space Station Architecture/Walls/Door_Template/Door_Frame | Model 34 p 4 s | 16.0 x 16.0 x 3.7
+Space Station Architecture/Walls/Door_Template/TargetL_Closed | MeshPart 6 p 0 s | 1.0 x 1.0 x 4.0
+Space Station Architecture/Walls/Door_Template/TargetR_Closed | MeshPart 6 p 0 s | 1.0 x 1.0 x 4.0
+Space Station Architecture/Walls/Door_Template/Trigger | Part 1 p 0 s | 15.0 x 12.2 x 17.9
+Space Station Architecture/Walls/Wall_Panel_A_Half_Split | Model 2 p 0 s | 8.0 x 16.0 x 3.5
+Space Station Architecture/Walls/Lobby_Cowling | Model 1 p 0 s | 15.0 x 7.2 x 18.2
+Space Station Architecture/Walls/Lobby_TopPanel_Latches | Model 1 p 0 s | 9.5 x 3.2 x 2.3
+Space Station Architecture/Walls/Lobby_TopPanel | Model 1 p 0 s | 16.0 x 12.7 x 2.6
+/Space Station Architecture/Walls/Wall_add-ons (Folder)
+Space Station Architecture/Walls/Wall_add-ons/Lobby_Vent | Model 1 p 0 s | 3.5 x 2.1 x 0.2
+Space Station Architecture/Walls/Wall_add-ons/Energey_Cond | Model 1 p 0 s | 3.5 x 7.1 x 2.4
+Space Station Architecture/Walls/Wall_add-ons/Lobby_RoundCap | MeshPart 1 p 0 s | 1.6 x 1.4 x 1.6
+Space Station Architecture/Walls/Wall_add-ons/EmergencySuitLocker01 | Model 20 p 0 s | 7.1 x 17.1 x 4.8
+Space Station Architecture/Walls/Wall_add-ons/EmergencyKit | Model 5 p 0 s | 4.4 x 6.4 x 1.1
+Space Station Architecture/Walls/Wall_add-ons/Lobby_AC | Model 7 p 0 s | 16.6 x 1.3 x 8.4
+Space Station Architecture/Walls/Wall_add-ons/EmergencySuitLocker02 | Model 19 p 0 s | 7.1 x 17.1 x 4.8
+Space Station Architecture/Walls/Wall_add-ons/Canister_Recharge | Model 9 p 0 s | 5.3 x 3.1 x 3.3
+Space Station Architecture/Walls/Rotunda_Panel_A | Model 6 p 0 s | 10.8 x 22.7 x 28.5
+/Space Station Architecture/Walls/Door_Lrg_Dark (Model)
+Space Station Architecture/Walls/Door_Lrg_Dark/DoorR | MeshPart 6 p 0 s | 11.7 x 8.5 x 0.8
+Space Station Architecture/Walls/Door_Lrg_Dark/DoorL | MeshPart 6 p 0 s | 11.7 x 8.5 x 0.8
+Space Station Architecture/Walls/Door_Lrg_Dark/TargetR_Open | MeshPart 1 p 0 s | 1.0 x 1.0 x 4.0
+Space Station Architecture/Walls/Door_Lrg_Dark/TargetL_Open | MeshPart 1 p 0 s | 1.0 x 1.0 x 4.0
+Space Station Architecture/Walls/Door_Lrg_Dark/Trigger | Part 1 p 0 s | 25.0 x 13.7 x 17.9
+Space Station Architecture/Walls/Door_Lrg_Dark/Frame | Model 39 p 2 s | 32.0 x 16.0 x 3.7
+Space Station Architecture/Walls/Door_Lrg_Dark/TargetL_Closed | MeshPart 1 p 0 s | 1.0 x 1.0 x 4.0
+Space Station Architecture/Walls/Door_Lrg_Dark/TargetR_Closed | MeshPart 1 p 0 s | 1.0 x 1.0 x 4.0
+Space Station Architecture/Walls/Rotunda_Panel_B | Model 4 p 0 s | 10.8 x 22.5 x 26.7
+Space Station Architecture/Walls/Bottom_Curve | Model 2 p 0 s | 37.1 x 41.4 x 19.6
+Space Station Architecture/Walls/Arbor_Wall_A_Top | Model 2 p 0 s | 32.0 x 18.8 x 5.9
+Space Station Architecture/Walls/Arbor_Wall_A | Model 2 p 0 s | 32.0 x 41.4 x 5.9
+Space Station Architecture/Walls/Arbor_Ceiling_Arc | Model 1 p 0 s | 32.0 x 19.1 x 34.9
+Space Station Architecture/Walls/Arbor_Ceiling_Corner_Panel | Model 1 p 0 s | 36.2 x 19.1 x 39.5
+Space Station Architecture/Walls/Top_Curve | Model 2 p 0 s | 37.1 x 18.8 x 19.6
+/Space Station Architecture/Walls/Door_Sm (Model)
+Space Station Architecture/Walls/Door_Sm/TargetR_Open | MeshPart 1 p 0 s | 1.0 x 1.0 x 1.0
+Space Station Architecture/Walls/Door_Sm/TargetL_Open | MeshPart 1 p 0 s | 1.0 x 1.0 x 1.0
+Space Station Architecture/Walls/Door_Sm/Trigger | Part 1 p 0 s | 15.0 x 13.2 x 17.9
+Space Station Architecture/Walls/Door_Sm/TargetL_Closed | MeshPart 10 p 0 s | 1.0 x 1.0 x 1.0
+Space Station Architecture/Walls/Door_Sm/TargetR_Closed | MeshPart 10 p 0 s | 1.0 x 1.0 x 1.0
+Space Station Architecture/Walls/Door_Sm/Frame | Model 34 p 2 s | 16.0 x 16.0 x 3.7
+Space Station Architecture/Walls/Arbor_Wall_Truss | Model 1 p 0 s | 4.2 x 82.5 x 34.7
+Space Station Architecture/Walls/Locked_Door | Model 24 p 1 s | 16.0 x 16.0 x 3.7
+/Space Station Architecture/Walls/Door_Sm_Split (Model)
+Space Station Architecture/Walls/Door_Sm_Split/DoorR | MeshPart 6 p 0 s | 4.2 x 8.5 x 0.4
+Space Station Architecture/Walls/Door_Sm_Split/DoorL | MeshPart 6 p 0 s | 4.2 x 8.5 x 0.4
+Space Station Architecture/Walls/Door_Sm_Split/TargetR_Open | MeshPart 1 p 0 s | 1.0 x 1.0 x 4.0
+Space Station Architecture/Walls/Door_Sm_Split/TargetL_Open | MeshPart 1 p 0 s | 1.0 x 1.0 x 4.0
+Space Station Architecture/Walls/Door_Sm_Split/Trigger | Part 1 p 0 s | 15.0 x 13.6 x 17.9
+Space Station Architecture/Walls/Door_Sm_Split/Frame | Model 36 p 2 s | 16.0 x 16.0 x 3.7
+Space Station Architecture/Walls/Door_Sm_Split/TargetL_Closed | MeshPart 1 p 0 s | 1.0 x 1.0 x 4.0
+Space Station Architecture/Walls/Door_Sm_Split/TargetR_Closed | MeshPart 1 p 0 s | 1.0 x 1.0 x 4.0
+Space Station Architecture/Walls/Arbor_Ceiling_Rib | Model 1 p 0 s | 32.0 x 6.6 x 5.9
+Space Station Architecture/Walls/Arbor_Wall_Panel_B_Top_Corner | Model 1 p 0 s | 5.9 x 7.9 x 5.9
+Space Station Architecture/Walls/Arbor_Wall_Panel_A_Top_Corner | Model 1 p 0 s | 5.9 x 6.6 x 5.9
+Space Station Architecture/Walls/Arbor_Ceiling_Panel | Model 1 p 0 s | 32.0 x 1.4 x 24.0
+Space Station Architecture/Walls/Arbor_Ceiling_Panel_A | Model 1 p 0 s | 32.0 x 1.4 x 24.0
+/Space Station Architecture/Walkway (Folder)
+Space Station Architecture/Walkway/Meshes/WalkWay_Rotun_StairPlatform | MeshPart 1 p 0 s | 11.7 x 1.8 x 32.1
+Space Station Architecture/Walkway/WalkWay_Rotun_Stair | Model 1 p 0 s | 12.0 x 4.8 x 20.9
+Space Station Architecture/Walkway/WalkWay_QuarterRound | Model 9 p 0 s | 20.5 x 4.0 x 20.5
+Space Station Architecture/Walkway/WalkWay_ExitRound | Model 10 p 0 s | 24.2 x 4.0 x 41.0
+Space Station Architecture/Walkway/Walkway_Bulb_Rails | MeshPart 1 p 0 s | 43.1 x 6.2 x 42.1
+Space Station Architecture/Walkway/WalkWay_CenterUnit | Model 3 p 0 s | 20.0 x 4.0 x 25.0
+Space Station Architecture/Walkway/WalkWay_CenterUnit_Railing | Model 1 p 0 s | 5.0 x 6.2 x 25.0
+Space Station Architecture/Walkway/Meshes/Center_Walkway_Unit_pCylinder26 | MeshPart 1 p 0 s | 13.0 x 6.2 x 2.4
+Space Station Architecture/Walkway/Meshes/Center_Walkway_Unit_pCylinder26 | MeshPart 1 p 0 s | 13.0 x 6.2 x 2.4
+Space Station Architecture/Walkway/WalkWay_SideUnit | Model 7 p 0 s | 12.5 x 4.0 x 10.0
+Space Station Architecture/Walkway/Meshes/Walkway_Flare_Railing (2) | MeshPart 1 p 0 s | 25.4 x 9.2 x 45.2
+Space Station Architecture/Walkway/WalkWay_Obser_End | Model 26 p 0 s | 43.3 x 6.1 x 45.3
+Space Station Architecture/Walkway/WalkWay_ObserEnd_Railing | Model 1 p 0 s | 22.8 x 6.2 x 22.8
+Space Station Architecture/Walkway/WalkWay_CenterUnit | Model 14 p 0 s | 20.0 x 6.9 x 21.4
+Space Station Architecture/Walkway/Interact_Console_SM | Model 2 p 0 s | 1.4 x 3.5 x 1.1
+Space Station Architecture/Walkway/WalkWay_SideUnit_StairRail | MeshPart 1 p 0 s | 14.1 x 15.4 x 2.4
+Space Station Architecture/Walkway/WalkWay_SideUnit_Stair  | Model 2 p 0 s | 15.4 x 13.7 x 12.5
+Space Station Architecture/Walkway/WalkWay_SideUnit_T | Model 2 p 0 s | 30.0 x 4.0 x 16.3
+Space Station Architecture/Walkway/WalkWay_SideUnit_T_Rail_R | MeshPart 1 p 0 s | 10.2 x 6.2 x 5.3
+Space Station Architecture/Walkway/WalkWay_SideUnit_T_Rail_L | MeshPart 1 p 0 s | 10.2 x 6.2 x 5.3
+Space Station Architecture/Walkway/Center_Walkway_Unit_pCylinder26 | MeshPart 1 p 0 s | 17.0 x 6.2 x 2.4
+Space Station Architecture/Walkway/WalkWay_CenterUnit_Half | Model 6 p 0 s | 20.0 x 4.0 x 10.0
+Space Station Architecture/Walkway/WalkWay_SideUnit_Stair_Platform_B | Model 2 p 0 s | 20.0 x 4.0 x 10.3
+Space Station Architecture/Walkway/WalkWay_Flare | Model 12 p 0 s | 27.7 x 6.3 x 45.3
+Space Station Architecture/Walkway/Railing_Rotunda | Model 1 p 0 s | 18.9 x 6.2 x 2.4
+Space Station Architecture/Walkway/WalkWay_QuarterRound | Model 9 p 0 s | 20.5 x 4.0 x 20.5
+Space Station Architecture/Walkway/WalkWay_SideUnit_Stair_Platform | Model 6 p 0 s | 20.0 x 4.0 x 12.8
+/Space Station Architecture/Walkway/Cowling (Folder)
+Space Station Architecture/Walkway/Cowling/Ceiling_Cowling | Model 1 p 0 s | 18.0 x 55.8 x 62.2
+Space Station Architecture/Walkway/Cowling/Cowling_Lower_A | Model 1 p 0 s | 16.0 x 10.4 x 23.2
+Space Station Architecture/Walkway/Cowling/Model | Model 5 p 0 s | 16.0 x 17.3 x 24.5
+Space Station Architecture/Walkway/TopDeck_Railing_Large | Model 1 p 0 s | 18.4 x 6.2 x 6.6
+/Space Station Architecture/Lobby_Column_GRP (Model)
+Space Station Architecture/Lobby_Column_GRP/LobbyColumn_Base | Model 1 p 0 s | 8.7 x 11.3 x 6.1
+Space Station Architecture/Lobby_Column_GRP/Front_Column_Rivet | Model 1 p 0 s | 1.9 x 1.9 x 0.4
+Space Station Architecture/Lobby_Column_GRP/Front_Column_Flange_A | Model 1 p 0 s | 5.3 x 6.2 x 1.0
+Space Station Architecture/Lobby_Column_GRP/Front_Column_Support_C | Model 1 p 0 s | 12.5 x 14.0 x 0.9
+Space Station Architecture/Lobby_Column_GRP/LobbyColumn_Main | Model 1 p 0 s | 20.0 x 22.6 x 3.6
+Space Station Architecture/Lobby_Column_GRP/Front_Column_Flange_B | Model 1 p 0 s | 8.9 x 4.0 x 0.5
+Space Station Architecture/Lobby_Column_GRP/Front_Column_Flange_B | Model 1 p 0 s | 8.9 x 4.0 x 0.5
+Space Station Architecture/Lobby_Column_GRP/LobbyColumn_Pin | MeshPart 1 p 0 s | 0.4 x 0.4 x 0.9
+Space Station Architecture/Lobby_Column_GRP/Front_Column_Rivet | Model 1 p 0 s | 1.9 x 1.9 x 0.4
+Space Station Architecture/Lobby_Column_GRP/Front_Column_Flange_A | Model 1 p 0 s | 5.3 x 6.2 x 1.0
+/Space Station Architecture/Sleeping_Pods (Folder)
+Space Station Architecture/Sleeping_Pods/Sleeping_Pod_Grp | Model 16 p 0 s | 27.1 x 7.0 x 6.0
+Space Station Architecture/Sleeping_Pods/ClothingGroup | Model 6 p 0 s | 13.7 x 12.3 x 3.9
+Space Station Architecture/Sleeping_Pods/Pod_Curatins_A | Model 3 p 0 s | 10.9 x 4.0 x 0.1
+Space Station Architecture/Sleeping_Pods/Book_Grp | Model 8 p 0 s | 1.1 x 1.7 x 0.6
+Space Station Architecture/Sleeping_Pods/BackPack | MeshPart 1 p 0 s | 1.1 x 1.4 x 1.2
+Space Station Architecture/Sleeping_Pods/Figurine | Model 17 p 0 s | 0.6 x 1.5 x 0.8
+Space Station Architecture/Sleeping_Pods/RentalShuttle_Toy | Model 5 p 0 s | 0.9 x 0.3 x 1.0
+Space Station Architecture/Sleeping_Pods/Book_GRP | Model 8 p 0 s | 1.1 x 1.7 x 0.6
+Space Station Architecture/Sleeping_Pods/Cart_Bottle_B | Model 1 p 0 s | 0.3 x 0.9 x 0.3
+Space Station Architecture/Sleeping_Pods/Planter_Fern | Model 5 p 0 s | 1.1 x 1.2 x 1.1
+Space Station Architecture/Sleeping_Pods/Can_B | Model 1 p 0 s | 0.5 x 0.6 x 0.5
+Space Station Architecture/Sleeping_Pods/KeyboardGroup | Model 2 p 0 s | 2.3 x 0.1 x 0.6
+Space Station Architecture/Sleeping_Pods/Book_Grp | Model 13 p 0 s | 1.1 x 2.6 x 0.6
+Space Station Architecture/Sleeping_Pods/Cart_Bottle_B | Model 1 p 0 s | 0.3 x 0.9 x 0.3
+Space Station Architecture/Sleeping_Pods/Cart_Bottle_C | Model 1 p 0 s | 0.2 x 0.8 x 0.2
+Space Station Architecture/Sleeping_Pods/Planter_Fern | Model 5 p 0 s | 1.1 x 1.2 x 1.1
+Space Station Architecture/Sleeping_Pods/Cart_Bottle_C | Model 1 p 0 s | 0.2 x 0.8 x 0.2
+Space Station Architecture/Sleeping_Pods/RentalShuttle_Toy | Model 5 p 0 s | 0.9 x 0.3 x 1.0
+Space Station Architecture/Sleeping_Pods/Meshes/IntegratedShop04_FusionCell | MeshPart 1 p 0 s | 0.5 x 0.6 x 0.5
+Space Station Architecture/Sleeping_Pods/Book_Grp | Model 8 p 0 s | 1.1 x 1.7 x 0.6
+Space Station Architecture/Sleeping_Pods/KeyboardGroup | Model 2 p 0 s | 2.3 x 0.1 x 0.6
+Space Station Architecture/Sleeping_Pods/StandaloneKiosk_A | Model 3 p 0 s | 1.7 x 1.1 x 0.8
+Space Station Architecture/Sleeping_Pods/Book_Grp | Model 13 p 0 s | 1.1 x 2.6 x 0.6
+/Space Station Architecture/Space Station Shops (Folder)
+/Space Station Architecture/Space Station Shops/Ramen_Shop (Model)
+Space Station Architecture/Space Station Shops/Ramen_Shop/Cardboard_Box_A | Model 1 p 0 s | 1.8 x 1.8 x 1.8
+Space Station Architecture/Space Station Shops/Ramen_Shop/Bowls_Stack_Empty | Model 11 p 0 s | 3.2 x 1.6 x 1.2
+Space Station Architecture/Space Station Shops/Ramen_Shop/Bowls_Stack_Empty | Model 11 p 0 s | 3.2 x 1.6 x 1.2
+Space Station Architecture/Space Station Shops/Ramen_Shop/Bowls_Stack_Empty | Model 11 p 0 s | 3.2 x 1.6 x 1.2
+Space Station Architecture/Space Station Shops/Ramen_Shop/Meshes/FillinShop02_HangingSigns | MeshPart 1 p 0 s | 5.3 x 1.8 x 0.1
+Space Station Architecture/Space Station Shops/Ramen_Shop/RamenBowl | MeshPart 1 p 0 s | 1.0 x 0.4 x 1.0
+Space Station Architecture/Space Station Shops/Ramen_Shop/RamenBowl | MeshPart 1 p 0 s | 0.9 x 0.3 x 0.9
+Space Station Architecture/Space Station Shops/Ramen_Shop/RamenBowl | MeshPart 1 p 0 s | 1.0 x 0.4 x 1.0
+Space Station Architecture/Space Station Shops/Ramen_Shop/RamenSpoon | MeshPart 1 p 0 s | 0.2 x 0.1 x 0.8
+Space Station Architecture/Space Station Shops/Ramen_Shop/RamenBowl | MeshPart 1 p 0 s | 1.0 x 0.4 x 1.0
+Space Station Architecture/Space Station Shops/Ramen_Shop/RamenBowl | MeshPart 1 p 0 s | 0.9 x 0.3 x 0.9
+Space Station Architecture/Space Station Shops/Ramen_Shop/Spoon-Box | Model 10 p 0 s | 0.9 x 0.5 x 1.2
+Space Station Architecture/Space Station Shops/Ramen_Shop/RamenBowl | MeshPart 1 p 0 s | 0.9 x 0.3 x 0.9
+Space Station Architecture/Space Station Shops/Ramen_Shop/Bowls_Stack_Empty | Model 7 p 0 s | 2.2 x 1.4 x 1.0
+Space Station Architecture/Space Station Shops/Ramen_Shop/Bowls_Stack_Empty | Model 11 p 0 s | 2.2 x 1.4 x 2.0
+Space Station Architecture/Space Station Shops/Ramen_Shop/Bowls_Stack_Empty | Model 11 p 0 s | 2.2 x 1.4 x 2.0
+Space Station Architecture/Space Station Shops/Ramen_Shop/Meshes/FillinShop02_HangingSigns | MeshPart 1 p 0 s | 5.3 x 1.8 x 0.1
+/Space Station Architecture/Space Station Shops/Ramen_Shop/Bottle_Grp (Model)
+Space Station Architecture/Space Station Shops/Ramen_Shop/Bottle_Grp/Cart_Bottle_A | Model 1 p 0 s | 0.3 x 1.2 x 0.3
+Space Station Architecture/Space Station Shops/Ramen_Shop/Bottle_Grp/Cart_Bottle_A | Model 1 p 0 s | 0.3 x 1.2 x 0.3
+Space Station Architecture/Space Station Shops/Ramen_Shop/Bottle_Grp/Cart_Bottle_A | Model 1 p 0 s | 0.3 x 1.2 x 0.3
+Space Station Architecture/Space Station Shops/Ramen_Shop/Bottle_Grp/Cart_Bottle_C | Model 1 p 0 s | 0.2 x 0.8 x 0.2
+Space Station Architecture/Space Station Shops/Ramen_Shop/Bottle_Grp/Cart_Bottle_A | Model 1 p 0 s | 0.3 x 1.2 x 0.3
+Space Station Architecture/Space Station Shops/Ramen_Shop/Bottle_Grp/Cart_Bottle_B | Model 1 p 0 s | 0.3 x 0.9 x 0.3
+Space Station Architecture/Space Station Shops/Ramen_Shop/Bottle_Grp/Cart_Bottle_B | Model 1 p 0 s | 0.3 x 0.9 x 0.3
+Space Station Architecture/Space Station Shops/Ramen_Shop/Bottle_Grp/Cart_Cup_Stack | Model 1 p 0 s | 0.4 x 1.0 x 0.4
+Space Station Architecture/Space Station Shops/Ramen_Shop/Bottle_Grp/Cart_Bottle_B | Model 1 p 0 s | 0.3 x 0.9 x 0.3
+Space Station Architecture/Space Station Shops/Ramen_Shop/Bottle_Grp/Cart_Bottle_B | Model 1 p 0 s | 0.3 x 0.9 x 0.3
+Space Station Architecture/Space Station Shops/Ramen_Shop/Bottle_Grp/Cart_Bottle_B | Model 1 p 0 s | 0.3 x 0.9 x 0.3
+Space Station Architecture/Space Station Shops/Ramen_Shop/Bottle_Grp/Cart_Bottle_C | Model 1 p 0 s | 0.2 x 0.8 x 0.2
+Space Station Architecture/Space Station Shops/Ramen_Shop/Bottle_Grp/Cart_Bottle_C | Model 1 p 0 s | 0.2 x 0.8 x 0.2
+Space Station Architecture/Space Station Shops/Ramen_Shop/Bottle_Grp/Cart_Bottle_C | Model 1 p 0 s | 0.2 x 0.8 x 0.2
+Space Station Architecture/Space Station Shops/Ramen_Shop/Bottle_Grp/Cart_Bottle_C | Model 1 p 0 s | 0.2 x 0.8 x 0.2
+Space Station Architecture/Space Station Shops/Ramen_Shop/Bottle_Grp/Cart_Bottle_C | Model 1 p 0 s | 0.2 x 0.8 x 0.2
+Space Station Architecture/Space Station Shops/Ramen_Shop/Bottle_Grp/Cart_Bottle_B | Model 1 p 0 s | 0.3 x 0.9 x 0.3
+Space Station Architecture/Space Station Shops/Ramen_Shop/Bottle_Grp/Cart_Cup_Stack | Model 1 p 0 s | 0.4 x 1.0 x 0.4
+Space Station Architecture/Space Station Shops/Ramen_Shop/Bottle_Grp/Cart_Box_B | Model 1 p 0 s | 0.5 x 0.2 x 0.3
+Space Station Architecture/Space Station Shops/Ramen_Shop/Bottle_Grp/Cart_Box_A | Model 1 p 0 s | 1.3 x 0.5 x 1.9
+Space Station Architecture/Space Station Shops/Ramen_Shop/Bottle_Grp/Cart_Cup | Model 1 p 0 s | 0.4 x 0.5 x 0.4
+Space Station Architecture/Space Station Shops/Ramen_Shop/Bottle_Grp/Cart_Bottle_A | Model 1 p 0 s | 0.3 x 1.2 x 0.3
+/Space Station Architecture/Space Station Shops/Ramen_Shop/Bottle_Grp (Model)
+Space Station Architecture/Space Station Shops/Ramen_Shop/Bottle_Grp/Cart_Bottle_A | Model 1 p 0 s | 0.3 x 1.2 x 0.3
+Space Station Architecture/Space Station Shops/Ramen_Shop/Bottle_Grp/Cart_Bottle_A | Model 1 p 0 s | 0.3 x 1.2 x 0.3
+Space Station Architecture/Space Station Shops/Ramen_Shop/Bottle_Grp/Cart_Bottle_C | Model 1 p 0 s | 0.2 x 0.8 x 0.2
+Space Station Architecture/Space Station Shops/Ramen_Shop/Bottle_Grp/Cart_Bottle_A | Model 1 p 0 s | 0.3 x 1.2 x 0.3
+Space Station Architecture/Space Station Shops/Ramen_Shop/Bottle_Grp/Cart_Bottle_A | Model 1 p 0 s | 0.3 x 1.2 x 0.3
+Space Station Architecture/Space Station Shops/Ramen_Shop/Bottle_Grp/Cart_Bottle_B | Model 1 p 0 s | 0.3 x 0.9 x 0.3
+Space Station Architecture/Space Station Shops/Ramen_Shop/Bottle_Grp/Cart_Cup_Stack | Model 1 p 0 s | 0.4 x 1.0 x 0.4
+Space Station Architecture/Space Station Shops/Ramen_Shop/Bottle_Grp/Cart_Bottle_B | Model 1 p 0 s | 0.3 x 0.9 x 0.3
+Space Station Architecture/Space Station Shops/Ramen_Shop/Bottle_Grp/Cart_Bottle_B | Model 1 p 0 s | 0.3 x 0.9 x 0.3
+Space Station Architecture/Space Station Shops/Ramen_Shop/Bottle_Grp/Cart_Bottle_B | Model 1 p 0 s | 0.3 x 0.9 x 0.3
+Space Station Architecture/Space Station Shops/Ramen_Shop/Bottle_Grp/Cart_Bottle_B | Model 1 p 0 s | 0.3 x 0.9 x 0.3
+Space Station Architecture/Space Station Shops/Ramen_Shop/Bottle_Grp/Cart_Bottle_C | Model 1 p 0 s | 0.2 x 0.8 x 0.2
+Space Station Architecture/Space Station Shops/Ramen_Shop/Bottle_Grp/Cart_Bottle_C | Model 1 p 0 s | 0.2 x 0.8 x 0.2
+Space Station Architecture/Space Station Shops/Ramen_Shop/Bottle_Grp/Cart_Bottle_C | Model 1 p 0 s | 0.2 x 0.8 x 0.2
+Space Station Architecture/Space Station Shops/Ramen_Shop/Bottle_Grp/Cart_Bottle_C | Model 1 p 0 s | 0.2 x 0.8 x 0.2
+Space Station Architecture/Space Station Shops/Ramen_Shop/Bottle_Grp/Cart_Bottle_B | Model 1 p 0 s | 0.3 x 0.9 x 0.3
+Space Station Architecture/Space Station Shops/Ramen_Shop/Bottle_Grp/Cart_Bottle_C | Model 1 p 0 s | 0.2 x 0.8 x 0.2
+Space Station Architecture/Space Station Shops/Ramen_Shop/Bottle_Grp/Cart_Cup | Model 1 p 0 s | 0.4 x 0.5 x 0.4
+Space Station Architecture/Space Station Shops/Ramen_Shop/Bottle_Grp/Cart_Box_B | Model 1 p 0 s | 0.5 x 0.2 x 0.3
+Space Station Architecture/Space Station Shops/Ramen_Shop/Bottle_Grp/Cart_Box_A | Model 1 p 0 s | 1.3 x 0.5 x 1.9
+Space Station Architecture/Space Station Shops/Ramen_Shop/Bottle_Grp/Cart_Cup_Stack | Model 1 p 0 s | 0.4 x 1.0 x 0.4
+Space Station Architecture/Space Station Shops/Ramen_Shop/Bottle_Grp/Cart_Bottle_A | Model 1 p 0 s | 0.3 x 1.2 x 0.3
+/Space Station Architecture/Space Station Shops/Ramen_Shop/Bottle_Grp (Model)
+Space Station Architecture/Space Station Shops/Ramen_Shop/Bottle_Grp/Cart_Bottle_A | Model 1 p 0 s | 0.3 x 1.2 x 0.3
+Space Station Architecture/Space Station Shops/Ramen_Shop/Bottle_Grp/Cart_Bottle_A | Model 1 p 0 s | 0.3 x 1.2 x 0.3
+Space Station Architecture/Space Station Shops/Ramen_Shop/Bottle_Grp/Cart_Bottle_C | Model 1 p 0 s | 0.2 x 0.8 x 0.2
+Space Station Architecture/Space Station Shops/Ramen_Shop/Bottle_Grp/Cart_Bottle_A | Model 1 p 0 s | 0.3 x 1.2 x 0.3
+Space Station Architecture/Space Station Shops/Ramen_Shop/Bottle_Grp/Cart_Bottle_A | Model 1 p 0 s | 0.3 x 1.2 x 0.3
+Space Station Architecture/Space Station Shops/Ramen_Shop/Bottle_Grp/Cart_Cup_Stack | Model 1 p 0 s | 0.4 x 1.0 x 0.4
+Space Station Architecture/Space Station Shops/Ramen_Shop/Bottle_Grp/Cart_Bottle_B | Model 1 p 0 s | 0.3 x 0.9 x 0.3
+Space Station Architecture/Space Station Shops/Ramen_Shop/Bottle_Grp/Cart_Bottle_B | Model 1 p 0 s | 0.3 x 0.9 x 0.3
+Space Station Architecture/Space Station Shops/Ramen_Shop/Bottle_Grp/Cart_Bottle_B | Model 1 p 0 s | 0.3 x 0.9 x 0.3
+Space Station Architecture/Space Station Shops/Ramen_Shop/Bottle_Grp/Cart_Bottle_B | Model 1 p 0 s | 0.3 x 0.9 x 0.3
+Space Station Architecture/Space Station Shops/Ramen_Shop/Bottle_Grp/Cart_Bottle_B | Model 1 p 0 s | 0.3 x 0.9 x 0.3
+Space Station Architecture/Space Station Shops/Ramen_Shop/Bottle_Grp/Cart_Bottle_C | Model 1 p 0 s | 0.2 x 0.8 x 0.2
+Space Station Architecture/Space Station Shops/Ramen_Shop/Bottle_Grp/Cart_Bottle_B | Model 1 p 0 s | 0.3 x 0.9 x 0.3
+Space Station Architecture/Space Station Shops/Ramen_Shop/Bottle_Grp/Cart_Bottle_C | Model 1 p 0 s | 0.2 x 0.8 x 0.2
+Space Station Architecture/Space Station Shops/Ramen_Shop/Bottle_Grp/Cart_Bottle_C | Model 1 p 0 s | 0.2 x 0.8 x 0.2
+Space Station Architecture/Space Station Shops/Ramen_Shop/Bottle_Grp/Cart_Bottle_C | Model 1 p 0 s | 0.2 x 0.8 x 0.2
+Space Station Architecture/Space Station Shops/Ramen_Shop/Bottle_Grp/Cart_Bottle_C | Model 1 p 0 s | 0.2 x 0.8 x 0.2
+Space Station Architecture/Space Station Shops/Ramen_Shop/Bottle_Grp/Cart_Cup_Stack | Model 1 p 0 s | 0.4 x 1.0 x 0.4
+Space Station Architecture/Space Station Shops/Ramen_Shop/Bottle_Grp/Cart_Box_B | Model 1 p 0 s | 0.5 x 0.2 x 0.3
+Space Station Architecture/Space Station Shops/Ramen_Shop/Bottle_Grp/Cart_Box_A | Model 1 p 0 s | 1.3 x 0.5 x 1.9
+Space Station Architecture/Space Station Shops/Ramen_Shop/Bottle_Grp/Cart_Cup | Model 1 p 0 s | 0.4 x 0.5 x 0.4
+Space Station Architecture/Space Station Shops/Ramen_Shop/Bottle_Grp/Cart_Bottle_A | Model 1 p 0 s | 0.3 x 1.2 x 0.3
+Space Station Architecture/Space Station Shops/Ramen_Shop/Spoon-Box | Model 1 p 0 s | 0.9 x 0.5 x 1.2
+/Space Station Architecture/Space Station Shops/Ramen_Shop/IntegratedShop04_A_Ramen (Model)
+Space Station Architecture/Space Station Shops/Ramen_Shop/IntegratedShop04_A_Ramen/Meshes/IntegratedShop04_Roof | MeshPart 1 p 0 s | 20.3 x 4.2 x 15.4
+Space Station Architecture/Space Station Shops/Ramen_Shop/IntegratedShop04_A_Ramen/Meshes/IntegratedShop04_BackWalls | MeshPart 2 p 0 s | 19.1 x 8.4 x 13.5
+Space Station Architecture/Space Station Shops/Ramen_Shop/IntegratedShop04_A_Ramen/Decal_Scuff_01 | Part 1 p 0 s | 30.1 x 15.4 x 0.8
+Space Station Architecture/Space Station Shops/Ramen_Shop/IntegratedShop04_A_Ramen/Meshes/IntegratedShops_Grouped01_Shop04_Cookingcounter_01 | MeshPart 1 p 0 s | 3.4 x 0.5 x 0.2
+Space Station Architecture/Space Station Shops/Ramen_Shop/IntegratedShop04_A_Ramen/Meshes/IntegratedShop04_Door | MeshPart 1 p 0 s | 0.8 x 6.2 x 2.4
+Space Station Architecture/Space Station Shops/Ramen_Shop/IntegratedShop04_A_Ramen/Meshes/IntegratedShop04_DualMonitor01_Frame | MeshPart 1 p 0 s | 3.1 x 1.9 x 0.5
+Space Station Architecture/Space Station Shops/Ramen_Shop/IntegratedShop04_A_Ramen/Meshes/IntegratedShop04_DualMonitor02_Frame | MeshPart 1 p 0 s | 3.1 x 1.9 x 0.5
+Space Station Architecture/Space Station Shops/Ramen_Shop/IntegratedShop04_A_Ramen/Meshes/IntegratedShop04_DualMonitorMounts | MeshPart 1 p 0 s | 6.2 x 0.5 x 1.8
+Space Station Architecture/Space Station Shops/Ramen_Shop/IntegratedShop04_A_Ramen/Meshes/IntegratedShop04_DualMonitorScreen01 | MeshPart 1 p 0 s | 2.8 x 1.5 x 0.0
+Space Station Architecture/Space Station Shops/Ramen_Shop/IntegratedShop04_A_Ramen/Meshes/IntegratedShop04_DualMonitorScreen02 | MeshPart 1 p 0 s | 2.8 x 1.5 x 0.0
+Space Station Architecture/Space Station Shops/Ramen_Shop/IntegratedShop04_A_Ramen/Meshes/IntegratedShops_Grouped01_Shop04_Cookingcounter_02 | MeshPart 1 p 0 s | 3.3 x 0.1 x 1.5
+Space Station Architecture/Space Station Shops/Ramen_Shop/IntegratedShop04_A_Ramen/CookingSmoke | Part 1 p 0 s | 0.9 x 1.4 x 3.5
+Space Station Architecture/Space Station Shops/Ramen_Shop/IntegratedShop04_A_Ramen/Decal_Scuff_01 | Part 1 p 0 s | 8.3 x 4.0 x 0.8
+Space Station Architecture/Space Station Shops/Ramen_Shop/IntegratedShop04_A_Ramen/Decal_Scuff_01 | Part 1 p 0 s | 8.3 x 4.0 x 0.8
+Space Station Architecture/Space Station Shops/Ramen_Shop/IntegratedShop04_A_Ramen/Meshes/IntegratedShops_Grouped01_Shop04_Cookingcounter_03 | MeshPart 1 p 0 s | 15.6 x 8.9 x 7.4
+Space Station Architecture/Space Station Shops/Ramen_Shop/IntegratedShop04_A_Ramen/Meshes/IntegratedShop04_RoofVents | MeshPart 1 p 0 s | 16.9 x 2.2 x 15.5
+Space Station Architecture/Space Station Shops/Ramen_Shop/IntegratedShop04_A_Ramen/Meshes/IntegratedShop04_MediumConsole_Screen | MeshPart 1 p 0 s | 0.6 x 0.8 x 4.2
+Space Station Architecture/Space Station Shops/Ramen_Shop/IntegratedShop04_A_Ramen/Integrated_Vend_Ramen_Sign01 | Model 18 p 0 s | 11.7 x 1.5 x 4.0
+Space Station Architecture/Space Station Shops/Ramen_Shop/IntegratedShop04_A_Ramen/Part | Part 1 p 0 s | 13.5 x 0.1 x 2.0
+Space Station Architecture/Space Station Shops/Ramen_Shop/IntegratedShop04_A_Ramen/Decal_Scuff_01 | Part 1 p 0 s | 30.1 x 3.6 x 0.8
+Space Station Architecture/Space Station Shops/Ramen_Shop/Shelving | Model 6 p 0 s | 10.3 x 17.7 x 3.3
+Space Station Architecture/Space Station Shops/Ramen_Shop/Lounge_Stool_Low | Model 5 p 1 s | 2.2 x 3.4 x 2.0
+Space Station Architecture/Space Station Shops/Ramen_Shop/Lounge_Stool_Low | Model 5 p 1 s | 2.2 x 3.4 x 2.0
+Space Station Architecture/Space Station Shops/Ramen_Shop/Lounge_Stool_Low | Model 5 p 1 s | 2.2 x 3.4 x 2.0
+Space Station Architecture/Space Station Shops/Armor_Shop | Model 69 p 1 s | 20.4 x 12.6 x 17.6
+Space Station Architecture/Space Station Shops/Plant_Shop | Model 174 p 0 s | 21.5 x 17.6 x 17.5
+Space Station Architecture/Space Station Shops/Diner_Shop | Model 106 p 8 s | 25.0 x 19.7 x 12.5
+Space Station Architecture/Space Station Shops/Restaurant_Shop | Model 91 p 5 s | 34.5 x 17.8 x 43.9
+Space Station Architecture/Space Station Shops/VR_Shop | Model 52 p 5 s | 20.4 x 12.8 x 18.8
+/Space Station Architecture/Space Station Shops/SubOrbit_Shop (Model)
+/Space Station Architecture/Space Station Shops/SubOrbit_Shop/IntegratedShop02_D-SubOrbital (Model)
+Space Station Architecture/Space Station Shops/SubOrbit_Shop/IntegratedShop02_D-SubOrbital/Neons | Model 62 p 0 s | 32.3 x 16.3 x 27.5
+Space Station Architecture/Space Station Shops/SubOrbit_Shop/IntegratedShop02_D-SubOrbital/PrimaryLight | Part 1 p 0 s | 18.7 x 1.0 x 3.0
+Space Station Architecture/Space Station Shops/SubOrbit_Shop/IntegratedShop02_D-SubOrbital/CounterBase | MeshPart 1 p 0 s | 31.0 x 2.8 x 7.3
+Space Station Architecture/Space Station Shops/SubOrbit_Shop/IntegratedShop02_D-SubOrbital/DanceFloor | MeshPart 1 p 0 s | 29.6 x 0.1 x 17.7
+Space Station Architecture/Space Station Shops/SubOrbit_Shop/IntegratedShop02_D-SubOrbital/FrontFacade | MeshPart 1 p 0 s | 32.3 x 15.7 x 12.1
+Space Station Architecture/Space Station Shops/SubOrbit_Shop/IntegratedShop02_D-SubOrbital/RearPillars | MeshPart 1 p 0 s | 32.3 x 15.6 x 6.4
+Space Station Architecture/Space Station Shops/SubOrbit_Shop/IntegratedShop02_D-SubOrbital/Ceiling | MeshPart 1 p 0 s | 30.4 x 1.0 x 20.3
+Space Station Architecture/Space Station Shops/SubOrbit_Shop/IntegratedShop02_D-SubOrbital/StagingFloor | MeshPart 1 p 0 s | 30.7 x 0.1 x 7.8
+Space Station Architecture/Space Station Shops/SubOrbit_Shop/IntegratedShop02_D-SubOrbital/MainBody | MeshPart 1 p 0 s | 31.4 x 15.9 x 23.6
+Space Station Architecture/Space Station Shops/SubOrbit_Shop/IntegratedShop02_D-SubOrbital/Stool | Model 5 p 2 s | 2.3 x 3.0 x 2.5
+Space Station Architecture/Space Station Shops/SubOrbit_Shop/IntegratedShop02_D-SubOrbital/Stool | Model 5 p 2 s | 2.3 x 3.0 x 2.5
+Space Station Architecture/Space Station Shops/SubOrbit_Shop/IntegratedShop02_D-SubOrbital/Stool | Model 5 p 2 s | 2.3 x 3.0 x 2.5
+Space Station Architecture/Space Station Shops/SubOrbit_Shop/IntegratedShop02_D-SubOrbital/Stool | Model 5 p 2 s | 2.3 x 3.0 x 2.5
+Space Station Architecture/Space Station Shops/SubOrbit_Shop/IntegratedShop02_D-SubOrbital/Pipe_Straight_5m | MeshPart 1 p 0 s | 1.7 x 8.7 x 1.7
+Space Station Architecture/Space Station Shops/SubOrbit_Shop/IntegratedShop02_D-SubOrbital/Pipe_Straight_5m | MeshPart 1 p 0 s | 1.7 x 8.7 x 1.7
+Space Station Architecture/Space Station Shops/SubOrbit_Shop/IntegratedShop02_D-SubOrbital/Rope_Barrier | Model 14 p 0 s | 3.7 x 1.0 x 4.8
+Space Station Architecture/Space Station Shops/SubOrbit_Shop/IntegratedShop02_D-SubOrbital/Pipe_Straight_5m | MeshPart 1 p 0 s | 1.7 x 8.7 x 1.7
+Space Station Architecture/Space Station Shops/SubOrbit_Shop/IntegratedShop02_D-SubOrbital/LightFrame | Part 2 p 0 s | 0.2 x 0.6 x 1.3
+Space Station Architecture/Space Station Shops/SubOrbit_Shop/IntegratedShop02_D-SubOrbital/LightFrame | Part 2 p 0 s | 0.2 x 0.6 x 1.3
+Space Station Architecture/Space Station Shops/SubOrbit_Shop/IntegratedShop02_D-SubOrbital/LightFrame | Part 2 p 0 s | 0.2 x 0.6 x 1.3
+Space Station Architecture/Space Station Shops/SubOrbit_Shop/IntegratedShop02_D-SubOrbital/LightFrame | Part 2 p 0 s | 0.2 x 0.6 x 1.3
+Space Station Architecture/Space Station Shops/SubOrbit_Shop/IntegratedShop02_D-SubOrbital/LightFrame | Part 2 p 0 s | 0.2 x 0.6 x 1.3
+Space Station Architecture/Space Station Shops/SubOrbit_Shop/IntegratedShop02_D-SubOrbital/LightFrame | Part 2 p 0 s | 0.2 x 0.6 x 1.3
+Space Station Architecture/Space Station Shops/SubOrbit_Shop/IntegratedShop02_D-SubOrbital/AreaSmoke | Part 1 p 0 s | 29.4 x 2.4 x 23.5
+Space Station Architecture/Space Station Shops/SubOrbit_Shop/IntegratedShop02_D-SubOrbital/Meshes/CoffeeTables_pPipe3 | MeshPart 2 p 0 s | 4.5 x 6.7 x 0.9
+Space Station Architecture/Space Station Shops/SubOrbit_Shop/IntegratedShop02_D-SubOrbital/Meshes/CoffeeTables_pPipe3 | MeshPart 2 p 0 s | 4.5 x 6.7 x 0.9
+Space Station Architecture/Space Station Shops/SubOrbit_Shop/IntegratedShop02_D-SubOrbital/Meshes/CoffeeTables_pPipe3 | MeshPart 2 p 0 s | 4.5 x 6.7 x 0.9
+Space Station Architecture/Space Station Shops/SubOrbit_Shop/IntegratedShop02_D-SubOrbital/Meshes/CoffeeTables_pPipe3 | MeshPart 2 p 0 s | 4.5 x 6.7 x 0.9
+Space Station Architecture/Space Station Shops/SubOrbit_Shop/IntegratedShop02_D-SubOrbital/Meshes/CoffeeTables_pPipe3 | MeshPart 2 p 0 s | 4.5 x 6.7 x 0.9
+Space Station Architecture/Space Station Shops/SubOrbit_Shop/IntegratedShop02_D-SubOrbital/Spinning_Light_GRP | Model 7 p 0 s | 4.8 x 1.8 x 0.7
+Space Station Architecture/Space Station Shops/SubOrbit_Shop/IntegratedShop02_D-SubOrbital/Spinning_Light_GRP | Model 7 p 0 s | 4.8 x 1.8 x 0.7
+Space Station Architecture/Space Station Shops/SubOrbit_Shop/IntegratedShop02_D-SubOrbital/Rope_Barrier | Model 14 p 0 s | 3.7 x 1.0 x 4.8
+Space Station Architecture/Space Station Shops/SubOrbit_Shop/IntegratedShop02_D-SubOrbital/Pipe_Straight_5m | MeshPart 1 p 0 s | 1.7 x 8.7 x 1.7
+Space Station Architecture/Space Station Shops/SubOrbit_Shop/IntegratedShop02_D-SubOrbital/Rope_Barrier | Model 14 p 0 s | 3.7 x 1.0 x 4.8
+Space Station Architecture/Space Station Shops/SubOrbit_Shop/IntegratedShop02_D-SubOrbital/Rope_Barrier | Model 14 p 0 s | 3.7 x 1.0 x 4.8
+Space Station Architecture/Space Station Shops/SubOrbit_Shop/IntegratedShop02_D-SubOrbital/Spinning_Light_GRP | Model 7 p 0 s | 4.8 x 1.8 x 0.7
+Space Station Architecture/Space Station Shops/SubOrbit_Shop/RubberFloorMat | Model 1 p 0 s | 4.6 x 0.2 x 3.2
+Space Station Architecture/Space Station Shops/SubOrbit_Shop/Hightop | Model 19 p 3 s | 5.9 x 4.6 x 5.2
+Space Station Architecture/Space Station Shops/SubOrbit_Shop/Hightop | Model 19 p 3 s | 5.9 x 4.6 x 5.2
+Space Station Architecture/Space Station Shops/SubOrbit_Shop/Meshes/IntegratedShop02_A_Bar_Bottle21 | MeshPart 1 p 0 s | 0.4 x 1.2 x 0.4
+Space Station Architecture/Space Station Shops/SubOrbit_Shop/Meshes/IntegratedShop02_A_Bar_Bottle20 | MeshPart 1 p 0 s | 0.4 x 1.7 x 0.4
+Space Station Architecture/Space Station Shops/SubOrbit_Shop/Meshes/IntegratedShop02_A_Bar_Bottle20 | MeshPart 1 p 0 s | 0.4 x 1.7 x 0.4
+Space Station Architecture/Space Station Shops/SubOrbit_Shop/ShoeBot01-Dancing | Model 23 p 1 s | 10.5 x 3.5 x 4.3
+Space Station Architecture/Space Station Shops/SubOrbit_Shop/Hightop | Model 4 p 0 s | 2.5 x 4.6 x 2.5
+Space Station Architecture/Space Station Shops/SubOrbit_Shop/Hightop | Model 4 p 0 s | 2.5 x 4.6 x 2.5
+Space Station Architecture/Space Station Shops/SubOrbit_Shop/Hightop | Model 4 p 0 s | 2.5 x 4.6 x 2.5
+Space Station Architecture/Space Station Shops/SubOrbit_Shop/Hightop | Model 4 p 0 s | 2.5 x 4.6 x 2.5
+/Space Station Architecture/Space Station Shops/NeoVeg_Shop (Model)
+Space Station Architecture/Space Station Shops/NeoVeg_Shop/DeskTop_Kiosk | Model 4 p 0 s | 1.7 x 1.7 x 1.2
+Space Station Architecture/Space Station Shops/NeoVeg_Shop/RamenBowl | MeshPart 1 p 0 s | 1.0 x 0.4 x 1.0
+Space Station Architecture/Space Station Shops/NeoVeg_Shop/RamenBowl | MeshPart 1 p 0 s | 1.0 x 0.4 x 1.0
+Space Station Architecture/Space Station Shops/NeoVeg_Shop/Succulent | Model 3 p 0 s | 1.3 x 1.9 x 1.1
+/Space Station Architecture/Space Station Shops/NeoVeg_Shop/Bottle_Grp (Model)
+Space Station Architecture/Space Station Shops/NeoVeg_Shop/Bottle_Grp/Cart_Bottle_A | Model 1 p 0 s | 0.3 x 1.2 x 0.3
+Space Station Architecture/Space Station Shops/NeoVeg_Shop/Bottle_Grp/Cart_Bottle_C | Model 1 p 0 s | 0.2 x 0.8 x 0.2
+Space Station Architecture/Space Station Shops/NeoVeg_Shop/Bottle_Grp/Cart_Bottle_A | Model 1 p 0 s | 0.3 x 1.2 x 0.3
+Space Station Architecture/Space Station Shops/NeoVeg_Shop/Bottle_Grp/Cart_Bottle_A | Model 1 p 0 s | 0.3 x 1.2 x 0.3
+Space Station Architecture/Space Station Shops/NeoVeg_Shop/Bottle_Grp/Cart_Bottle_A | Model 1 p 0 s | 0.3 x 1.2 x 0.3
+Space Station Architecture/Space Station Shops/NeoVeg_Shop/Bottle_Grp/Cart_Bottle_B | Model 1 p 0 s | 0.3 x 0.9 x 0.3
+Space Station Architecture/Space Station Shops/NeoVeg_Shop/Bottle_Grp/Cart_Bottle_B | Model 1 p 0 s | 0.3 x 0.9 x 0.3
+Space Station Architecture/Space Station Shops/NeoVeg_Shop/Bottle_Grp/Cart_Bottle_B | Model 1 p 0 s | 0.3 x 0.9 x 0.3
+Space Station Architecture/Space Station Shops/NeoVeg_Shop/Bottle_Grp/Cart_Bottle_B | Model 1 p 0 s | 0.3 x 0.9 x 0.3
+Space Station Architecture/Space Station Shops/NeoVeg_Shop/Bottle_Grp/Cart_Bottle_B | Model 1 p 0 s | 0.3 x 0.9 x 0.3
+Space Station Architecture/Space Station Shops/NeoVeg_Shop/Bottle_Grp/Cart_Cup_Stack | Model 1 p 0 s | 0.4 x 1.0 x 0.4
+Space Station Architecture/Space Station Shops/NeoVeg_Shop/Bottle_Grp/Cart_Bottle_B | Model 1 p 0 s | 0.3 x 0.9 x 0.3
+Space Station Architecture/Space Station Shops/NeoVeg_Shop/Bottle_Grp/Cart_Bottle_C | Model 1 p 0 s | 0.2 x 0.8 x 0.2
+Space Station Architecture/Space Station Shops/NeoVeg_Shop/Bottle_Grp/Cart_Bottle_C | Model 1 p 0 s | 0.2 x 0.8 x 0.2
+Space Station Architecture/Space Station Shops/NeoVeg_Shop/Bottle_Grp/Cart_Bottle_C | Model 1 p 0 s | 0.2 x 0.8 x 0.2
+Space Station Architecture/Space Station Shops/NeoVeg_Shop/Bottle_Grp/Cart_Bottle_C | Model 1 p 0 s | 0.2 x 0.8 x 0.2
+Space Station Architecture/Space Station Shops/NeoVeg_Shop/Bottle_Grp/Cart_Bottle_C | Model 1 p 0 s | 0.2 x 0.8 x 0.2
+Space Station Architecture/Space Station Shops/NeoVeg_Shop/Bottle_Grp/Cart_Cup_Stack | Model 1 p 0 s | 0.4 x 1.0 x 0.4
+Space Station Architecture/Space Station Shops/NeoVeg_Shop/Bottle_Grp/Cart_Box_B | Model 1 p 0 s | 0.5 x 0.2 x 0.3
+Space Station Architecture/Space Station Shops/NeoVeg_Shop/Bottle_Grp/Cart_Box_A | Model 1 p 0 s | 1.3 x 0.5 x 1.9
+Space Station Architecture/Space Station Shops/NeoVeg_Shop/Bottle_Grp/Cart_Cup | Model 1 p 0 s | 0.4 x 0.5 x 0.4
+Space Station Architecture/Space Station Shops/NeoVeg_Shop/Bottle_Grp/Cart_Bottle_A | Model 1 p 0 s | 0.3 x 1.2 x 0.3
+/Space Station Architecture/Space Station Shops/NeoVeg_Shop/Bottle_Grp (Model)
+Space Station Architecture/Space Station Shops/NeoVeg_Shop/Bottle_Grp/Cart_Bottle_A | Model 1 p 0 s | 0.3 x 1.2 x 0.3
+Space Station Architecture/Space Station Shops/NeoVeg_Shop/Bottle_Grp/Cart_Bottle_C | Model 1 p 0 s | 0.2 x 0.8 x 0.2
+Space Station Architecture/Space Station Shops/NeoVeg_Shop/Bottle_Grp/Cart_Bottle_A | Model 1 p 0 s | 0.3 x 1.2 x 0.3
+Space Station Architecture/Space Station Shops/NeoVeg_Shop/Bottle_Grp/Cart_Bottle_A | Model 1 p 0 s | 0.3 x 1.2 x 0.3
+Space Station Architecture/Space Station Shops/NeoVeg_Shop/Bottle_Grp/Cart_Bottle_A | Model 1 p 0 s | 0.3 x 1.2 x 0.3
+Space Station Architecture/Space Station Shops/NeoVeg_Shop/Bottle_Grp/Cart_Cup_Stack | Model 1 p 0 s | 0.4 x 1.0 x 0.4
+Space Station Architecture/Space Station Shops/NeoVeg_Shop/Bottle_Grp/Cart_Bottle_B | Model 1 p 0 s | 0.3 x 0.9 x 0.3
+Space Station Architecture/Space Station Shops/NeoVeg_Shop/Bottle_Grp/Cart_Bottle_B | Model 1 p 0 s | 0.3 x 0.9 x 0.3
+Space Station Architecture/Space Station Shops/NeoVeg_Shop/Bottle_Grp/Cart_Bottle_B | Model 1 p 0 s | 0.3 x 0.9 x 0.3
+Space Station Architecture/Space Station Shops/NeoVeg_Shop/Bottle_Grp/Cart_Bottle_B | Model 1 p 0 s | 0.3 x 0.9 x 0.3
+Space Station Architecture/Space Station Shops/NeoVeg_Shop/Bottle_Grp/Cart_Bottle_B | Model 1 p 0 s | 0.3 x 0.9 x 0.3
+Space Station Architecture/Space Station Shops/NeoVeg_Shop/Bottle_Grp/Cart_Bottle_C | Model 1 p 0 s | 0.2 x 0.8 x 0.2
+Space Station Architecture/Space Station Shops/NeoVeg_Shop/Bottle_Grp/Cart_Bottle_C | Model 1 p 0 s | 0.2 x 0.8 x 0.2
+Space Station Architecture/Space Station Shops/NeoVeg_Shop/Bottle_Grp/Cart_Bottle_C | Model 1 p 0 s | 0.2 x 0.8 x 0.2
+Space Station Architecture/Space Station Shops/NeoVeg_Shop/Bottle_Grp/Cart_Bottle_C | Model 1 p 0 s | 0.2 x 0.8 x 0.2
+Space Station Architecture/Space Station Shops/NeoVeg_Shop/Bottle_Grp/Cart_Bottle_C | Model 1 p 0 s | 0.2 x 0.8 x 0.2
+Space Station Architecture/Space Station Shops/NeoVeg_Shop/Bottle_Grp/Cart_Bottle_B | Model 1 p 0 s | 0.3 x 0.9 x 0.3
+Space Station Architecture/Space Station Shops/NeoVeg_Shop/Bottle_Grp/Cart_Cup_Stack | Model 1 p 0 s | 0.4 x 1.0 x 0.4
+Space Station Architecture/Space Station Shops/NeoVeg_Shop/Bottle_Grp/Cart_Bottle_A | Model 1 p 0 s | 0.3 x 1.2 x 0.3
+Space Station Architecture/Space Station Shops/NeoVeg_Shop/Bottle_Grp/Cart_Box_A | Model 1 p 0 s | 1.3 x 0.5 x 1.9
+Space Station Architecture/Space Station Shops/NeoVeg_Shop/Bottle_Grp/Cart_Cup | Model 1 p 0 s | 0.4 x 0.5 x 0.4
+Space Station Architecture/Space Station Shops/NeoVeg_Shop/Bottle_Grp/Cart_Box_B | Model 1 p 0 s | 0.5 x 0.2 x 0.3
+/Space Station Architecture/Space Station Shops/NeoVeg_Shop/Bottle_Grp (Model)
+Space Station Architecture/Space Station Shops/NeoVeg_Shop/Bottle_Grp/Cart_Bottle_A | Model 1 p 0 s | 0.3 x 1.2 x 0.3
+Space Station Architecture/Space Station Shops/NeoVeg_Shop/Bottle_Grp/Cart_Bottle_A | Model 1 p 0 s | 0.3 x 1.2 x 0.3
+Space Station Architecture/Space Station Shops/NeoVeg_Shop/Bottle_Grp/Cart_Bottle_A | Model 1 p 0 s | 0.3 x 1.2 x 0.3
+Space Station Architecture/Space Station Shops/NeoVeg_Shop/Bottle_Grp/Cart_Bottle_C | Model 1 p 0 s | 0.2 x 0.8 x 0.2
+Space Station Architecture/Space Station Shops/NeoVeg_Shop/Bottle_Grp/Cart_Bottle_A | Model 1 p 0 s | 0.3 x 1.2 x 0.3
+Space Station Architecture/Space Station Shops/NeoVeg_Shop/Bottle_Grp/Cart_Bottle_B | Model 1 p 0 s | 0.3 x 0.9 x 0.3
+Space Station Architecture/Space Station Shops/NeoVeg_Shop/Bottle_Grp/Cart_Bottle_B | Model 1 p 0 s | 0.3 x 0.9 x 0.3
+Space Station Architecture/Space Station Shops/NeoVeg_Shop/Bottle_Grp/Cart_Bottle_B | Model 1 p 0 s | 0.3 x 0.9 x 0.3
+Space Station Architecture/Space Station Shops/NeoVeg_Shop/Bottle_Grp/Cart_Bottle_B | Model 1 p 0 s | 0.3 x 0.9 x 0.3
+Space Station Architecture/Space Station Shops/NeoVeg_Shop/Bottle_Grp/Cart_Bottle_B | Model 1 p 0 s | 0.3 x 0.9 x 0.3
+Space Station Architecture/Space Station Shops/NeoVeg_Shop/Bottle_Grp/Cart_Cup_Stack | Model 1 p 0 s | 0.4 x 1.0 x 0.4
+Space Station Architecture/Space Station Shops/NeoVeg_Shop/Bottle_Grp/Cart_Bottle_B | Model 1 p 0 s | 0.3 x 0.9 x 0.3
+Space Station Architecture/Space Station Shops/NeoVeg_Shop/Bottle_Grp/Cart_Bottle_C | Model 1 p 0 s | 0.2 x 0.8 x 0.2
+Space Station Architecture/Space Station Shops/NeoVeg_Shop/Bottle_Grp/Cart_Bottle_C | Model 1 p 0 s | 0.2 x 0.8 x 0.2
+Space Station Architecture/Space Station Shops/NeoVeg_Shop/Bottle_Grp/Cart_Bottle_C | Model 1 p 0 s | 0.2 x 0.8 x 0.2
+Space Station Architecture/Space Station Shops/NeoVeg_Shop/Bottle_Grp/Cart_Bottle_C | Model 1 p 0 s | 0.2 x 0.8 x 0.2
+Space Station Architecture/Space Station Shops/NeoVeg_Shop/Bottle_Grp/Cart_Bottle_C | Model 1 p 0 s | 0.2 x 0.8 x 0.2
+Space Station Architecture/Space Station Shops/NeoVeg_Shop/Bottle_Grp/Cart_Cup_Stack | Model 1 p 0 s | 0.4 x 1.0 x 0.4
+Space Station Architecture/Space Station Shops/NeoVeg_Shop/Bottle_Grp/Cart_Bottle_A | Model 1 p 0 s | 0.3 x 1.2 x 0.3
+Space Station Architecture/Space Station Shops/NeoVeg_Shop/Bottle_Grp/Cart_Box_A | Model 1 p 0 s | 1.3 x 0.5 x 1.9
+Space Station Architecture/Space Station Shops/NeoVeg_Shop/Bottle_Grp/Cart_Cup | Model 1 p 0 s | 0.4 x 0.5 x 0.4
+Space Station Architecture/Space Station Shops/NeoVeg_Shop/Bottle_Grp/Cart_Box_B | Model 1 p 0 s | 0.5 x 0.2 x 0.3
+/Space Station Architecture/Space Station Shops/NeoVeg_Shop/Bottle_Grp (Model)
+Space Station Architecture/Space Station Shops/NeoVeg_Shop/Bottle_Grp/Cart_Bottle_C | Model 1 p 0 s | 0.2 x 0.8 x 0.2
+Space Station Architecture/Space Station Shops/NeoVeg_Shop/Bottle_Grp/Cart_Bottle_A | Model 1 p 0 s | 0.3 x 1.2 x 0.3
+Space Station Architecture/Space Station Shops/NeoVeg_Shop/Bottle_Grp/Cart_Bottle_A | Model 1 p 0 s | 0.3 x 1.2 x 0.3
+Space Station Architecture/Space Station Shops/NeoVeg_Shop/Bottle_Grp/Cart_Bottle_A | Model 1 p 0 s | 0.3 x 1.2 x 0.3
+Space Station Architecture/Space Station Shops/NeoVeg_Shop/Bottle_Grp/Cart_Bottle_A | Model 1 p 0 s | 0.3 x 1.2 x 0.3
+Space Station Architecture/Space Station Shops/NeoVeg_Shop/Bottle_Grp/Cart_Bottle_B | Model 1 p 0 s | 0.3 x 0.9 x 0.3
+Space Station Architecture/Space Station Shops/NeoVeg_Shop/Bottle_Grp/Cart_Bottle_B | Model 1 p 0 s | 0.3 x 0.9 x 0.3
+Space Station Architecture/Space Station Shops/NeoVeg_Shop/Bottle_Grp/Cart_Bottle_B | Model 1 p 0 s | 0.3 x 0.9 x 0.3
+Space Station Architecture/Space Station Shops/NeoVeg_Shop/Bottle_Grp/Cart_Cup_Stack | Model 1 p 0 s | 0.4 x 1.0 x 0.4
+Space Station Architecture/Space Station Shops/NeoVeg_Shop/Bottle_Grp/Cart_Bottle_B | Model 1 p 0 s | 0.3 x 0.9 x 0.3
+Space Station Architecture/Space Station Shops/NeoVeg_Shop/Bottle_Grp/Cart_Bottle_B | Model 1 p 0 s | 0.3 x 0.9 x 0.3
+Space Station Architecture/Space Station Shops/NeoVeg_Shop/Bottle_Grp/Cart_Bottle_C | Model 1 p 0 s | 0.2 x 0.8 x 0.2
+Space Station Architecture/Space Station Shops/NeoVeg_Shop/Bottle_Grp/Cart_Bottle_C | Model 1 p 0 s | 0.2 x 0.8 x 0.2
+Space Station Architecture/Space Station Shops/NeoVeg_Shop/Bottle_Grp/Cart_Bottle_B | Model 1 p 0 s | 0.3 x 0.9 x 0.3
+Space Station Architecture/Space Station Shops/NeoVeg_Shop/Bottle_Grp/Cart_Bottle_C | Model 1 p 0 s | 0.2 x 0.8 x 0.2
+Space Station Architecture/Space Station Shops/NeoVeg_Shop/Bottle_Grp/Cart_Bottle_C | Model 1 p 0 s | 0.2 x 0.8 x 0.2
+Space Station Architecture/Space Station Shops/NeoVeg_Shop/Bottle_Grp/Cart_Bottle_C | Model 1 p 0 s | 0.2 x 0.8 x 0.2
+Space Station Architecture/Space Station Shops/NeoVeg_Shop/Bottle_Grp/Cart_Cup | Model 1 p 0 s | 0.4 x 0.5 x 0.4
+Space Station Architecture/Space Station Shops/NeoVeg_Shop/Bottle_Grp/Cart_Bottle_A | Model 1 p 0 s | 0.3 x 1.2 x 0.3
+Space Station Architecture/Space Station Shops/NeoVeg_Shop/Bottle_Grp/Cart_Box_A | Model 1 p 0 s | 1.3 x 0.5 x 1.9
+Space Station Architecture/Space Station Shops/NeoVeg_Shop/Bottle_Grp/Cart_Cup_Stack | Model 1 p 0 s | 0.4 x 1.0 x 0.4
+Space Station Architecture/Space Station Shops/NeoVeg_Shop/Bottle_Grp/Cart_Box_B | Model 1 p 0 s | 0.5 x 0.2 x 0.3
+/Space Station Architecture/Space Station Shops/NeoVeg_Shop/FillShop01_B_Bagel (Model)
+Space Station Architecture/Space Station Shops/NeoVeg_Shop/FillShop01_B_Bagel/Mount | MeshPart 1 p 0 s | 1.4 x 0.4 x 0.8
+Space Station Architecture/Space Station Shops/NeoVeg_Shop/FillShop01_B_Bagel/Sml_Vendor_SquareCutin02_A | Model 3 p 2 s | 0.2 x 4.3 x 4.1
+Space Station Architecture/Space Station Shops/NeoVeg_Shop/FillShop01_B_Bagel/Columns | MeshPart 1 p 0 s | 10.4 x 11.4 x 11.9
+Space Station Architecture/Space Station Shops/NeoVeg_Shop/FillShop01_B_Bagel/Meshes/FillShop01_Sidepanels (1) | MeshPart 1 p 0 s | 9.0 x 4.6 x 0.4
+Space Station Architecture/Space Station Shops/NeoVeg_Shop/FillShop01_B_Bagel/Sml_Vendor_SquareCutin02_B | Model 4 p 2 s | 0.2 x 4.3 x 4.1
+Space Station Architecture/Space Station Shops/NeoVeg_Shop/FillShop01_B_Bagel/Model | Model 0 p 0 s | 0.0 x 0.0 x 0.0
+Space Station Architecture/Space Station Shops/NeoVeg_Shop/FillShop01_B_Bagel/Light | MeshPart 1 p 0 s | 0.6 x 0.5 x 0.6
+Space Station Architecture/Space Station Shops/NeoVeg_Shop/FillShop01_B_Bagel/Neon | MeshPart 1 p 0 s | 9.1 x 0.9 x 9.9
+Space Station Architecture/Space Station Shops/NeoVeg_Shop/FillShop01_B_Bagel/Screen | MeshPart 1 p 0 s | 1.2 x 3.8 x 2.0
+Space Station Architecture/Space Station Shops/NeoVeg_Shop/FillShop01_B_Bagel/CounterShield | MeshPart 1 p 0 s | 0.2 x 5.4 x 1.8
+Space Station Architecture/Space Station Shops/NeoVeg_Shop/FillShop01_B_Bagel/BackHallway_SimpleLight | Model 3 p 0 s | 1.7 x 0.7 x 3.7
+Space Station Architecture/Space Station Shops/NeoVeg_Shop/FillShop01_B_Bagel/FillShop01_Roof (1) | MeshPart 1 p 0 s | 11.1 x 4.0 x 12.3
+Space Station Architecture/Space Station Shops/NeoVeg_Shop/FillShop01_B_Bagel/Meshes/FillShop01_Awning (1) | MeshPart 1 p 0 s | 10.1 x 2.7 x 4.1
+Space Station Architecture/Space Station Shops/NeoVeg_Shop/FillShop01_B_Bagel/Meshes/FillShop01_Awning_Frame (1) | MeshPart 1 p 0 s | 10.2 x 3.9 x 4.4
+Space Station Architecture/Space Station Shops/NeoVeg_Shop/FillShop01_B_Bagel/Meshes/FillShop01_CoolerBoxGlass (1) | MeshPart 1 p 0 s | 8.5 x 0.8 x 2.1
+Space Station Architecture/Space Station Shops/NeoVeg_Shop/FillShop01_B_Bagel/Meshes/FillShop01_Cooler_Panels (1) | MeshPart 1 p 0 s | 8.6 x 4.3 x 2.5
+Space Station Architecture/Space Station Shops/NeoVeg_Shop/FillShop01_B_Bagel/Meshes/FillShop01_CounterSide | MeshPart 2 p 0 s | 2.1 x 0.2 x 9.9
+Space Station Architecture/Space Station Shops/NeoVeg_Shop/FillShop01_B_Bagel/Meshes/FillShop01_CounterSide | MeshPart 2 p 0 s | 2.1 x 0.2 x 9.9
+Space Station Architecture/Space Station Shops/NeoVeg_Shop/FillShop01_B_Bagel/Meshes/FillShop01_Counter_Front | MeshPart 2 p 0 s | 8.9 x 0.2 x 3.4
+Space Station Architecture/Space Station Shops/NeoVeg_Shop/FillShop01_B_Bagel/Meshes/FillShop01_FillShop01_B1:Frame1 (1) | MeshPart 1 p 0 s | 1.7 x 4.2 x 2.5
+Space Station Architecture/Space Station Shops/NeoVeg_Shop/FillShop01_B_Bagel/Meshes/FillShop01_Metal_Trim (1) | MeshPart 1 p 0 s | 10.7 x 13.0 x 15.0
+Space Station Architecture/Space Station Shops/NeoVeg_Shop/FillShop01_B_Bagel/Meshes/Wok | MeshPart 1 p 0 s | 1.5 x 0.4 x 2.5
+Space Station Architecture/Space Station Shops/NeoVeg_Shop/FillShop01_B_Bagel/Meshes/FillShop01_Sidepanels (1) | MeshPart 1 p 0 s | 9.9 x 4.6 x 0.4
+Space Station Architecture/Space Station Shops/NeoVeg_Shop/FillShop01_B_Bagel/Meshes/FillShop01_Sidepanels (1) | MeshPart 1 p 0 s | 9.9 x 4.6 x 0.4
+Space Station Architecture/Space Station Shops/NeoVeg_Shop/FillShop01_B_Bagel/Decal_Scuff_01 | Part 1 p 0 s | 16.8 x 4.6 x 0.1
+Space Station Architecture/Space Station Shops/NeoVeg_Shop/FillShop01_B_Bagel/Decal_Scuff_01 | Part 1 p 0 s | 16.8 x 4.6 x 0.8
+Space Station Architecture/Space Station Shops/NeoVeg_Shop/FillShop01_B_Bagel/Decal_Scuff_01 | Part 1 p 0 s | 16.8 x 4.6 x 0.8
+Space Station Architecture/Space Station Shops/NeoVeg_Shop/FillShop01_B_Bagel/Meshes/FillShop01_CounterSide | MeshPart 2 p 0 s | 2.1 x 0.2 x 9.9
+Space Station Architecture/Space Station Shops/NeoVeg_Shop/FillShop01_B_Bagel/Meshes/FillShop01_Awning (1) | MeshPart 1 p 0 s | 10.1 x 2.7 x 4.1
+Space Station Architecture/Space Station Shops/NeoVeg_Shop/FillShop01_B_Bagel/Meshes/FillShop01_Awning_Frame (1) | MeshPart 1 p 0 s | 10.2 x 3.9 x 4.4
+Space Station Architecture/Space Station Shops/NeoVeg_Shop/FillShop01_B_Bagel/Meshes/IntegratedShops_Grouped01_Shop04_Cookingcounter_01 | MeshPart 1 p 0 s | 9.1 x 0.9 x 0.2
+Space Station Architecture/Space Station Shops/NeoVeg_Shop/FillShop01_B_Bagel/Meshes/IntegratedShops_Grouped01_Shop04_Cookingcounter_01 | MeshPart 1 p 0 s | 9.1 x 0.9 x 0.2
+Space Station Architecture/Space Station Shops/NeoVeg_Shop/FillShop01_B_Bagel/Meshes/IntegratedShops_Grouped01_Shop04_Cookingcounter_01 | MeshPart 1 p 0 s | 9.1 x 0.9 x 0.2
+Space Station Architecture/Space Station Shops/NeoVeg_Shop/FillShop01_B_Bagel/Part | Part 1 p 0 s | 1.8 x 0.1 x 3.6
+Space Station Architecture/Space Station Shops/NeoVeg_Shop/FillShop01_B_Bagel/Meshes/IntegratedShops_Grouped01_Shop04_Cookingcounter_02 | MeshPart 2 p 0 s | 3.3 x 0.1 x 1.5
+Space Station Architecture/Space Station Shops/NeoVeg_Shop/FillShop01_B_Bagel/Meshes/Wok | MeshPart 1 p 0 s | 1.5 x 0.4 x 2.5
+Space Station Architecture/Space Station Shops/NeoVeg_Shop/FillShop01_B_Bagel/Meshes/Wok | MeshPart 1 p 0 s | 1.5 x 0.4 x 2.5
+Space Station Architecture/Space Station Shops/NeoVeg_Shop/FillShop01_B_Bagel/Meshes/Wok | MeshPart 1 p 0 s | 0.6 x 0.2 x 2.2
+Space Station Architecture/Space Station Shops/NeoVeg_Shop/FillShop01_B_Bagel/Meshes/Wok | MeshPart 1 p 0 s | 0.4 x 0.2 x 2.2
+Space Station Architecture/Space Station Shops/NeoVeg_Shop/FillShop01_B_Bagel/Onion03 | MeshPart 1 p 0 s | 0.5 x 0.4 x 0.5
+Space Station Architecture/Space Station Shops/NeoVeg_Shop/FillShop01_B_Bagel/Onion01 | MeshPart 1 p 0 s | 0.4 x 0.7 x 0.4
+Space Station Architecture/Space Station Shops/NeoVeg_Shop/FillShop01_B_Bagel/Part | Part 1 p 0 s | 1.7 x 0.1 x 3.2
+Space Station Architecture/Space Station Shops/NeoVeg_Shop/FillShop01_B_Bagel/Meshes/Wok | MeshPart 1 p 0 s | 1.5 x 0.4 x 2.5
+Space Station Architecture/Space Station Shops/NeoVeg_Shop/FillShop01_B_Bagel/Meshes/Wok | MeshPart 1 p 0 s | 1.5 x 0.4 x 2.5
+Space Station Architecture/Space Station Shops/NeoVeg_Shop/FillShop01_B_Bagel/Meshes/Wok | MeshPart 1 p 0 s | 1.5 x 0.4 x 2.5
+/Space Station Architecture/Space Station Shops/Coffee_Shop (Model)
+Space Station Architecture/Space Station Shops/Coffee_Shop/Meshes/IntegratedShops_Grouped01_Shop04_Cookingcounter_03 | MeshPart 1 p 0 s | 12.8 x 7.3 x 6.1
+Space Station Architecture/Space Station Shops/Coffee_Shop/DeskTop_Kiosk | Model 4 p 0 s | 1.7 x 1.7 x 1.2
+Space Station Architecture/Space Station Shops/Coffee_Shop/SimpleMonitorStand | Model 10 p 0 s | 1.6 x 8.1 x 2.6
+Space Station Architecture/Space Station Shops/Coffee_Shop/Meshes/Lox_Coffe_Cup | MeshPart 1 p 0 s | 0.3 x 0.3 x 0.4
+Space Station Architecture/Space Station Shops/Coffee_Shop/Meshes/Lox_Coffe_Cup | MeshPart 1 p 0 s | 0.3 x 0.3 x 0.4
+Space Station Architecture/Space Station Shops/Coffee_Shop/Meshes/Lox_Coffe_Cup | MeshPart 1 p 0 s | 0.3 x 0.3 x 0.4
+Space Station Architecture/Space Station Shops/Coffee_Shop/Meshes/Lox_Coffe_Cup | MeshPart 1 p 0 s | 0.3 x 0.3 x 0.4
+Space Station Architecture/Space Station Shops/Coffee_Shop/Meshes/Lox_Coffe_Cup | MeshPart 1 p 0 s | 0.3 x 0.3 x 0.4
+Space Station Architecture/Space Station Shops/Coffee_Shop/Meshes/Lox_Coffe_Cup | MeshPart 1 p 0 s | 0.3 x 0.3 x 0.4
+Space Station Architecture/Space Station Shops/Coffee_Shop/Meshes/Lox_Coffe_Cup | MeshPart 1 p 0 s | 0.3 x 0.3 x 0.4
+Space Station Architecture/Space Station Shops/Coffee_Shop/Meshes/Lox_Coffe_Cup | MeshPart 1 p 0 s | 0.3 x 0.3 x 0.4
+Space Station Architecture/Space Station Shops/Coffee_Shop/Meshes/Lox_Coffe_Cup | MeshPart 1 p 0 s | 0.3 x 0.3 x 0.4
+Space Station Architecture/Space Station Shops/Coffee_Shop/Meshes/Lox_Coffe_Cup | MeshPart 1 p 0 s | 0.3 x 0.3 x 0.4
+/Space Station Architecture/Space Station Shops/Coffee_Shop/Drink_Cart (Folder)
+Space Station Architecture/Space Station Shops/Coffee_Shop/Drink_Cart/Cart_Bottle_A | Model 1 p 0 s | 0.3 x 1.2 x 0.3
+Space Station Architecture/Space Station Shops/Coffee_Shop/Drink_Cart/Cart_Bottle_A | Model 1 p 0 s | 0.3 x 1.2 x 0.3
+Space Station Architecture/Space Station Shops/Coffee_Shop/Drink_Cart/Cart_Bottle_A | Model 1 p 0 s | 0.3 x 1.2 x 0.3
+Space Station Architecture/Space Station Shops/Coffee_Shop/Drink_Cart/Cart_Bottle_C | Model 1 p 0 s | 0.2 x 0.8 x 0.2
+Space Station Architecture/Space Station Shops/Coffee_Shop/Drink_Cart/Cart_Bottle_B | Model 1 p 0 s | 0.3 x 0.9 x 0.3
+Space Station Architecture/Space Station Shops/Coffee_Shop/Drink_Cart/Cart_Bottle_B | Model 1 p 0 s | 0.3 x 0.9 x 0.3
+Space Station Architecture/Space Station Shops/Coffee_Shop/Drink_Cart/Cart_Cup_Stack | Model 1 p 0 s | 0.4 x 1.0 x 0.4
+Space Station Architecture/Space Station Shops/Coffee_Shop/Drink_Cart/Cart_Bottle_B | Model 1 p 0 s | 0.3 x 0.9 x 0.3
+Space Station Architecture/Space Station Shops/Coffee_Shop/Drink_Cart/Cart_Bottle_B | Model 1 p 0 s | 0.3 x 0.9 x 0.3
+Space Station Architecture/Space Station Shops/Coffee_Shop/Drink_Cart/Cart_Bottle_C | Model 1 p 0 s | 0.2 x 0.8 x 0.2
+Space Station Architecture/Space Station Shops/Coffee_Shop/Drink_Cart/Cart_Bottle_C | Model 1 p 0 s | 0.2 x 0.8 x 0.2
+Space Station Architecture/Space Station Shops/Coffee_Shop/Drink_Cart/Cart_Bottle_C | Model 1 p 0 s | 0.2 x 0.8 x 0.2
+Space Station Architecture/Space Station Shops/Coffee_Shop/Drink_Cart/Cart_Bottle_B | Model 1 p 0 s | 0.3 x 0.9 x 0.3
+Space Station Architecture/Space Station Shops/Coffee_Shop/Drink_Cart/Cart_Bottle_C | Model 1 p 0 s | 0.2 x 0.8 x 0.2
+Space Station Architecture/Space Station Shops/Coffee_Shop/Drink_Cart/Cart_Cup | Model 1 p 0 s | 0.4 x 0.5 x 0.4
+Space Station Architecture/Space Station Shops/Coffee_Shop/Drink_Cart/Cart_Bottle_A | Model 1 p 0 s | 0.3 x 1.2 x 0.3
+Space Station Architecture/Space Station Shops/Coffee_Shop/Drink_Cart/Cart_Bottle_B | Model 1 p 0 s | 0.3 x 0.9 x 0.3
+Space Station Architecture/Space Station Shops/Coffee_Shop/Drink_Cart/Cart_Bottle_C | Model 1 p 0 s | 0.2 x 0.8 x 0.2
+Space Station Architecture/Space Station Shops/Coffee_Shop/Drink_Cart/Cart_Box_A | Model 1 p 0 s | 1.3 x 0.5 x 1.9
+Space Station Architecture/Space Station Shops/Coffee_Shop/Drink_Cart/Cart_Box_B | Model 1 p 0 s | 0.5 x 0.2 x 0.3
+Space Station Architecture/Space Station Shops/Coffee_Shop/Drink_Cart/Cart_Bottle_A | Model 1 p 0 s | 0.3 x 1.2 x 0.3
+Space Station Architecture/Space Station Shops/Coffee_Shop/Drink_Cart/Cart_Cup_Stack | Model 1 p 0 s | 0.4 x 1.0 x 0.4
+Space Station Architecture/Space Station Shops/Coffee_Shop/Drink_Cart/Drink_Cart | Model 1 p 0 s | 3.2 x 3.5 x 3.9
+Space Station Architecture/Space Station Shops/Coffee_Shop/FillShop03_B | Model 10 p 0 s | 20.9 x 9.6 x 6.3
+/Space Station Architecture/Space Station Shops/Coffee_Shop/FillShop02_A (Model)
+Space Station Architecture/Space Station Shops/Coffee_Shop/FillShop02_A/Meshes/FillinShop02_BottomFrame | MeshPart 1 p 0 s | 7.0 x 4.2 x 3.4
+Space Station Architecture/Space Station Shops/Coffee_Shop/FillShop02_A/Meshes/FillinShop02_HangingSigns | MeshPart 1 p 0 s | 5.3 x 1.2 x 0.1
+Space Station Architecture/Space Station Shops/Coffee_Shop/FillShop02_A/Meshes/FillinShop02_MainLantern | MeshPart 1 p 0 s | 0.7 x 1.8 x 0.7
+Space Station Architecture/Space Station Shops/Coffee_Shop/FillShop02_A/Meshes/FillinShop02_MiniLantern01 | MeshPart 1 p 0 s | 0.4 x 0.6 x 0.4
+Space Station Architecture/Space Station Shops/Coffee_Shop/FillShop02_A/Meshes/FillinShop02_MiniLantern02 | MeshPart 1 p 0 s | 0.4 x 0.6 x 0.4
+Space Station Architecture/Space Station Shops/Coffee_Shop/FillShop02_A/Meshes/FillinShop02_MiniLantern03 | MeshPart 1 p 0 s | 0.4 x 0.6 x 0.4
+Space Station Architecture/Space Station Shops/Coffee_Shop/FillShop02_A/Meshes/FillinShop02_Roof | MeshPart 2 p 0 s | 6.9 x 3.0 x 5.9
+Space Station Architecture/Space Station Shops/Coffee_Shop/FillShop02_A/Meshes/FillinShop02_SupportColumns | MeshPart 1 p 0 s | 5.8 x 2.8 x 2.4
+Space Station Architecture/Space Station Shops/Coffee_Shop/FillShop02_A/Meshes/FillinShop02_WoodenCounter | MeshPart 1 p 0 s | 6.0 x 0.9 x 2.8
+Space Station Architecture/Space Station Shops/Coffee_Shop/FillShop02_A/Meshes/FillinShop02_Roof | MeshPart 1 p 0 s | 5.9 x 2.5 x 4.1
+Space Station Architecture/Space Station Shops/Coffee_Shop/FillShop02_A/Sml_Vend_Round_Sign01 | Model 9 p 0 s | 0.4 x 2.9 x 2.9
+/Space Station Architecture/Space Station Shops/Lox_Shop (Model)
+/Space Station Architecture/Space Station Shops/Lox_Shop/IntegratedShop03_C_AirLox (Model)
+Space Station Architecture/Space Station Shops/Lox_Shop/IntegratedShop03_C_AirLox/Meshes/IntegratedShop03_WongsDiner_Awning | MeshPart 1 p 0 s | 14.9 x 1.8 x 4.2
+Space Station Architecture/Space Station Shops/Lox_Shop/IntegratedShop03_C_AirLox/Meshes/IntegratedShop03_WongsDiner_Awning_Frame | MeshPart 1 p 0 s | 15.2 x 5.2 x 4.5
+Space Station Architecture/Space Station Shops/Lox_Shop/IntegratedShop03_C_AirLox/Meshes/IntegratedShop03_WongsDiner_BackWalls | MeshPart 3 p 0 s | 14.3 x 9.1 x 9.9
+Space Station Architecture/Space Station Shops/Lox_Shop/IntegratedShop03_C_AirLox/Diner_Counter_Cabnet | MeshPart 1 p 0 s | 14.1 x 3.3 x 2.8
+Space Station Architecture/Space Station Shops/Lox_Shop/IntegratedShop03_C_AirLox/Meshes/IntegratedShop03_WongsDiner_Door | MeshPart 1 p 0 s | 2.6 x 6.3 x 0.8
+Space Station Architecture/Space Station Shops/Lox_Shop/IntegratedShop03_C_AirLox/Meshes/IntegratedShop03_WongsDiner_DoorFrame | MeshPart 1 p 0 s | 0.4 x 7.7 x 4.8
+Space Station Architecture/Space Station Shops/Lox_Shop/IntegratedShop03_C_AirLox/Meshes/IntegratedShop03_WongsDiner_Monitor01_Frame | MeshPart 1 p 0 s | 9.0 x 3.9 x 0.6
+Space Station Architecture/Space Station Shops/Lox_Shop/IntegratedShop03_C_AirLox/Lox_Menu_Screen | Model 3 p 0 s | 1.9 x 1.0 x 0.7
+Space Station Architecture/Space Station Shops/Lox_Shop/IntegratedShop03_C_AirLox/Counter_Top_Frame | MeshPart 1 p 0 s | 14.6 x 0.3 x 3.2
+Space Station Architecture/Space Station Shops/Lox_Shop/IntegratedShop03_C_AirLox/Meshes/IntegratedShop03_WongsDiner_Roof | MeshPart 1 p 0 s | 17.7 x 3.1 x 14.6
+Space Station Architecture/Space Station Shops/Lox_Shop/IntegratedShop03_C_AirLox/Meshes/IntegratedShop03_WongsDiner_Shelves | MeshPart 1 p 0 s | 12.9 x 8.3 x 3.0
+Space Station Architecture/Space Station Shops/Lox_Shop/IntegratedShop03_C_AirLox/Stool | Model 5 p 2 s | 2.3 x 3.0 x 2.5
+Space Station Architecture/Space Station Shops/Lox_Shop/IntegratedShop03_C_AirLox/Stool | Model 5 p 2 s | 2.3 x 3.0 x 2.5
+Space Station Architecture/Space Station Shops/Lox_Shop/IntegratedShop03_C_AirLox/Stool | Model 5 p 2 s | 2.3 x 3.0 x 2.5
+Space Station Architecture/Space Station Shops/Lox_Shop/IntegratedShop03_C_AirLox/Stool | Model 5 p 2 s | 2.3 x 3.0 x 2.5
+Space Station Architecture/Space Station Shops/Lox_Shop/IntegratedShop03_C_AirLox/ScreenBacker | MeshPart 1 p 0 s | 8.3 x 3.2 x 0.1
+Space Station Architecture/Space Station Shops/Lox_Shop/IntegratedShop03_C_AirLox/Integrated_Vend_AirLox_Sign01 | Model 12 p 0 s | 8.0 x 0.6 x 4.0
+Space Station Architecture/Space Station Shops/Lox_Shop/IntegratedShop03_C_AirLox/Decal_Scuff_01 | Part 1 p 0 s | 7.1 x 18.3 x 0.1
+Space Station Architecture/Space Station Shops/Lox_Shop/IntegratedShop03_C_AirLox/Meshes/IntegratedShops_Grouped01_Shop04_Cookingcounter_03 | MeshPart 1 p 0 s | 12.8 x 7.3 x 6.1
+Space Station Architecture/Space Station Shops/Lox_Shop/IntegratedShop03_C_AirLox/Integrated_Vend_AirLox_Inside | Model 4 p 0 s | 2.8 x 0.6 x 2.0
+Space Station Architecture/Space Station Shops/Lox_Shop/IntegratedShop03_C_AirLox/Counter_Top | MeshPart 1 p 0 s | 14.5 x 0.3 x 3.1
+Space Station Architecture/Space Station Shops/Lox_Shop/IntegratedShop03_C_AirLox/Lox_Menu_Screen | Model 3 p 0 s | 1.9 x 1.0 x 0.7
+Space Station Architecture/Space Station Shops/Lox_Shop/IntegratedShop03_C_AirLox/Lox_Menu_Screen | Model 3 p 0 s | 1.9 x 1.0 x 0.7
+Space Station Architecture/Space Station Shops/Lox_Shop/IntegratedShop03_C_AirLox/Integrated_Vend_AirLox_Inside | Model 11 p 0 s | 4.7 x 12.0 x 2.6
+Space Station Architecture/Space Station Shops/Lox_Shop/DeskTop_Kiosk | Model 4 p 0 s | 1.7 x 1.7 x 1.2
+Space Station Architecture/Space Station Shops/Lox_Shop/CrateOBagels | Model 3 p 0 s | 1.0 x 1.8 x 1.3
+Space Station Architecture/Space Station Shops/Lox_Shop/CrateOBagels | Model 2 p 0 s | 1.3 x 1.8 x 1.3
+Space Station Architecture/Space Station Shops/Lox_Shop/Meshes/Lox_Coffe_Cup | MeshPart 1 p 0 s | 0.4 x 0.4 x 0.5
+Space Station Architecture/Space Station Shops/Lox_Shop/Meshes/Lox_Coffe_Cup | MeshPart 1 p 0 s | 0.4 x 0.4 x 0.5
+Space Station Architecture/Space Station Shops/Lox_Shop/Meshes/Lox_Coffe_Cup | MeshPart 1 p 0 s | 0.4 x 0.4 x 0.5
+Space Station Architecture/Space Station Shops/Lox_Shop/Meshes/Lox_Coffe_Cup | MeshPart 1 p 0 s | 0.4 x 0.4 x 0.5
+Space Station Architecture/Space Station Shops/Lox_Shop/Meshes/Lox_Coffe_Cup | MeshPart 1 p 0 s | 0.4 x 0.4 x 0.5
+Space Station Architecture/Space Station Shops/Lox_Shop/Meshes/Lox_Coffe_Cup | MeshPart 1 p 0 s | 0.4 x 0.4 x 0.5
+Space Station Architecture/Space Station Shops/Lox_Shop/Meshes/Lox_Coffe_Cup | MeshPart 1 p 0 s | 0.4 x 0.4 x 0.5
+Space Station Architecture/Space Station Shops/Lox_Shop/Meshes/Lox_Coffe_Cup | MeshPart 1 p 0 s | 0.4 x 0.4 x 0.5
+Space Station Architecture/Space Station Shops/Lox_Shop/Meshes/Lox_Coffe_Cup | MeshPart 1 p 0 s | 0.4 x 0.4 x 0.5
+Space Station Architecture/Space Station Shops/Lox_Shop/Meshes/Lox_Coffe_Cup | MeshPart 1 p 0 s | 0.4 x 0.4 x 0.5
+Space Station Architecture/Space Station Shops/Lox_Shop/Meshes/Lox_Coffe_Cup | MeshPart 1 p 0 s | 0.4 x 0.4 x 0.5
+Space Station Architecture/Space Station Shops/Lox_Shop/Meshes/Lox_Coffe_Cup | MeshPart 1 p 0 s | 0.4 x 0.4 x 0.5
+Space Station Architecture/Space Station Shops/Lox_Shop/Meshes/Lox_Coffe_Cup | MeshPart 1 p 0 s | 0.4 x 0.4 x 0.5
+Space Station Architecture/Space Station Shops/Lox_Shop/Meshes/Lox_Coffe_Cup | MeshPart 1 p 0 s | 0.4 x 0.4 x 0.5
+Space Station Architecture/Space Station Shops/Lox_Shop/Meshes/Lox_Coffe_Cup | MeshPart 1 p 0 s | 0.4 x 0.4 x 0.5
+Space Station Architecture/Space Station Shops/Lox_Shop/Meshes/Lox_Coffe_Cup | MeshPart 1 p 0 s | 0.4 x 0.4 x 0.5
+Space Station Architecture/Space Station Shops/Lox_Shop/CrateOBagels | Model 3 p 0 s | 1.0 x 1.8 x 1.3
+Space Station Architecture/Space Station Shops/Lox_Shop/CrateOBagels | Model 3 p 0 s | 1.0 x 1.8 x 1.3
+Space Station Architecture/Space Station Shops/Lox_Shop/CrateOBagels | Model 3 p 0 s | 1.0 x 1.8 x 1.3
+Space Station Architecture/Space Station Shops/Lox_Shop/Meshes/Lox_Coffe_Cup | MeshPart 1 p 0 s | 0.4 x 0.4 x 0.5
+Space Station Architecture/Space Station Shops/Lox_Shop/Meshes/Lox_Coffe_Cup | MeshPart 1 p 0 s | 0.4 x 0.4 x 0.5
+Space Station Architecture/Space Station Shops/Lox_Shop/Meshes/Lox_Coffe_Cup | MeshPart 1 p 0 s | 0.4 x 0.4 x 0.5
+Space Station Architecture/Space Station Shops/Lox_Shop/Meshes/Lox_Coffe_Cup | MeshPart 1 p 0 s | 0.4 x 0.4 x 0.5
+Space Station Architecture/Space Station Shops/Lox_Shop/CrateOBagels | Model 2 p 0 s | 1.3 x 1.8 x 1.3
+Space Station Architecture/Space Station Shops/Lox_Shop/CrateOBagels | Model 2 p 0 s | 1.3 x 1.8 x 1.3
+Space Station Architecture/Space Station Shops/Lox_Shop/CrateOBagels | Model 3 p 0 s | 1.0 x 1.8 x 1.3
+Space Station Architecture/Space Station Shops/Lox_Shop/CrateOBagels | Model 3 p 0 s | 1.0 x 1.8 x 1.3
+Space Station Architecture/Space Station Shops/Lox_Shop/Hightop | Model 4 p 0 s | 13.4 x 0.3 x 8.0
+/Space Station Architecture/Space Station Shops/Lox_Shop/Lox_Food (Model)
+Space Station Architecture/Space Station Shops/Lox_Shop/Lox_Food/Meshes/Lox_Bagel | MeshPart 1 p 0 s | 0.5 x 0.2 x 0.5
+Space Station Architecture/Space Station Shops/Lox_Shop/Lox_Food/Meshes/Lox_Bagel_Stack_Single2 | MeshPart 1 p 0 s | 0.5 x 1.5 x 0.5
+Space Station Architecture/Space Station Shops/Lox_Shop/Lox_Food/Meshes/Lox_Bagel_Stack_Single2 | MeshPart 1 p 0 s | 0.5 x 1.5 x 0.5
+Space Station Architecture/Space Station Shops/Lox_Shop/Lox_Food/Meshes/Lox_Bagel_Stack_Single2 | MeshPart 1 p 0 s | 0.5 x 1.5 x 0.5
+Space Station Architecture/Space Station Shops/Lox_Shop/Lox_Food/CreamNLox | Model 3 p 0 s | 0.5 x 0.2 x 0.5
+Space Station Architecture/Space Station Shops/Lox_Shop/Lox_Food/CreamNLox | Model 3 p 0 s | 0.5 x 0.2 x 0.5
+Space Station Architecture/Space Station Shops/Lox_Shop/Lox_Food/CreamNLox | Model 3 p 0 s | 0.5 x 0.2 x 0.5
+Space Station Architecture/Space Station Shops/Lox_Shop/Lox_Food/CreamNLox | Model 3 p 0 s | 0.5 x 0.2 x 0.5
+Space Station Architecture/Space Station Shops/Lox_Shop/Lox_Food/Meshes/Lox_Bagel_Half | MeshPart 1 p 0 s | 0.5 x 0.1 x 0.5
+Space Station Architecture/Space Station Shops/Lox_Shop/Lox_Food/Meshes/Lox_Bagel_Half | MeshPart 1 p 0 s | 0.5 x 0.1 x 0.5
+Space Station Architecture/Space Station Shops/Lox_Shop/Lox_Food/Meshes/Lox_Bagel | MeshPart 1 p 0 s | 0.5 x 0.2 x 0.5
+Space Station Architecture/Space Station Shops/Lox_Shop/Lox_Food/Meshes/Lox_Bagel | MeshPart 1 p 0 s | 0.5 x 0.2 x 0.5
+Space Station Architecture/Space Station Shops/Lox_Shop/Lox_Food/Meshes/Lox_Bagel | MeshPart 1 p 0 s | 0.5 x 0.2 x 0.5
+Space Station Architecture/Space Station Shops/Lox_Shop/Lox_Food/Bagel_Bite | Model 2 p 0 s | 0.5 x 0.1 x 0.5
+Space Station Architecture/Space Station Shops/Lox_Shop/Lox_Food/Bagel_Bites | Model 2 p 0 s | 0.4 x 0.1 x 0.4
+Space Station Architecture/Space Station Shops/Lox_Shop/Lox_Food/Bagel_Bites | Model 2 p 0 s | 0.4 x 0.1 x 0.4
+Space Station Architecture/Space Station Shops/Lox_Shop/DeskTop_Kiosk | Model 4 p 0 s | 1.7 x 1.7 x 1.2
+Space Station Architecture/Space Station Shops/Lox_Shop/Curtain_GRP | Model 7 p 0 s | 11.3 x 1.2 x 0.1
+Space Station Architecture/Space Station Shops/Lox_Shop/Meshes/Lox_Coffe_Cup | MeshPart 1 p 0 s | 0.3 x 0.3 x 0.4
+Space Station Architecture/Space Station Shops/Lox_Shop/Meshes/Lox_Coffe_Cup | MeshPart 1 p 0 s | 0.3 x 0.3 x 0.4
+/Space Station Architecture/Space Station Shops/NewsStand_Shop (Model)
+/Space Station Architecture/Space Station Shops/NewsStand_Shop/IntegratedShop02_B_ConvenienceStore (Model)
+Space Station Architecture/Space Station Shops/NewsStand_Shop/IntegratedShop02_B_ConvenienceStore/Facade01 | MeshPart 1 p 0 s | 32.3 x 15.9 x 4.4
+Space Station Architecture/Space Station Shops/NewsStand_Shop/IntegratedShop02_B_ConvenienceStore/Meshes/IntegratedShop01_Catridges | MeshPart 1 p 0 s | 1.2 x 0.7 x 1.0
+Space Station Architecture/Space Station Shops/NewsStand_Shop/IntegratedShop02_B_ConvenienceStore/Counter and Awning | Model 5 p 0 s | 21.7 x 8.6 x 4.5
+Space Station Architecture/Space Station Shops/NewsStand_Shop/IntegratedShop02_B_ConvenienceStore/Shelves | MeshPart 1 p 0 s | 12.9 x 8.3 x 1.7
+Space Station Architecture/Space Station Shops/NewsStand_Shop/IntegratedShop02_B_ConvenienceStore/Monitor03_Screen | MeshPart 1 p 0 s | 1.7 x 0.8 x 0.3
+Space Station Architecture/Space Station Shops/NewsStand_Shop/IntegratedShop02_B_ConvenienceStore/DoorRight | MeshPart 1 p 0 s | 3.3 x 7.9 x 2.0
+Space Station Architecture/Space Station Shops/NewsStand_Shop/IntegratedShop02_B_ConvenienceStore/CeilingLights | Part 1 p 0 s | 17.4 x 1.3 x 0.1
+Space Station Architecture/Space Station Shops/NewsStand_Shop/IntegratedShop02_B_ConvenienceStore/DoorFrame | MeshPart 1 p 0 s | 1.2 x 8.2 x 7.8
+Space Station Architecture/Space Station Shops/NewsStand_Shop/IntegratedShop02_B_ConvenienceStore/DoorHinge | MeshPart 1 p 0 s | 0.1 x 0.5 x 0.1
+Space Station Architecture/Space Station Shops/NewsStand_Shop/IntegratedShop02_B_ConvenienceStore/MainBody01 | MeshPart 1 p 0 s | 32.5 x 15.9 x 16.0
+Space Station Architecture/Space Station Shops/NewsStand_Shop/IntegratedShop02_B_ConvenienceStore/Monitor03_Frame | MeshPart 1 p 0 s | 1.9 x 1.0 x 0.5
+Space Station Architecture/Space Station Shops/NewsStand_Shop/IntegratedShop02_B_ConvenienceStore/DoorFrame | MeshPart 1 p 0 s | 10.7 x 9.8 x 1.6
+Space Station Architecture/Space Station Shops/NewsStand_Shop/IntegratedShop02_B_ConvenienceStore/Monitor03_Screen | MeshPart 1 p 2 s | 1.7 x 0.8 x 0.3
+Space Station Architecture/Space Station Shops/NewsStand_Shop/IntegratedShop02_B_ConvenienceStore/Monitor03_Frame | MeshPart 1 p 0 s | 1.9 x 1.0 x 0.5
+Space Station Architecture/Space Station Shops/NewsStand_Shop/IntegratedShop02_B_ConvenienceStore/Monitor03_Screen | MeshPart 1 p 0 s | 1.7 x 0.8 x 0.3
+Space Station Architecture/Space Station Shops/NewsStand_Shop/IntegratedShop02_B_ConvenienceStore/Model | Model 20 p 0 s | 3.4 x 0.3 x 1.7
+Space Station Architecture/Space Station Shops/NewsStand_Shop/IntegratedShop02_B_ConvenienceStore/DoorHinge | MeshPart 1 p 0 s | 0.1 x 0.5 x 0.1
+Space Station Architecture/Space Station Shops/NewsStand_Shop/IntegratedShop02_B_ConvenienceStore/DoorLeft | MeshPart 1 p 0 s | 3.2 x 7.9 x 2.5
+Space Station Architecture/Space Station Shops/NewsStand_Shop/IntegratedShop02_B_ConvenienceStore/CeilingLights | Part 1 p 0 s | 16.8 x 1.3 x 0.1
+Space Station Architecture/Space Station Shops/NewsStand_Shop/IntegratedShop02_B_ConvenienceStore/Monitor03_Frame | MeshPart 1 p 0 s | 1.9 x 1.0 x 0.5
+Space Station Architecture/Space Station Shops/NewsStand_Shop/IntegratedShop02_B_ConvenienceStore/Meshes/IntegratedShop01_EmptyShells01 | MeshPart 1 p 0 s | 0.5 x 1.0 x 1.2
+Space Station Architecture/Space Station Shops/NewsStand_Shop/IntegratedShop02_B_ConvenienceStore/Model | Model 20 p 0 s | 3.4 x 0.3 x 1.7
+Space Station Architecture/Space Station Shops/NewsStand_Shop/IntegratedShop02_B_ConvenienceStore/Shelves | MeshPart 1 p 0 s | 12.9 x 8.3 x 1.7
+Space Station Architecture/Space Station Shops/NewsStand_Shop/IntegratedShop02_B_ConvenienceStore/Shelves | MeshPart 1 p 0 s | 12.9 x 8.3 x 1.7
+Space Station Architecture/Space Station Shops/NewsStand_Shop/IntegratedShop02_B_ConvenienceStore/Shelves | MeshPart 237 p 0 s | 12.9 x 8.3 x 1.7
+Space Station Architecture/Space Station Shops/NewsStand_Shop/IntegratedShop02_B_ConvenienceStore/Shelves | MeshPart 1 p 0 s | 12.9 x 8.3 x 1.7
+Space Station Architecture/Space Station Shops/NewsStand_Shop/IntegratedShop02_B_ConvenienceStore/Model | Model 20 p 0 s | 3.4 x 0.3 x 1.7
+Space Station Architecture/Space Station Shops/NewsStand_Shop/IntegratedShop02_B_ConvenienceStore/DoorRight | MeshPart 1 p 0 s | 3.3 x 7.9 x 2.0
+Space Station Architecture/Space Station Shops/NewsStand_Shop/IntegratedShop02_B_ConvenienceStore/DoorLeft | MeshPart 1 p 0 s | 3.2 x 7.9 x 2.5
+Space Station Architecture/Space Station Shops/NewsStand_Shop/IntegratedShop02_B_ConvenienceStore/Meshes/IntegratedShop01_EmptyShells02 | MeshPart 1 p 0 s | 0.5 x 0.5 x 0.6
+Space Station Architecture/Space Station Shops/NewsStand_Shop/IntegratedShop02_B_ConvenienceStore/Meshes/IntegratedShop01_Catridges | MeshPart 1 p 0 s | 1.2 x 0.7 x 1.0
+Space Station Architecture/Space Station Shops/NewsStand_Shop/IntegratedShop02_B_ConvenienceStore/Meshes/IntegratedShop01_Catridges | MeshPart 1 p 0 s | 1.2 x 0.7 x 1.0
+Space Station Architecture/Space Station Shops/NewsStand_Shop/IntegratedShop02_B_ConvenienceStore/Meshes/IntegratedShop01_EmptyShells01 | MeshPart 1 p 0 s | 0.5 x 1.0 x 1.2
+Space Station Architecture/Space Station Shops/NewsStand_Shop/IntegratedShop02_B_ConvenienceStore/Meshes/IntegratedShop01_Catridges | MeshPart 1 p 0 s | 1.2 x 0.7 x 1.0
+Space Station Architecture/Space Station Shops/NewsStand_Shop/IntegratedShop02_B_ConvenienceStore/Meshes/IntegratedShop01_EmptyShells02 | MeshPart 1 p 0 s | 0.5 x 0.5 x 0.6
+Space Station Architecture/Space Station Shops/NewsStand_Shop/IntegratedShop02_B_ConvenienceStore/Meshes/IntegratedShop01_Catridges | MeshPart 1 p 0 s | 1.2 x 0.7 x 1.0
+Space Station Architecture/Space Station Shops/NewsStand_Shop/IntegratedShop02_B_ConvenienceStore/Meshes/IntegratedShop01_EmptyShells02 | MeshPart 1 p 0 s | 0.5 x 0.5 x 0.6
+Space Station Architecture/Space Station Shops/NewsStand_Shop/IntegratedShop02_B_ConvenienceStore/Meshes/IntegratedShop01_Catridges | MeshPart 1 p 0 s | 1.2 x 0.7 x 1.0
+Space Station Architecture/Space Station Shops/NewsStand_Shop/IntegratedShop02_B_ConvenienceStore/DeskTop_Kiosk | Model 4 p 0 s | 1.7 x 1.7 x 1.2
+Space Station Architecture/Space Station Shops/NewsStand_Shop/IntegratedShop02_B_ConvenienceStore/Meshes/IntegratedShop01_EmptyShells01 | MeshPart 1 p 0 s | 0.5 x 1.0 x 1.2
+Space Station Architecture/Space Station Shops/NewsStand_Shop/IntegratedShop02_B_ConvenienceStore/DeskTop_Kiosk | Model 4 p 0 s | 1.7 x 1.7 x 1.2
+Space Station Architecture/Space Station Shops/NewsStand_Shop/IntegratedShop02_B_ConvenienceStore/Meshes/IntegratedShop01_EmptyShells02 | MeshPart 1 p 0 s | 0.5 x 0.5 x 0.6
+Space Station Architecture/Space Station Shops/NewsStand_Shop/IntegratedShop02_B_ConvenienceStore/Meshes/IntegratedShop01_EmptyShells01 | MeshPart 1 p 0 s | 0.5 x 1.0 x 1.2
+Space Station Architecture/Space Station Shops/NewsStand_Shop/IntegratedShop02_B_ConvenienceStore/Model | Model 20 p 0 s | 3.4 x 0.3 x 1.7
+Space Station Architecture/Space Station Shops/NewsStand_Shop/Mag_Stand | Model 6 p 0 s | 1.3 x 3.1 x 6.1
+Space Station Architecture/Space Station Shops/NewsStand_Shop/FillShop03_A | Model 19 p 0 s | 12.2 x 10.9 x 7.2
+Space Station Architecture/Space Station Shops/NewsStand_Shop/Trashcan_A | Model 1 p 0 s | 2.0 x 3.9 x 2.1
+Space Station Architecture/Space Station Shops/NewsStand_Shop/Meshes/Lower_MainHallPillar | MeshPart 1 p 0 s | 1.7 x 21.4 x 4.1
+Space Station Architecture/Space Station Shops/NewsStand_Shop/Meshes/Pod_Curtain_Pod_Curtain_A | MeshPart 1 p 0 s | 1.6 x 5.9 x 0.1
+Space Station Architecture/Space Station Shops/NewsStand_Shop/Meshes/Pod_Curtain_Pod_Curtain_A | MeshPart 1 p 0 s | 1.6 x 5.9 x 0.1
+Space Station Architecture/Space Station Shops/NewsStand_Shop/Meshes/Pod_Curtain_Pod_Curtain_A | MeshPart 1 p 0 s | 1.6 x 5.9 x 0.1
+Space Station Architecture/Space Station Shops/NewsStand_Shop/Meshes/Pod_Curtain_Pod_Curtain_A | MeshPart 1 p 0 s | 1.6 x 5.9 x 0.1
+Space Station Architecture/Space Station Shops/NewsStand_Shop/Meshes/Pod_Curtain_Pod_Curtain_A | MeshPart 1 p 0 s | 1.6 x 5.9 x 0.1
+Space Station Architecture/Space Station Shops/NewsStand_Shop/Meshes/Pod_Curtain_Pod_Curtain_A | MeshPart 1 p 0 s | 1.6 x 5.9 x 0.1
+Space Station Architecture/Space Station Shops/NewsStand_Shop/Meshes/Pod_Curtain_Pod_Curtain_A | MeshPart 1 p 0 s | 1.6 x 5.9 x 0.1
+Space Station Architecture/Space Station Shops/NewsStand_Shop/Meshes/Lower_MainHallPillar | MeshPart 1 p 0 s | 1.7 x 21.4 x 4.1
+Space Station Architecture/Space Station Shops/NewsStand_Shop/RobloxTower01 | Model 3 p 0 s | 1.1 x 1.7 x 0.3
+Space Station Architecture/Space Station Shops/NewsStand_Shop/RobloxTower01 | Model 3 p 0 s | 1.1 x 1.7 x 0.3
+Space Station Architecture/Space Station Shops/NewsStand_Shop/RobloxTower01 | Model 3 p 0 s | 1.1 x 1.7 x 0.3
+Space Station Architecture/Space Station Shops/NewsStand_Shop/RobloxTower01 | Model 3 p 0 s | 1.1 x 1.7 x 0.3
+Space Station Architecture/Space Station Shops/NewsStand_Shop/RobloxTower01 | Model 3 p 0 s | 1.1 x 1.7 x 0.3
+Space Station Architecture/Space Station Shops/NewsStand_Shop/RobloxTower01 | Model 3 p 0 s | 1.1 x 1.7 x 0.3
+Space Station Architecture/Space Station Shops/NewsStand_Shop/RubberFloorMat | Model 1 p 0 s | 2.6 x 0.2 x 1.6
+/Space Station Architecture/Space Station Shops/NewsStand_Shop/Hologram_Merch (Model)
+Space Station Architecture/Space Station Shops/NewsStand_Shop/Hologram_Merch/ProjectorBase | MeshPart 1 p 0 s | 0.6 x 0.2 x 0.6
+Space Station Architecture/Space Station Shops/NewsStand_Shop/Hologram_Merch/HoloProjector-Main | Model 2 p 0 s | 1.7 x 0.4 x 1.7
+Space Station Architecture/Space Station Shops/NewsStand_Shop/Hologram_Merch/Meshes/StationModel01_Lower | MeshPart 1 p 0 s | 0.5 x 1.0 x 0.4
+Space Station Architecture/Space Station Shops/NewsStand_Shop/Hologram_Merch/EmitBase | Part 1 p 0 s | 0.1 x 0.1 x 0.1
+Space Station Architecture/Space Station Shops/NewsStand_Shop/Hologram_Merch/EmitTop | Part 1 p 0 s | 0.1 x 0.1 x 0.1
+Space Station Architecture/Space Station Shops/NewsStand_Shop/Hologram_Merch/ProjectorBase-Tight-Lower | MeshPart 1 p 0 s | 0.0 x 0.2 x 0.0
+Space Station Architecture/Space Station Shops/NewsStand_Shop/Hologram_Merch/EmitRing | Part 1 p 0 s | 0.1 x 0.1 x 0.1
+Space Station Architecture/Space Station Shops/NewsStand_Shop/Hologram_Merch/ModelInverted_Lower | MeshPart 1 p 0 s | 0.5 x 1.0 x 0.4
+Space Station Architecture/Space Station Shops/NewsStand_Shop/Hologram_Merch/ModelInverted_Upper | MeshPart 1 p 0 s | 0.9 x 0.8 x 0.8
+Space Station Architecture/Space Station Shops/NewsStand_Shop/Hologram_Merch/Meshes/StationModel01_Upper | MeshPart 1 p 0 s | 0.8 x 0.8 x 0.8
+Space Station Architecture/Space Station Shops/NewsStand_Shop/LargeAdvertScreen_Vertical_A | Model 4 p 0 s | 6.2 x 9.9 x 1.3
+Space Station Architecture/Space Station Shops/NewsStand_Shop/RubberFloorMat | Model 1 p 0 s | 2.6 x 0.2 x 1.6
+Space Station Architecture/Space Station Shops/NewsStand_Shop/Decal_Scuff_01 | Model 0 p 0 s | 0.0 x 0.0 x 0.0
+/Space Station Architecture/Space Station Shops/NewsStand_Shop/Hologram_Merch (Model)
+Space Station Architecture/Space Station Shops/NewsStand_Shop/Hologram_Merch/ProjectorBase | MeshPart 1 p 0 s | 0.6 x 0.2 x 0.6
+Space Station Architecture/Space Station Shops/NewsStand_Shop/Hologram_Merch/HoloProjector-Main | Model 2 p 0 s | 1.7 x 0.4 x 1.7
+Space Station Architecture/Space Station Shops/NewsStand_Shop/Hologram_Merch/Meshes/StationModel01_Lower | MeshPart 1 p 0 s | 0.5 x 1.0 x 0.4
+Space Station Architecture/Space Station Shops/NewsStand_Shop/Hologram_Merch/EmitBase | Part 1 p 0 s | 0.1 x 0.1 x 0.1
+Space Station Architecture/Space Station Shops/NewsStand_Shop/Hologram_Merch/EmitTop | Part 1 p 0 s | 0.1 x 0.1 x 0.1
+Space Station Architecture/Space Station Shops/NewsStand_Shop/Hologram_Merch/ProjectorBase-Tight-Lower | MeshPart 1 p 0 s | 0.0 x 0.2 x 0.0
+Space Station Architecture/Space Station Shops/NewsStand_Shop/Hologram_Merch/EmitRing | Part 1 p 0 s | 0.1 x 0.1 x 0.1
+Space Station Architecture/Space Station Shops/NewsStand_Shop/Hologram_Merch/ModelInverted_Lower | MeshPart 1 p 0 s | 0.5 x 1.0 x 0.4
+Space Station Architecture/Space Station Shops/NewsStand_Shop/Hologram_Merch/ModelInverted_Upper | MeshPart 1 p 0 s | 0.9 x 0.8 x 0.8
+Space Station Architecture/Space Station Shops/NewsStand_Shop/Hologram_Merch/Meshes/StationModel01_Upper | MeshPart 1 p 0 s | 0.8 x 0.8 x 0.8
+Space Station Architecture/Space Station Shops/NewsStand_Shop/RobloxTower01 | Model 3 p 0 s | 1.1 x 1.7 x 0.3
+Space Station Architecture/Space Station Shops/NewsStand_Shop/RobloxTower01 | Model 3 p 0 s | 1.1 x 1.7 x 0.3
+Space Station Architecture/Space Station Shops/NewsStand_Shop/RobloxTower01 | Model 3 p 0 s | 1.1 x 1.7 x 0.3
+Space Station Architecture/Space Station Shops/NewsStand_Shop/RobloxTower01 | Model 3 p 0 s | 1.1 x 1.7 x 0.3
+Space Station Architecture/Space Station Shops/NewsStand_Shop/RobloxTower01 | Model 3 p 0 s | 1.1 x 1.7 x 0.3
+Space Station Architecture/Space Station Shops/NewsStand_Shop/Decal_Scuff_01 | Model 0 p 0 s | 0.0 x 0.0 x 0.0
+Space Station Architecture/Space Station Shops/Stampys_Shop | Model 225 p 18 s | 40.9 x 16.0 x 32.5
+/Space Station Architecture/Floors (Folder)
+Space Station Architecture/Caution_Stripe_Decal | Model 1 p 0 s | 14.1 x 0.8 x 0.2
+Space Station Architecture/Decal_Scuff_01 | Model 1 p 0 s | 24.2 x 27.5 x 1.6
+Space Station Architecture/FloorPanel | Model 1 p 0 s | 16.0 x 2.0 x 16.0
+Space Station Architecture/FloorPanel | Model 1 p 0 s | 16.0 x 2.0 x 16.0
+Space Station Architecture/FloorPanel | Model 1 p 0 s | 16.0 x 2.0 x 16.0
+Space Station Architecture/Yellow_Stripe_Box_Decal | Model 1 p 0 s | 16.9 x 1.3 x 14.9

@@ -1,0 +1,18 @@
+"""Dos jugadores en el planeta nuevo."""
+import sys; sys.path[:0]=[".","ensayo"]; from cuatro import *
+r,w=abrir4(2); print(sorted(w)); s=w["S"]; a,b=w["1"],w["2"]
+def S(c): return s.lua(c,"Server").strip()
+print("aparecen:",S('''local P=require(game.ReplicatedStorage.Compartido.Planeta) local o={} for _,j in game.Players:GetPlayers() do local p=j.Character.HumanoidRootPart.Position table.insert(o,string.format("%s en %s (%.0f,%.0f)",j.Name,P.En(p).Nombre,p.X,p.Z)) end return table.concat(o," | ")'''))
+print(S('''local P=require(game.ReplicatedStorage.Compartido.Planeta) local function lleva(j,n) for _,o in workspace.Planeta.Apariciones:GetChildren() do if P.En(o.Position).Nombre==n then pcall(j.RequestStreamAroundAsync,j,o.Position,6) j.Character:PivotTo(CFrame.new(o.Position+Vector3.new(0,3.5,0))) return end end end lleva(game.Players.Player1,"Barrio Viejo") lleva(game.Players.Player2,"Volcán de Hielo") task.wait(2) return "separados"'''))
+luz='local L=game.Lighting return string.format("hora %.1f aire %.2f pausa %s",L.ClockTime,L.Atmosphere.Density,tostring(game.Players.LocalPlayer.GameplayPaused))'
+print("Player1 en Barrio Viejo:",a.lua(luz,"Client").strip(),"| Player2 en Volcán de Hielo:",b.lua(luz,"Client").strip(),flush=True)
+print(S('''local P=require(game.ReplicatedStorage.Compartido.Planeta) local m for _,o in workspace.Planeta.Apariciones:GetChildren() do if P.En(o.Position).Nombre=="Llanura Roja" then m=o end end for k,n in {"Player1","Player2"} do local j=game.Players[n] pcall(j.RequestStreamAroundAsync,j,m.Position,6) j.Character:PivotTo(CFrame.new(m.Position+Vector3.new(k==1 and 0 or 5,3.5,0),m.Position+Vector3.new(k==1 and 5 or 0,3.5,0))) end task.wait(4) return "juntos en Llanura Roja"'''))
+a.lua('local c=game.Players.LocalPlayer.Character local R=c.HumanoidRootPart local e=workspace.Player2.HumanoidRootPart.Position local d=((e-R.Position)*Vector3.new(1,0,1)).Unit R.CFrame=CFrame.lookAlong(e-d*5,d) workspace.CurrentCamera.CFrame=CFrame.lookAlong(R.Position-d*12+Vector3.new(0,5,0),d-Vector3.new(0,.2,0))',"Client"); time.sleep(.4)
+a.raton(('m',300,150),('d',),('w',1700),('u',)); time.sleep(.6)
+print("tras el combo:",S('local o={} for _,j in game.Players:GetPlayers() do table.insert(o,j.Name.." vida "..math.floor(j.Character.Humanoid.Health)) end return table.concat(o," | ")'),flush=True)
+print(S('''local j=game.Players.Player2 local p=Vector3.new(2585,1,-400) pcall(j.RequestStreamAroundAsync,j,p,6) j.Character:PivotTo(CFrame.lookAlong(p,Vector3.new(1,0,0))) task.wait(1.5) return "Player2 junto al borde"'''))
+b.lua('local R=game.Players.LocalPlayer.Character.HumanoidRootPart workspace.CurrentCamera.CFrame=CFrame.lookAlong(R.Position-Vector3.new(14,-4,0),Vector3.new(1,-.2,0))',"Client"); b.teclas(("d","W"),("w",3600),("u","W")); time.sleep(.6)
+print("cruce:",S('local p=game.Players.Player2.Character.HumanoidRootPart.Position return tostring(p)'),"| en su pantalla",b.lua('return tostring(game.Players.LocalPlayer.Character.HumanoidRootPart.Position)',"Client").strip())
+print(S('local a=game.Players.Player1.Character a.Humanoid.Health=0 local P=require(game.ReplicatedStorage.Compartido.Planeta) local c=game.Players.Player1.CharacterAdded:Wait() task.wait(1.2) return "Player1 cayó y volvió en "..P.En(c.HumanoidRootPart.Position).Nombre'))
+for n,v,d in (("servidor",s,"Server"),("Player1",a,"Client"),("Player2",b,"Client")): print(n,v.lua('local o={} for _,l in game:GetService("LogService"):GetLogHistory() do if l.messageType==Enum.MessageType.MessageError then table.insert(o,l.message:sub(1,160)) end end return "errores "..#o.." "..table.concat(o," / ",math.max(1,#o-4))',d).strip()[:500])
+r.cerrar()
