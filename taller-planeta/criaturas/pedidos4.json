@@ -1,0 +1,78 @@
+[
+ {
+  "n": "Thor",
+  "tool": "generate_mesh",
+  "args": {
+   "segmentation": "none",
+   "maxTriangles": 11000,
+   "size": {
+    "x": 7,
+    "y": 8,
+    "z": 3.5
+   },
+   "textPrompt": "full body character in A-pose, arms away from the body, legs apart, facing forward: huge old viking chieftain, bushy red beard, long wild red hair, bare muscular arms with blue knotwork tattoos, sleeveless bronze scale armor over a dark gray wool tunic, wide iron belt, thick iron gauntlets, brown fur boots, stylized realistic game character"
+  },
+  "jobId": "cad1425c-b8d8-4c60-9f63-4f50088e3c0f",
+  "listo": true,
+  "piezas": 1,
+  "mesh": "rbxassetid://98590100830396",
+  "textura": "rbxassetid://85523982030365"
+ },
+ {
+  "n": "Criatura",
+  "tool": "generate_mesh",
+  "args": {
+   "segmentation": "none",
+   "maxTriangles": 8500,
+   "size": {
+    "x": 7,
+    "y": 8.5,
+    "z": 3
+   },
+   "textPrompt": "full body character in A-pose, arms away from the body, legs apart, facing forward: tall sad giant from a classic gothic novel, wax-pale skin with simple patchwork seams like a rag doll, long straight black hair, long worn dark brown coat, rope belt, bare feet, stylized realistic game character"
+  },
+  "jobId": "1d66ce9b-cb4c-4075-b7ee-d3c972632bf6",
+  "listo": true,
+  "piezas": 1,
+  "mesh": "rbxassetid://113143468736160",
+  "textura": "rbxassetid://120110837943843"
+ },
+ {
+  "n": "PieGrande",
+  "tool": "generate_mesh",
+  "args": {
+   "segmentation": "none",
+   "maxTriangles": 11000,
+   "size": {
+    "x": 9,
+    "y": 10,
+    "z": 5
+   },
+   "textPrompt": "full body character in A-pose, arms away from the body, legs apart, facing forward: bigfoot, huge forest creature covered in long shaggy reddish-brown fur with pine needles stuck in it, broad hunched shoulders, very big feet, gray beard, stylized realistic game character"
+  },
+  "jobId": "bd60d4ae-84c3-44d3-b0f6-72c41d037684",
+  "listo": true,
+  "piezas": 1,
+  "mesh": "rbxassetid://99380314745457",
+  "textura": "rbxassetid://106448626915791"
+ },
+ {
+  "n": "Momia",
+  "tool": "generate_mesh",
+  "args": {
+   "segmentation": "none",
+   "maxTriangles": 6500,
+   "size": {
+    "x": 5,
+    "y": 6,
+    "z": 2.5
+   },
+   "textPrompt": "full body character in A-pose, arms away from the body, legs apart, facing forward: ancient egyptian mummy wrapped in torn beige linen bandages, loose strips hanging from the arms, wide golden collar with blue stones, stylized realistic game character"
+  },
+  "jobId": "030458f1-4c29-4076-97b4-44834072b5d6",
+  "listo": true,
+  "piezas": 1,
+  "mesh": "rbxassetid://127351379640317",
+  "textura": "rbxassetid://77250619172288"
+ }
+]

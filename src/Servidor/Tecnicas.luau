@@ -1,5 +1,5 @@
 -- Los ataques propios de los enemigos y los jefes. Todos avisan con una pose antes de pegar.
--- Los números de cada uno están en Banda; aquí está lo que hace cada pieza.
+-- Los números de cada uno están con su gente (ver Enemigos); aquí, lo que hace cada pieza.
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 
@@ -30,23 +30,34 @@ export type Tecnica = {
 local LEJOS = 200 -- a los que estén a más de estos studs ni se les mira
 local FIJO = 0.22 -- en lo último del aviso ya no gira: ahí se le puede esquivar
 local VUELO = { 0.4, 1.4 } -- lo menos y lo más que tarda en caer lo que se lanza
+local A_SU_LADO = 4 -- hasta dónde trae a quien atrae
 
 local function frente(c: Combatiente): Vector3
 	return Esfera.Frente(c.Raiz.CFrame, Esfera.Arriba(c.Raiz.Position))
 end
 
+-- "Atrae" son los segundos que tarda en traerlo a su lado; "Roba", la parte del daño que se
+-- cura con él.
 local function golpear(c: Combatiente, t: Tecnica, rival: Combatiente, origen: Vector3)
 	local hacia = Esfera.Hacia(origen, rival.Raiz.Position)
 	local afuera = if hacia.Magnitude > 1 then hacia.Unit else frente(c)
-	Dano.Golpear(c, rival, {
+	local empuje = afuera * (t.Lejos or 0) + Esfera.Arriba(rival.Raiz.Position) * (t.Arriba or 0)
+	if t.Atrae then
+		empuje -= afuera * math.max(hacia.Magnitude - A_SU_LADO - c.Raiz.Size.X / 2, 0) / t.Atrae
+	end
+	local resultado = Dano.Golpear(c, rival, {
 		Dano = t.Dano,
 		Origen = origen,
 		Aturdir = t.Aturdir,
 		Derribo = t.Derribo,
-		Empuje = afuera * (t.Lejos or 0) + Esfera.Arriba(rival.Raiz.Position) * (t.Arriba or 0),
+		Empuje = empuje,
+		Dura = t.Atrae,
 		RompeGuardia = t.RompeGuardia,
 		Fuerte = true,
 	})
+	if t.Roba and resultado == "Dado" then
+		c.Humanoide.Health += t.Dano * t.Roba
+	end
 end
 
 -- Cada pieza avisa a los jugadores con un número: ellos dicen si les dio (ver Ataque).
@@ -61,6 +72,7 @@ function Pieza.Barrido(c, t)
 		Hacia = hacia,
 		Radio = t.Radio,
 		Angulo = t.Angulo,
+		Que = t.Que,
 		Numero = numero,
 	})
 	if t.Grieta then
@@ -115,6 +127,7 @@ function Pieza.Embestida(c, t)
 		Velocidad = t.Velocidad,
 		Radio = t.Radio,
 		Angulo = t.Angulo,
+		Que = t.Que,
 		Numero = numero,
 	})
 	Ataque.Abrir(numero, dura, function(rival)
@@ -184,6 +197,134 @@ function Pieza.Lanzamiento(c, t, objetivo)
 	end)
 end
 
+-- Salta hasta donde está el rival y al caer pega a su alrededor.
+function Pieza.Salto(c, t, objetivo)
+	local cuerpo = Cuerpo.De(c.Modelo)
+	local marca = c.Interrupciones
+	local hacia = Esfera.Hacia(c.Raiz.Position, objetivo.Position)
+	local rumbo = if hacia.Magnitude > 1 then hacia.Unit else frente(c)
+	cuerpo.Mirar = rumbo
+	cuerpo.Avance = rumbo * math.min(hacia.Magnitude, t.Hasta) / t.Segundos
+	cuerpo:Brincar(Esfera.GRAVEDAD * t.Segundos / 2)
+	Avisos.Efecto("Salto", { Personaje = c.Modelo, Radio = t.Radio })
+	local inicio, lleva = os.clock(), 0
+	repeat
+		RunService.Heartbeat:Wait()
+		lleva = os.clock() - inicio
+		local cayo = lleva > 0.2 and cuerpo.Estado ~= "Aire"
+	until cayo or lleva > t.Segundos * 1.6 or c.Interrupciones ~= marca or not Combatiente.Vivo(c)
+	cuerpo.Avance = nil
+	if c.Interrupciones ~= marca or not Combatiente.Vivo(c) then
+		return
+	end
+
+	local numero = Ataque.Numerar()
+	local parado = Zonas.Puno(c.Modelo, frente(c))
+	local suelo = Zonas.Suelo(parado, 6) or parado - Esfera.Arriba(parado) * 3
+	Avisos.Efecto("Estallido", { Personaje = c.Modelo, Posicion = suelo, Radio = t.Radio, Numero = numero })
+	Ataque.Abrir(numero, 0, function(rival)
+		golpear(c, t, rival, suelo)
+	end)
+	for _, rival in Combatiente.Rivales(c, LEJOS) do
+		Ataque.Revisar(numero, rival, function(raiz, recorte)
+			return Zonas.Estalla(suelo, raiz, t.Radio - recorte)
+		end)
+	end
+end
+
+-- Lugares del suelo que se marcan y revientan un momento después, uno tras otro.
+local function brotar(c: Combatiente, t: Tecnica, lugares: { Vector3 })
+	local numero = Ataque.Numerar()
+	local cada = t.Cada or 0
+	Avisos.Efecto("Brotes", {
+		Personaje = c.Modelo,
+		Lugares = lugares,
+		Retraso = t.Retraso,
+		Cada = cada,
+		Radio = t.Radio,
+		Que = t.Que,
+		Color = t.Color,
+		Numero = numero,
+	})
+	Ataque.Abrir(numero, t.Retraso + #lugares * cada, function(rival)
+		golpear(c, t, rival, rival.Raiz.Position)
+	end)
+	for i, lugar in lugares do
+		task.delay(t.Retraso + (i - 1) * cada, function()
+			for _, rival in Combatiente.Rivales(c, LEJOS) do
+				Ataque.Revisar(numero, rival, function(raiz, recorte)
+					return Zonas.Estalla(lugar, raiz, t.Radio - recorte)
+				end)
+			end
+		end)
+	end
+end
+
+-- "EnFila" salen en línea recta hacia el rival. Si no, bajo los pies de los que estén cerca,
+-- por turnos: quien no se mueve, los recibe todos.
+function Pieza.Brotes(c, t)
+	if t.EnFila then
+		local lugares = {}
+		local punto, hacia = Zonas.Parado(c.Modelo), frente(c)
+		for i = 1, t.Cuantos do
+			punto += hacia * (if i == 1 then c.Raiz.Size.X / 2 + t.EnFila else t.EnFila)
+			local suelo = Zonas.Suelo(punto + Esfera.Arriba(punto) * 6, 24)
+			if not suelo then
+				break
+			end
+			table.insert(lugares, suelo)
+			punto = suelo + Esfera.Arriba(suelo) * 3
+			hacia = Esfera.Plano(hacia, Esfera.Arriba(punto)).Unit
+		end
+		brotar(c, t, lugares)
+		return
+	end
+	task.spawn(function()
+		for i = 1, t.Cuantos do
+			local rivales = Combatiente.Rivales(c, t.Hasta * 1.3)
+			if #rivales == 0 or not Combatiente.Vivo(c) then
+				return
+			end
+			local raiz = rivales[(i - 1) % #rivales + 1].Raiz
+			-- Un poco por delante de quien va corriendo.
+			local punto = raiz.Position + Esfera.Plano(raiz.AssemblyLinearVelocity, Esfera.Arriba(raiz.Position)) * 0.25
+			local suelo = Zonas.Suelo(punto, 30)
+			if suelo then
+				brotar(c, t, { suelo })
+			end
+			task.wait(t.Cada)
+		end
+	end)
+end
+
+-- Un rayo recto, a la altura del rival. Se esquiva hacia un lado.
+function Pieza.Haz(c, t, objetivo)
+	local raiz, arriba = c.Raiz, Esfera.Arriba(c.Raiz.Position)
+	local desde = raiz.Position + arriba * raiz.Size.Y * 0.3 + frente(c) * raiz.Size.X / 2
+	local hacia = objetivo.Position - desde
+	local lejos = math.max(Esfera.Plano(hacia, arriba).Magnitude, 4)
+	local rumbo = (frente(c) * lejos + arriba * hacia:Dot(arriba)).Unit
+	local pared = workspace:Raycast(desde, rumbo * t.Largo, Estado.SoloMapa())
+	local hasta = desde + rumbo * (if pared then pared.Distance else t.Largo)
+	local numero = Ataque.Numerar()
+	Avisos.Efecto("Haz", {
+		Personaje = c.Modelo,
+		Desde = desde,
+		Hasta = hasta,
+		Radio = t.Radio,
+		Color = t.Color,
+		Numero = numero,
+	})
+	Ataque.Abrir(numero, 0, function(rival)
+		golpear(c, t, rival, desde)
+	end)
+	for _, rival in Combatiente.Rivales(c, LEJOS) do
+		Ataque.Revisar(numero, rival, function(suya, recorte)
+			return Zonas.Cruza(desde, hasta, suya, t.Radio - recorte)
+		end)
+	end
+end
+
 local Tecnicas = {}
 
 -- Una que ya esté lista y sirva a esa distancia, al azar.
@@ -211,7 +352,9 @@ function Tecnicas.Avisar(c: Combatiente, t: { [string]: any }, objetivo: BasePar
 		Pose = t.Pose,
 		Aviso = t.Aviso,
 		Sonido = t.Sonido,
-		Que = t.Que,
+		Lanza = if t.Pieza == "Lanzamiento" then t.Que else nil,
+		Color = if t.Pieza == "Haz" then t.Color else nil,
+		Radio = t.Radio,
 	})
 	local pega = os.clock() + t.Aviso
 	while os.clock() < pega do

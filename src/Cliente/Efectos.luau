@@ -6,7 +6,9 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 local TweenService = game:GetService("TweenService")
 
+local Mallas = ReplicatedStorage:WaitForChild("Mallas") -- rocas, troncos, cristales y manos
 local Compartido = ReplicatedStorage:WaitForChild("Compartido")
+local Cuerpo = require(Compartido:WaitForChild("Cuerpo"))
 local Esfera = require(Compartido:WaitForChild("Esfera"))
 local Estado = require(Compartido:WaitForChild("Estado"))
 local Poderes = require(Compartido:WaitForChild("Poderes"))
@@ -15,8 +17,10 @@ local Camara = require(script.Parent:WaitForChild("Camara"))
 local Poses = require(script.Parent:WaitForChild("Poses"))
 
 -- De la biblioteca de Roblox (ProSoundEffects), libres para cualquier juego.
--- "Desde" salta el silencio del principio.
-local SONIDOS: { [string]: { Id: number, Volumen: number, Desde: number, Tono: number } } = {
+-- "Desde" salta el silencio del principio. "Dura" es para los que siguen sonando después de
+-- tres segundos.
+type Sonido = { Id: number, Volumen: number, Desde: number, Tono: number, Dura: number? }
+local SONIDOS: { [string]: Sonido } = {
 	Aire = { Id = 9113305631, Volumen = 0.45, Desde = 0.3, Tono = 1.2 },
 	Golpe1 = { Id = 9126229280, Volumen = 0.8, Desde = 0.16, Tono = 1 },
 	Golpe2 = { Id = 9126229927, Volumen = 0.8, Desde = 0.25, Tono = 1 },
@@ -38,6 +42,26 @@ local SONIDOS: { [string]: { Id: number, Volumen: number, Desde: number, Tono: n
 	Escombro = { Id = 9125869505, Volumen = 1.6, Desde = 0, Tono = 0.75 },
 	Frasco = { Id = 9114595903, Volumen = 1, Desde = 0, Tono = 1 },
 	Beber = { Id = 9114171957, Volumen = 3, Desde = 0.4, Tono = 1.1 },
+	Rugido = { Id = 9113980319, Volumen = 3, Desde = 0.2, Tono = 0.9 },
+	Bufido = { Id = 9125467848, Volumen = 2, Desde = 0.13, Tono = 0.95 },
+	Bramido = { Id = 9114300941, Volumen = 1.5, Desde = 0.2, Tono = 0.7 },
+	Chillido = { Id = 9125474863, Volumen = 0.6, Desde = 1.3, Tono = 1.1 },
+	Siseo = { Id = 9125475729, Volumen = 4.5, Desde = 0.04, Tono = 1 },
+	Ladrido = { Id = 9120790555, Volumen = 1.4, Desde = 0.2, Tono = 0.85 },
+	Aullido = { Id = 9120790529, Volumen = 0.9, Desde = 0.34, Tono = 0.85 },
+	Murcielagos = { Id = 9125386815, Volumen = 5, Desde = 0.3, Tono = 1 },
+	Alas = { Id = 9120774193, Volumen = 1.5, Desde = 0.22, Tono = 0.9 },
+	Cuerno = { Id = 9114820307, Volumen = 0.9, Desde = 0.32, Tono = 0.9, Dura = 5 },
+	Trueno = { Id = 9120016241, Volumen = 1.4, Desde = 0.43, Tono = 1, Dura = 6 },
+	Servo = { Id = 9118327718, Volumen = 1.6, Desde = 0.02, Tono = 0.9 },
+	Zumbido = { Id = 9114277757, Volumen = 2.4, Desde = 0.02, Tono = 1 },
+	Descarga = { Id = 9114277402, Volumen = 1.8, Desde = 0.17, Tono = 0.85 },
+	Latigo = { Id = 9120663217, Volumen = 0.9, Desde = 0.19, Tono = 0.9 },
+	Escudo = { Id = 9119072660, Volumen = 0.5, Desde = 0, Tono = 0.9 },
+	Hielo = { Id = 9114857473, Volumen = 0.9, Desde = 0.4, Tono = 0.85 },
+	Vidrio = { Id = 9114615010, Volumen = 1.2, Desde = 0.29, Tono = 0.8 },
+	Madera = { Id = 9120801590, Volumen = 0.8, Desde = 0.44, Tono = 0.8 },
+	Viscoso = { Id = 9113519564, Volumen = 0.8, Desde = 0.02, Tono = 0.7 },
 }
 
 -- Las texturas de humo y chispas que trae Roblox.
@@ -46,11 +70,26 @@ local CHISPA = "rbxasset://textures/particles/sparkles_main.dds"
 local POLVO = Color3.fromRGB(190, 186, 178)
 local SOMBRA = Color3.fromRGB(28, 28, 32)
 local HUESO = Color3.fromRGB(226, 218, 190)
+local TIERRA = Color3.fromRGB(112, 92, 72)
+local BREA = Color3.fromRGB(26, 22, 24)
+local CENTELLA = Color3.fromRGB(196, 220, 255)
 
--- Lo que tiran los enemigos, y el tamaño del polvo que levanta al caer.
-local PROYECTILES: { [string]: { Polvo: number, Aspecto: { [string]: any } } } = {
+-- Lo que tiran los enemigos: una malla de ReplicatedStorage.Mallas estirada hasta ese largo o,
+-- si no la tiene, una pieza sencilla. "Polvo" es el que levanta al caer. Lo que alguien ya
+-- lleva en la mano sale de ahí tal cual: de eso solo importa cómo vuela.
+type Proyectil = {
+	Polvo: number,
+	Suena: string,
+	Malla: string?,
+	Largo: number?,
+	Aspecto: { [string]: any }?,
+	Vuela: string?, -- "Recto", como una lanza; "Disco", como un plato; si no, dando tumbos
+	Vuelve: boolean?, -- regresa a la mano
+}
+local PROYECTILES: { [string]: Proyectil } = {
 	Ladrillo = {
 		Polvo = 2.5,
+		Suena = "Ladrillo",
 		Aspecto = {
 			Size = Vector3.new(0.6, 0.55, 1.2),
 			Color = Color3.fromRGB(142, 74, 56),
@@ -59,13 +98,56 @@ local PROYECTILES: { [string]: { Polvo: number, Aspecto: { [string]: any } } } =
 	},
 	Escombro = {
 		Polvo = 8,
+		Suena = "Escombro",
 		Aspecto = {
 			Size = Vector3.new(7.5, 5, 6),
 			Color = Color3.fromRGB(148, 138, 126),
 			Material = Enum.Material.Concrete,
 		},
 	},
+	Piedra = { Polvo = 2.5, Suena = "Ladrillo", Malla = "Roca", Largo = 1.6 },
+	Roca = { Polvo = 7, Suena = "Escombro", Malla = "Roca", Largo = 5.5 },
+	Penasco = { Polvo = 13, Suena = "Escombro", Malla = "Roca", Largo = 14 },
+	Hielo = {
+		Polvo = 6,
+		Suena = "Hielo",
+		Malla = "Roca",
+		Largo = 5,
+		Aspecto = { TextureID = "", Material = Enum.Material.Ice, Color = Color3.fromRGB(186, 220, 240) },
+	},
+	Tronco = { Polvo = 7, Suena = "Madera", Malla = "Tronco", Largo = 13 },
+	Brea = {
+		Polvo = 3,
+		Suena = "Viscoso",
+		Aspecto = {
+			Shape = Enum.PartType.Ball,
+			Size = Vector3.one * 1.5,
+			Color = BREA,
+			Material = Enum.Material.CrackedLava,
+		},
+	},
+	Goteron = {
+		Polvo = 9,
+		Suena = "Viscoso",
+		Aspecto = {
+			Shape = Enum.PartType.Ball,
+			Size = Vector3.one * 7,
+			Color = BREA,
+			Material = Enum.Material.CrackedLava,
+		},
+	},
+	EscudoLuna = { Polvo = 3, Suena = "Escudo", Vuela = "Disco", Vuelve = true },
+	Lanza = { Polvo = 3, Suena = "Escudo", Vuela = "Recto" },
+	Martillo = { Polvo = 9, Suena = "Trueno", Vuelve = true },
 }
+
+-- Lo que estiran para agarrar a alguien de lejos.
+local TIRAS: { [string]: { Color: Color3, Ancho: number } } = {
+	Brea = { Color = BREA, Ancho = 1 },
+	Vendas = { Color = Color3.fromRGB(196, 180, 146), Ancho = 0.6 },
+}
+
+local GOLPES = { 1, 2, 1, 3 } -- qué pose toca en cada golpe del combo a quien pega a su manera
 
 local jugador = Players.LocalPlayer
 
@@ -98,17 +180,20 @@ local function ancla(posicion: Vector3, segundos: number): Attachment
 	return punto
 end
 
-local function sonar(nombre: string, posicion: Vector3)
-	local datos = SONIDOS[nombre]
+-- "talla" es lo grande que es quien lo hace: los enormes suenan más grave y más lejos.
+local function sonar(nombre: string, posicion: Vector3, talla: number?)
+	local datos, grande = SONIDOS[nombre], talla or 1
+	local dura = datos.Dura or 3
 	local sonido = Instance.new("Sound")
 	sonido.SoundId = "rbxassetid://" .. datos.Id
 	sonido.Volume = datos.Volumen
 	sonido.TimePosition = datos.Desde
-	sonido.PlaybackSpeed = datos.Tono * (0.93 + math.random() * 0.14)
-	sonido.RollOffMinDistance = 15
-	sonido.RollOffMaxDistance = 220
-	sonido.Parent = ancla(posicion, 3)
+	sonido.PlaybackSpeed = datos.Tono * (0.93 + math.random() * 0.14) / math.sqrt(grande)
+	sonido.RollOffMinDistance = 15 * grande
+	sonido.RollOffMaxDistance = 220 * grande
+	sonido.Parent = ancla(posicion, dura)
 	sonido:Play()
+	task.delay(dura - 0.8, animar, sonido, 0.8, { Volume = 0 })
 end
 
 local function emisor(propiedades: { [string]: any }): ParticleEmitter
@@ -149,12 +234,49 @@ local function polvo(posicion: Vector3, cantidad: number, tamano: number, color:
 	sale:Emit(cantidad)
 end
 
+-- Una malla de las que comparten todos, estirada hasta ese largo.
+local function malla(segundos: number, nombre: string, largo: number, propiedades: { [string]: any }?): MeshPart
+	local m = Mallas[nombre]:Clone() :: any
+	m.Size *= largo / math.max(m.Size.X, m.Size.Y, m.Size.Z)
+	for propiedad, valor in propiedades or {} do
+		m[propiedad] = valor
+	end
+	m.Parent = workspace
+	Debris:AddItem(m, segundos)
+	return m
+end
+
 local function sobre(posicion: Vector3, altura: number): Vector3
 	return posicion + Esfera.Arriba(posicion) * altura
 end
 
 local function pies(modelo: Model): Vector3
 	return sobre(Zonas.Parado(modelo), -2.8)
+end
+
+-- Cuántas veces más grande que alguien normal es.
+local function talla(modelo: Model): number
+	local raiz = modelo:FindFirstChild("HumanoidRootPart") :: BasePart?
+	return if raiz then math.max(raiz.Size.X / 2.6, 1) else 1
+end
+
+-- Las manos de las criaturas son huesos.
+local function lugarDe(mano: Instance): Vector3
+	return if mano:IsA("Bone") then mano.TransformedWorldCFrame.Position else (mano :: BasePart).Position
+end
+
+-- De dónde le sale un rayo: de la mano o, si no tiene, de la punta de abajo.
+local function punta(modelo: Model): Vector3
+	local mano = modelo:FindFirstChild("RightHand", true)
+	if mano then
+		return lugarDe(mano)
+	end
+	local cuerpo = modelo:FindFirstChild("Cuerpo") :: BasePart?
+	local cadera = cuerpo and cuerpo:FindFirstChild("Cadera") :: Bone?
+	if not cuerpo or not cadera then
+		return modelo:GetPivot().Position
+	end
+	return cadera.TransformedWorldCFrame * (Vector3.new(0, -cuerpo.Size.Y / 2, 0) - cadera.Position)
 end
 
 -- El color del suelo tal como se ve: cada material del terreno tiene su propio tinte.
@@ -174,6 +296,40 @@ local function colorDe(suelo: RaycastResult): Color3
 		end
 	end
 	return terreno:GetMaterialColor(suelo.Material)
+end
+
+-- Una barra de luz que se apaga.
+local function barra(desde: Vector3, hasta: Vector3, grueso: number, color: Color3, segundos: number)
+	local largo = (hasta - desde).Magnitude
+	if largo < 0.1 then
+		return
+	end
+	local haz = parte(segundos + 0.02, {
+		Shape = Enum.PartType.Cylinder,
+		Size = Vector3.new(largo, grueso, grueso),
+		CFrame = CFrame.lookAt(desde:Lerp(hasta, 0.5), hasta) * CFrame.Angles(0, math.rad(90), 0),
+		Color = color,
+		Material = Enum.Material.Neon,
+		CastShadow = false,
+	})
+	animar(haz, segundos, { Size = Vector3.new(largo, 0.05, 0.05), Transparency = 1 })
+end
+
+-- Algo que sale de golpe del suelo, se queda un momento y se vuelve a hundir.
+local function brota(objeto: BasePart, suelo: Vector3, inclina: number, segundos: number)
+	local alto = objeto.Size.Y
+	local fuera = Esfera.Marco(suelo) * CFrame.Angles(0, math.random() * 6.3, 0) * CFrame.Angles(inclina, 0, 0)
+	local dentro = fuera * CFrame.new(0, -alto * 0.6, 0)
+	objeto.CFrame = dentro
+	animar(objeto, 0.13, { CFrame = fuera * CFrame.new(0, alto * 0.42, 0) })
+	task.delay(segundos, animar, objeto, 0.45, { CFrame = dentro })
+end
+
+-- El suelo en algún sitio al azar alrededor de un punto.
+local function sueloCerca(centro: Vector3, radio: number): Vector3
+	local giro = CFrame.Angles(0, math.random() * 6.3, 0)
+	local lugar = (Esfera.Marco(centro) * giro * CFrame.new(0, 1, radio)).Position
+	return Zonas.Suelo(lugar, 6) or centro
 end
 
 -- Rocas que se levantan en ruedo alrededor de un punto y vuelven a hundirse.
@@ -203,9 +359,26 @@ end
 local Dibujar: { [string]: (any) -> () } = {}
 
 function Dibujar.Golpe(d)
-	local nombre = if d.Combo < 4 then "Golpe" .. d.Combo elseif d.Tipo == "Normal" then "Golpe4" else "Golpe" .. d.Tipo
+	local suyos = d.Personaje:GetAttribute("Golpes")
+	local nombre = if suyos
+		then suyos .. GOLPES[d.Combo]
+		elseif d.Combo < 4 then "Golpe" .. d.Combo
+		elseif d.Tipo == "Normal" then "Golpe4"
+		else "Golpe" .. d.Tipo
 	Poses.Reproducir(d.Personaje, nombre)
 	sonar("Aire", d.Personaje:GetPivot().Position)
+end
+
+-- Donde le dan a uno grande: en el lado de quien pega y a su altura.
+local function borde(modelo: Model, quien: Vector3): Vector3
+	local raiz = modelo:FindFirstChild("HumanoidRootPart") :: BasePart
+	local arriba = Esfera.Arriba(raiz.Position)
+	local hacia = Esfera.Plano(quien - raiz.Position, arriba)
+	local alto = raiz.Size.Y / 2
+	local bajo = (raiz.Position - pies(modelo)):Dot(arriba)
+	return raiz.Position
+		+ (if hacia.Magnitude > 0.1 then hacia.Unit else Vector3.zero) * math.min(raiz.Size.X * 0.55, hacia.Magnitude)
+		+ arriba * math.clamp((quien - raiz.Position):Dot(arriba), 1 - bajo, alto)
 end
 
 -- El choque en sí: polvo, sonido y una pausa muy corta que le da peso. A los que aguantan
@@ -214,13 +387,13 @@ function Dibujar.Choque(d)
 	local posicion = d.Objetivo:GetPivot().Position
 	local firme = d.Objetivo:GetAttribute("Firme")
 	if firme then
-		posicion = posicion:Lerp(d.Atacante:GetPivot().Position, 0.4) -- en el borde, que es donde le dan
+		posicion = borde(d.Objetivo, d.Atacante:GetPivot().Position)
 	end
 	polvo(sobre(posicion, 0.8), if d.Fuerte then 10 else 4, if d.Fuerte then 3 else 1.5)
 	sonar("Golpe" .. math.random(1, 2), posicion)
 	if d.Fuerte then
 		sonar("Fuerte", posicion)
-	elseif not firme then
+	elseif not firme and Estado.Vivo(d.Objetivo) then
 		Poses.Reproducir(d.Objetivo, "Golpeado" .. math.random(1, 2))
 	end
 	Poses.Congelar(d.Atacante, if d.Fuerte then 0.1 else 0.05)
@@ -264,96 +437,360 @@ function Dibujar.Crater(d)
 	Camara.Temblar(d.Posicion, 1.6)
 end
 
+-- Un objeto que se va a tirar, todavía sin colocar.
+local function proyectil(que: string, segundos: number): BasePart
+	local datos = PROYECTILES[que]
+	return if datos.Malla
+		then malla(segundos, datos.Malla, datos.Largo or 1, datos.Aspecto)
+		else parte(segundos, datos.Aspecto or {})
+end
+
 -- La pose con que un enemigo avisa lo que va a hacer.
 function Dibujar.Tecnica(d)
-	Poses.Reproducir(d.Personaje, d.Pose, d.Aviso)
+	local modelo: Model = d.Personaje
+	Poses.Reproducir(modelo, d.Pose, d.Aviso)
 	if d.Sonido then
-		sonar(d.Sonido, d.Personaje:GetPivot().Position)
+		sonar(d.Sonido, modelo:GetPivot().Position, talla(modelo))
 	end
-	local enLaMano = d.Que and d.Personaje:FindFirstChild(d.Que)
+	if d.Color then
+		-- Un rayo se va juntando en la punta.
+		local brillo = parte(d.Aviso, { Shape = Enum.PartType.Ball, Color = d.Color, Material = Enum.Material.Neon })
+		local inicio = os.clock()
+		while brillo.Parent and modelo.Parent do
+			brillo.Size = Vector3.one * (0.2 + d.Radio * 0.5 * (os.clock() - inicio) / d.Aviso)
+			brillo.Position = punta(modelo)
+			RunService.PreRender:Wait()
+		end
+		return
+	end
+	local enLaMano = d.Lanza and modelo:FindFirstChild(d.Lanza)
 	if enLaMano then
-		-- Lo que tira sale de su mano; un momento después ya tiene otro.
+		-- Lo que tira sale de su mano; un momento después ya tiene otro, o le volvió.
 		task.wait(d.Aviso)
 		enLaMano.LocalTransparencyModifier = 1
-		task.wait(1)
+		task.wait(if PROYECTILES[d.Lanza].Vuelve then 1.6 else 1)
 		enLaMano.LocalTransparencyModifier = 0
-	elseif d.Que then
-		-- Si no lo llevaba, lo arranca del suelo.
-		task.wait(d.Aviso * 0.38)
-		local derecha = d.Personaje:FindFirstChild("RightHand") :: BasePart?
-		local izquierda = d.Personaje:FindFirstChild("LeftHand") :: BasePart?
+	elseif d.Lanza then
+		-- Si no lo llevaba, lo arranca del suelo; lo pequeño le cabe en una mano.
+		local derecha, izquierda = modelo:FindFirstChild("RightHand", true), modelo:FindFirstChild("LeftHand", true)
 		if not derecha or not izquierda then
 			return
 		end
-		polvo(derecha.Position, 14, 6)
-		sonar("Escombro", derecha.Position)
-		local objeto = parte(d.Aviso * 0.62, PROYECTILES[d.Que].Aspecto)
-		while objeto.Parent and derecha.Parent do
-			local medio = derecha.Position:Lerp(izquierda.Position, 0.5)
-			objeto.CFrame = Esfera.Marco(medio, d.Personaje:GetPivot().LookVector) * CFrame.new(0, 1.6, 0)
+		local pesa = PROYECTILES[d.Lanza].Polvo > 4
+		task.wait(d.Aviso * 0.38)
+		if pesa then
+			polvo(lugarDe(derecha), 14, PROYECTILES[d.Lanza].Polvo * 0.75)
+			sonar("Escombro", lugarDe(derecha))
+		end
+		local objeto = proyectil(d.Lanza, d.Aviso * 0.62)
+		while objeto.Parent and modelo.Parent do
+			local medio = if pesa then lugarDe(derecha):Lerp(lugarDe(izquierda), 0.5) else lugarDe(derecha)
+			objeto.CFrame = Esfera.Marco(medio, modelo:GetPivot().LookVector)
+				* CFrame.new(0, objeto.Size.Y * 0.32, 0)
+				* CFrame.Angles(0, if objeto.Size.Z > objeto.Size.Y * 2 then math.rad(90) else 0, 0)
 			RunService.PreRender:Wait()
 		end
 	end
 end
 
+-- Una tira que sale de la mano, llega lejos y vuelve.
+local function estirar(mano: Instance, hasta: Vector3, datos: { [string]: any })
+	local de = if mano:IsA("Attachment") then mano else mano:FindFirstChildOfClass("Attachment")
+	if not de then
+		return
+	end
+	local extremo = ancla(lugarDe(mano), 0.6)
+	local tira = Instance.new("Beam")
+	tira.Attachment0, tira.Attachment1 = de :: Attachment, extremo
+	tira.Color = ColorSequence.new(datos.Color)
+	tira.Width0, tira.Width1 = datos.Ancho, datos.Ancho * 0.5
+	tira.FaceCamera = true
+	tira.LightInfluence = 1
+	tira.Transparency = NumberSequence.new(0)
+	tira.Segments = 14
+	tira.CurveSize0, tira.CurveSize1 = math.random(-4, 4), math.random(-4, 4)
+	tira.Parent = extremo
+	animar(extremo, 0.09, { WorldPosition = hasta })
+	task.wait(0.15)
+	animar(extremo, 0.35, { WorldPosition = lugarDe(mano) })
+end
+
 function Dibujar.Barrido(d)
 	local suelo = pies(d.Personaje)
-	sonar("Barrido", suelo)
-	if d.Radio > 10 then
+	local marco = Esfera.Marco(suelo, d.Hacia)
+	if d.Que then
+		sonar("Latigo", suelo)
+		local cuantas = math.clamp(math.round(d.Angulo / 13), 1, 4)
+		for i = 1, cuantas do
+			local lado = if d.Que == "Brea" and i % 2 == 0 then "LeftHand" else "RightHand"
+			local mano = d.Personaje:FindFirstChild(lado, true)
+			local giro = math.rad(d.Angulo * 0.8 * ((i - 0.5) / cuantas - 0.5))
+			if mano then
+				local hasta = (marco * CFrame.Angles(0, giro, 0) * CFrame.new(0, 3, -d.Radio)).Position
+				task.spawn(estirar, mano, hasta, TIRAS[d.Que])
+			end
+		end
+		return
+	end
+	sonar("Barrido", suelo, math.max(d.Radio / 14, 1))
+	if d.Personaje:FindFirstChild("Manojo") then
 		sonar("Cadena", suelo)
 	end
-	local marco = Esfera.Marco(suelo, d.Personaje:GetPivot().LookVector)
-	for giro = -80, 80, 40 do
+	local lados = math.min(d.Angulo * 0.45, 180)
+	for giro = -lados, lados, lados / 2 do
 		polvo((marco * CFrame.Angles(0, math.rad(giro), 0) * CFrame.new(0, 0, -d.Radio * 0.8)).Position, 3, d.Radio / 4)
+	end
+	if d.Radio > 18 then
+		Camara.Temblar(suelo, 1.4)
 	end
 end
 
--- Una onda de rocas que se abre desde donde pegó.
+-- Una onda de rocas que se abre desde donde pegó. Las de los titanes levantan rocas más
+-- grandes y más separadas.
 function Dibujar.Onda(d)
-	polvo(d.Centro, 30, 9)
-	sonar("Suelo", d.Centro)
-	sonar("Escombro", d.Centro)
-	Camara.Temblar(d.Centro, 2.4)
-	for radio = 5, d.Radio, 6 do
+	local grande = math.clamp(d.Radio / 32, 1, 2)
+	polvo(d.Centro, 30, 9 * grande)
+	sonar("Suelo", d.Centro, grande)
+	sonar("Escombro", d.Centro, grande)
+	Camara.Temblar(d.Centro, 2.4 * grande)
+	for radio = 5 * grande, d.Radio, 6 * grande do
 		task.delay(radio / d.Velocidad, function()
-			rocas(d.Centro, radio, 6 + math.floor(radio / 2.5), 1, 0.25)
+			rocas(d.Centro, radio, 6 + math.floor(radio / 2.5 / grande), grande, 0.25)
 		end)
 	end
 end
 
+-- "Humo": se deshace en él mientras corre.
 function Dibujar.Embestida(d)
-	sonar("Quebrado", d.Personaje:GetPivot().Position)
+	local modelo: Model = d.Personaje
+	local cuerpo = modelo:FindFirstChild("Cuerpo") :: BasePart?
+	sonar(if d.Radio > 6 then "Quebrado" else "Esquive", modelo:GetPivot().Position)
 	local fin = os.clock() + d.Segundos
-	while os.clock() < fin and d.Personaje:IsDescendantOf(workspace) do
-		local suelo = pies(d.Personaje)
-		polvo(suelo, 5, 6)
-		Camara.Temblar(suelo, 0.6)
+	while os.clock() < fin and modelo:IsDescendantOf(workspace) do
+		local suelo = pies(modelo)
+		if d.Que == "Humo" and cuerpo then
+			polvo(sobre(suelo, 3), 7, 4.5, SOMBRA)
+			cuerpo.LocalTransparencyModifier = 0.75
+		else
+			polvo(suelo, 5, d.Radio * 0.85)
+			Camara.Temblar(suelo, 0.6 * (d.Radio / 7) ^ 2)
+		end
 		task.wait(0.07)
 	end
+	if d.Que == "Humo" and cuerpo then
+		cuerpo.LocalTransparencyModifier = 0
+	end
+end
+
+-- Lleva algo por el aire de un sitio a otro. "alto" es lo que sube a medio camino.
+local function volar(objeto: BasePart, desde: Vector3, hasta: () -> Vector3, alto: number, segundos: number, vuela: string?)
+	local vueltas = Vector3.new(math.random(4, 9), math.random(-3, 3), math.random(-3, 3))
+	local inicio, avance = os.clock(), 0
+	local antes = desde
+	repeat
+		avance = math.min((os.clock() - inicio) / segundos, 1)
+		local meta = hasta()
+		local arriba = Esfera.Arriba(meta)
+		local ahora = desde:Lerp(meta, avance) + arriba * (4 * alto * avance * (1 - avance))
+		local rumbo = if (ahora - antes).Magnitude > 0.01 then ahora - antes else meta - desde
+		if vuela == "Recto" then
+			objeto.CFrame = CFrame.lookAlong(ahora, rumbo, arriba) * CFrame.Angles(math.rad(-90), 0, 0)
+		elseif vuela == "Disco" then
+			objeto.CFrame = Esfera.Marco(ahora) * CFrame.Angles(math.rad(82), 0, 0) * CFrame.Angles(0, 0, avance * segundos * 26)
+		else
+			local giro = vueltas * avance
+			objeto.CFrame = CFrame.new(ahora) * CFrame.Angles(giro.X, giro.Y, giro.Z)
+		end
+		antes = ahora
+		RunService.PreRender:Wait()
+	until avance >= 1
 end
 
 function Dibujar.Proyectil(d)
 	local datos = PROYECTILES[d.Que]
-	local objeto = parte(d.Segundos + 0.5, datos.Aspecto)
-	local arriba = Esfera.Arriba(d.Hasta)
-	local alto = 2 + (d.Hasta - d.Desde).Magnitude * 0.16
-	local vueltas = Vector3.new(math.random(4, 9), math.random(-3, 3), math.random(-3, 3))
+	local suyo = d.Personaje and d.Personaje:FindFirstChild(d.Que)
+	local objeto: BasePart
+	if suyo and suyo:IsA("MeshPart") then
+		objeto = suyo:Clone()
+		objeto:ClearAllChildren()
+		objeto.LocalTransparencyModifier = 0
+		objeto.Anchored = true
+		objeto.Parent = workspace
+		Debris:AddItem(objeto, d.Segundos + 1.5)
+	else
+		objeto = proyectil(d.Que, d.Segundos + 0.5)
+	end
+	local lejos = (d.Hasta - d.Desde).Magnitude
 	sonar("Aire", d.Desde)
-	local inicio, avance = os.clock(), 0
-	repeat
-		avance = math.min((os.clock() - inicio) / d.Segundos, 1)
-		local giro = vueltas * avance
-		objeto.CFrame = CFrame.new(d.Desde:Lerp(d.Hasta, avance) + arriba * (4 * alto * avance * (1 - avance)))
-			* CFrame.Angles(giro.X, giro.Y, giro.Z)
-		RunService.PreRender:Wait()
-	until avance >= 1
-	objeto:Destroy()
+	volar(objeto, d.Desde, function()
+		return d.Hasta
+	end, if datos.Vuela then lejos * 0.05 else 2 + lejos * 0.16, d.Segundos, datos.Vuela)
 	polvo(d.Hasta, 12, datos.Polvo)
-	sonar(d.Que, d.Hasta)
+	sonar(datos.Suena, d.Hasta)
 	if d.Radio > 6 then
-		rocas(d.Hasta, d.Radio * 0.55, 9, 1, 1.4)
-		sonar("Suelo", d.Hasta)
-		Camara.Temblar(d.Hasta, 1.8)
+		local grande = math.clamp(d.Radio / 9, 1, 1.8)
+		rocas(d.Hasta, d.Radio * 0.55, 9, grande, 1.4)
+		sonar("Suelo", d.Hasta, grande)
+		Camara.Temblar(d.Hasta, 1.8 * grande)
+	end
+	if datos.Vuelve and d.Personaje:IsDescendantOf(workspace) then
+		volar(objeto, d.Hasta, function()
+			return punta(d.Personaje)
+		end, 3, math.clamp(lejos / 130, 0.25, 0.7), datos.Vuela)
+	end
+	objeto:Destroy()
+end
+
+function Dibujar.Salto(d)
+	local suelo = pies(d.Personaje)
+	polvo(suelo, 10, d.Radio * 0.4)
+	sonar(if d.Radio > 10 then "Barrido" else "Esquive", suelo, talla(d.Personaje))
+end
+
+-- Cae con todo su peso.
+function Dibujar.Estallido(d)
+	local grande = math.clamp(d.Radio / 12, 0.6, 2)
+	polvo(d.Posicion, 14 + 10 * grande, 6 * grande)
+	sonar("Suelo", d.Posicion, math.max(grande, 1))
+	if d.Radio > 10 then
+		rocas(d.Posicion, d.Radio * 0.5, 11, grande, 1.6)
+		sonar("Escombro", d.Posicion, math.max(grande, 1))
+	end
+	Camara.Temblar(d.Posicion, 1.3 * grande)
+end
+
+function Dibujar.Haz(d)
+	local desde = punta(d.Personaje)
+	barra(desde, d.Hasta, d.Radio * 0.9, d.Color, 0.35)
+	barra(desde, d.Hasta, d.Radio * 0.35, Color3.new(1, 1, 1), 0.28)
+	chispas(d.Hasta, 16)
+	polvo(d.Hasta, 12, 2 + d.Radio)
+	sonar("Descarga", desde)
+	Camara.Temblar(desde, 0.9)
+	Camara.Temblar(d.Hasta, 0.9)
+end
+
+-- Un rayo quebrado que cae del cielo, con alguna rama.
+local function relampago(suelo: Vector3)
+	local arriba = Esfera.Arriba(suelo)
+	local marco = Esfera.Marco(suelo)
+	local function quebrado(desde: Vector3, hasta: Vector3, tramos: number, desvio: number, grueso: number)
+		local antes = desde
+		for i = 1, tramos do
+			local ahora = desde:Lerp(hasta, i / tramos)
+			if i < tramos then
+				ahora += (marco.RightVector * (math.random() - 0.5) + marco.LookVector * (math.random() - 0.5)) * desvio
+				if grueso > 0.4 and math.random() < 0.35 then
+					local rama = ahora + (hasta - desde).Unit * 12 + marco.RightVector * math.random(-9, 9)
+					quebrado(ahora, rama, 3, 3, grueso * 0.4)
+				end
+			end
+			barra(antes, ahora, grueso, CENTELLA, 0.26)
+			antes = ahora
+		end
+	end
+	quebrado(suelo + arriba * 85 + marco.RightVector * math.random(-14, 14), suelo, 8, 9, 0.9)
+	local punto = ancla(suelo + arriba * 3, 0.4)
+	local luz = Instance.new("PointLight")
+	luz.Color, luz.Range, luz.Brightness = CENTELLA, 45, 6
+	luz.Parent = punto
+	animar(luz, 0.35, { Brightness = 0 })
+end
+
+-- Lo que sale del suelo: cómo se nota antes, varias veces por segundo, y qué pasa al reventar.
+type Brote = { Avisa: (Vector3, any) -> (), Sale: (Vector3, any) -> () }
+local BROTES: { [string]: Brote } = {
+	Manos = {
+		Avisa = function(lugar, d)
+			polvo(sueloCerca(lugar, d.Radio * math.random() * 0.8), 3, 1.8, TIERRA)
+		end,
+		Sale = function(lugar, d)
+			for i = 1, 7 do
+				local alto = 3 + math.random() * 1.8
+				local suelo = if i == 1 then lugar else sueloCerca(lugar, d.Radio * (0.35 + math.random() * 0.45))
+				brota(malla(1.4, "Mano", alto), suelo, math.rad(math.random(-18, 18)), 0.55)
+			end
+			polvo(lugar, 16, 4, TIERRA)
+			sonar("Hueso", lugar)
+			sonar("Suelo", lugar)
+		end,
+	},
+	Relampago = {
+		Avisa = function(lugar, d)
+			chispas(sobre(sueloCerca(lugar, d.Radio * math.random() * 0.6), 0.4), 5)
+		end,
+		Sale = function(lugar, d)
+			relampago(lugar)
+			chispas(sobre(lugar, 1), 24)
+			polvo(lugar, 12, 5)
+			rocas(lugar, d.Radio * 0.5, 7, 0.7, 0.9)
+			sonar("Trueno", lugar)
+		end,
+	},
+	Trazo = {
+		Avisa = function(lugar, d)
+			barra(sobre(lugar, 90), lugar, 0.22, d.Color, 0.2)
+			chispas(sobre(lugar, 0.3), 3)
+		end,
+		Sale = function(lugar, d)
+			barra(sobre(lugar, 90), lugar, d.Radio * 1.1, d.Color, 0.4)
+			barra(sobre(lugar, 90), lugar, d.Radio * 0.5, Color3.new(1, 1, 1), 0.3)
+			polvo(lugar, 14, 5)
+			rocas(lugar, d.Radio * 0.6, 9, 0.8, 1)
+			sonar("Descarga", lugar)
+			sonar("Suelo", lugar)
+		end,
+	},
+	Cristales = {
+		Avisa = function(lugar, d)
+			polvo(sueloCerca(lugar, d.Radio * math.random() * 0.5), 2, 3)
+		end,
+		Sale = function(lugar, d)
+			brota(malla(1.8, "Cristales", d.Radio * (1.1 + math.random() * 0.5)), lugar, math.rad(math.random(-14, 14)), 0.95)
+			polvo(lugar, 8, 5)
+			sonar("Vidrio", lugar)
+		end,
+	},
+	Brea = {
+		Avisa = function(lugar, d)
+			-- Se va juntando en burbujas.
+			local suelo = sueloCerca(lugar, d.Radio * math.random() * 0.75)
+			local gota = parte(0.75, {
+				Shape = Enum.PartType.Ball,
+				Size = Vector3.one * 0.6,
+				Position = suelo,
+				Color = BREA,
+				Material = Enum.Material.CrackedLava,
+			})
+			animar(gota, 0.6, { Size = Vector3.one * (2 + math.random() * 1.6) })
+		end,
+		Sale = function(lugar, d)
+			local aspecto = { TextureID = "", Color = BREA, Material = Enum.Material.CrackedLava }
+			for _ = 1, 4 do
+				local alto = d.Radio * (0.7 + math.random() * 0.6)
+				local suelo = sueloCerca(lugar, d.Radio * math.random() * 0.5)
+				brota(malla(1.2, "Cristales", alto, aspecto), suelo, math.rad(math.random(-24, 24)), 0.35)
+			end
+			polvo(lugar, 16, 4, BREA)
+			sonar("Viscoso", lugar)
+			sonar("Suelo", lugar)
+		end,
+	},
+}
+
+function Dibujar.Brotes(d)
+	local forma = BROTES[d.Que]
+	for i, lugar in d.Lugares do
+		task.spawn(function()
+			local sale = os.clock() + d.Retraso + (i - 1) * d.Cada
+			while os.clock() < sale - 0.1 do
+				forma.Avisa(lugar, d)
+				task.wait(0.11)
+			end
+			task.wait(sale - os.clock())
+			forma.Sale(lugar, d)
+			Camara.Temblar(lugar, 0.9)
+		end)
 	end
 end
 
@@ -383,12 +820,13 @@ end
 
 -- Un gigante tarda en llegar al suelo y se nota cuando lo hace.
 function Dibujar.Derrumbado(d)
-	task.wait(0.9)
-	local posicion = d.Personaje:GetPivot().Position
-	polvo(posicion, 34, 11)
-	sonar("Suelo", posicion)
-	sonar("Quebrado", posicion)
-	Camara.Temblar(posicion, 2.6)
+	local grande = math.clamp(talla(d.Personaje), 1, 3)
+	task.wait(Cuerpo.Desplome(d.Personaje) or 0.9)
+	local posicion = pies(d.Personaje)
+	polvo(posicion, 34, 9 + 3 * grande)
+	sonar("Suelo", posicion, grande)
+	sonar("Quebrado", posicion, grande)
+	Camara.Temblar(posicion, 2 + grande)
 end
 
 function Dibujar.Esquive(d)
@@ -437,19 +875,10 @@ function Dibujar.Carga(d)
 end
 
 function Dibujar.Rayo(d)
-	local largo = (d.Hasta - d.Desde).Magnitude
-	if largo < 0.1 then
+	if (d.Hasta - d.Desde).Magnitude < 0.1 then
 		return
 	end
-	local haz = parte(0.3, {
-		Shape = Enum.PartType.Cylinder,
-		Size = Vector3.new(largo, 0.6, 0.6),
-		CFrame = CFrame.lookAt(d.Desde:Lerp(d.Hasta, 0.5), d.Hasta) * CFrame.Angles(0, math.rad(90), 0),
-		Color = d.Color,
-		Material = Enum.Material.Neon,
-		CastShadow = false,
-	})
-	animar(haz, 0.28, { Size = Vector3.new(largo, 0.05, 0.05), Transparency = 1 })
+	barra(d.Desde, d.Hasta, 0.6, d.Color, 0.28)
 	chispas(d.Hasta, 14)
 	polvo(d.Hasta, 12, 4)
 	sonar("Rayo", d.Desde)
@@ -580,6 +1009,8 @@ for _, tipo in {
 	"Tecnica",
 	"Barrido",
 	"Embestida",
+	"Salto",
+	"Haz",
 	"Quebrado",
 	"Beber",
 	"Derrumbado",
@@ -605,10 +1036,10 @@ local function pisar(modelo: Model, zancada: number)
 		antes = ahora
 		if andado > zancada and Estado.Vivo(modelo) then
 			andado = 0
-			local suelo = pies(modelo)
-			sonar("Pisada", suelo)
-			polvo(suelo, 4, 3)
-			Camara.Temblar(suelo, 0.35)
+			local suelo, grande = pies(modelo), math.sqrt(talla(modelo))
+			sonar("Pisada", suelo, grande)
+			polvo(suelo, 4, 3 * grande)
+			Camara.Temblar(suelo, 0.35 * grande)
 		end
 		task.wait(0.05)
 	end
@@ -629,6 +1060,27 @@ local function vigilar(modelo: Instance)
 		return
 	end
 	vigilados[modelo] = true
+	if modelo:GetAttribute("Criatura") then
+		-- Una criatura caída no se suelta como un muñeco: se queda tendida.
+		local function tendida()
+			if Estado.Activo(modelo, "DerribadoHasta") or not Estado.Vivo(modelo) then
+				Poses.Reproducir(modelo, "Tumbado")
+			else
+				Poses.Soltar(modelo, "Tumbado")
+			end
+		end
+		modelo:GetAttributeChangedSignal("DerribadoHasta"):Connect(tendida)
+		local humanoide = modelo:FindFirstChildOfClass("Humanoid") :: Humanoid
+		humanoide:GetPropertyChangedSignal("Health"):Connect(function()
+			if humanoide.Health <= 0 then
+				tendida()
+			end
+		end)
+		local jinete = modelo:FindFirstChild("Jinete") :: Model?
+		if jinete then
+			Poses.Reproducir(jinete, "Montado")
+		end
+	end
 	local function guardia()
 		if modelo == jugador.Character then
 			return -- la suya ya se muestra al pulsar la tecla

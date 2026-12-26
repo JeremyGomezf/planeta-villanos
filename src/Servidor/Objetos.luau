@@ -1,5 +1,6 @@
--- Las cosas que alguien lleva en la mano, armadas con piezas básicas: las de la banda de
--- El Casero y los frascos de suero.
+-- Las cosas que alguien lleva en la mano, armadas con piezas básicas, y los frascos de suero.
+local ServerStorage = game:GetService("ServerStorage")
+
 local MADERA = Color3.fromRGB(74, 48, 32)
 local METAL = Color3.fromRGB(150, 146, 138)
 local LATON = Color3.fromRGB(168, 134, 72)
@@ -90,15 +91,25 @@ local function unir(piezas: { Pieza }): Part
 	return base
 end
 
--- Se lo pone en la mano, que mira hacia abajo con el brazo suelto.
+-- Se lo pone en la mano, que mira hacia abajo con el brazo suelto. Las criaturas son una
+-- sola malla: su mano es un hueso. Lo que no está arriba es una malla de ServerStorage.Objetos.
 function Objetos.EnLaMano(modelo: Model, nombre: string, mano: string, agarre: CFrame)
-	local parteMano = modelo:FindFirstChild(mano) :: BasePart
-	local objeto = unir(OBJETOS[nombre])
+	local objeto = if OBJETOS[nombre] then unir(OBJETOS[nombre]) else ServerStorage.Objetos[nombre]:Clone()
 	objeto.Name = nombre
-	local union = Instance.new("Weld")
-	union.Part0, union.Part1 = parteMano, objeto
-	union.C0 = agarre
-	union.Parent = objeto
+	local lugar = modelo:FindFirstChild(mano, true)
+	if lugar and lugar:IsA("Bone") then
+		local agarrado = Instance.new("Attachment")
+		agarrado.CFrame = agarre:Inverse()
+		agarrado.Parent = objeto
+		local union = Instance.new("RigidConstraint")
+		union.Attachment0, union.Attachment1 = lugar, agarrado
+		union.Parent = objeto
+	else
+		local union = Instance.new("Weld")
+		union.Part0, union.Part1 = lugar :: BasePart, objeto
+		union.C0 = agarre
+		union.Parent = objeto
+	end
 	objeto.Parent = modelo
 end
 

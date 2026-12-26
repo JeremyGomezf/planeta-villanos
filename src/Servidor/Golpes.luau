@@ -39,6 +39,7 @@ local function conectar(
 	local golpe = Ajustes.Golpe
 	local remate = if combo == 4 then Ajustes.Remate[tipo] else nil
 	local bloqueado = false
+	local desde = if numero then Zonas.Puno(c.Modelo, direccion) else vista.Desde
 	local caja, altura = golpe.Caja, 0
 	if tipo == "Abajo" then
 		caja, altura = golpe.CajaAbajo, golpe.AlturaAbajo
@@ -79,7 +80,7 @@ local function conectar(
 		Ataque.Abrir(numero, 0, golpear)
 		for _, rival in Combatiente.Rivales(c, CERCA) do
 			Ataque.Revisar(numero, rival, function(raiz, recorte)
-				return Zonas.EnCaja(vista.Desde, direccion, caja, altura, -recorte, raiz)
+				return Zonas.EnCaja(desde, direccion, caja, altura, -recorte, raiz)
 			end)
 		end
 	else

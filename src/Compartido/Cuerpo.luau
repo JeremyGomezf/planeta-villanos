@@ -22,6 +22,12 @@ local LEVANTARSE = 0.35 -- segundos que tarda en ponerse de pie tras una caída
 local LLEGAR = 1 -- a esta distancia de su destino se detiene
 local APARTAR = 14 -- lo rápido que se quita de encima de otro
 local CAMBIO = 8 -- si se mueve más que esto en un paso, es que lo pusieron en otro sitio
+local DESPLOME = 6 -- lo rápido que se tiende una criatura, en radianes por segundo; las grandes, menos
+local ENORME = 5 -- con el cuerpo más ancho que esto, no se aparta de nadie
+
+-- Las criaturas son una sola malla: no tienen articulaciones que soltar y se tienden enteras.
+local DE_ESPALDAS = CFrame.Angles(math.rad(88), 0, 0)
+local DE_LADO = CFrame.Angles(0, 0, math.rad(88)) -- los animales
 
 local ESTADOS = {
 	Suelo = Enum.HumanoidStateType.Running,
@@ -60,6 +66,16 @@ function Cuerpo.Nuevo(modelo: Model): any
 	filtro.RespectCanCollide = true
 	filtro.IgnoreWater = true
 
+	local tendido, grueso = nil, 0
+	if modelo:GetAttribute("Criatura") then
+		local malla = modelo:WaitForChild("Cuerpo") :: BasePart
+		if malla:FindFirstChild("LowerTorso", true) then
+			tendido, grueso = DE_ESPALDAS, malla.Size.Z * 0.36
+		else
+			tendido, grueso = DE_LADO, malla.Size.X * 0.4
+		end
+	end
+
 	local c = setmetatable({
 		Modelo = modelo,
 		Humanoide = humanoide,
@@ -75,6 +91,8 @@ function Cuerpo.Nuevo(modelo: Model): any
 		frente = Esfera.Frente(raiz.CFrame, arriba),
 		antes = raiz.Position,
 		filtro = filtro,
+		tendido = tendido :: CFrame?,
+		grueso = grueso, -- a qué altura queda del suelo cuando está tendida
 		despega = 0,
 		dePie = 0,
 		pesos = nil :: { [BasePart]: VectorForce }?,
@@ -138,7 +156,7 @@ function Cuerpo:Soltar(suelto: boolean)
 		return
 	end
 	self.mover.Enabled = not suelto
-	self.derecho.Enabled = not suelto
+	self.derecho.Enabled = not suelto or self.tendido ~= nil
 	self.peso.Enabled = not suelto
 	if suelto then
 		self.pesos = {}
@@ -157,7 +175,9 @@ function Cuerpo:Soltar(suelto: boolean)
 			fuerza.Parent:Destroy()
 		end
 		self.pesos = nil
-		self.frente = Esfera.Frente(self.Raiz.CFrame, self.Arriba)
+		if not self.tendido then
+			self.frente = Esfera.Frente(self.Raiz.CFrame, self.Arriba)
+		end
 		self.dePie = os.clock() + LEVANTARSE
 	end
 end
@@ -168,7 +188,7 @@ function Cuerpo:Suelo(alcance: number): (number?, Vector3?, Vector3?)
 	local raiz, arriba = self.Raiz, self.Arriba
 	local pies = Vector3.new(raiz.Size.X * 0.7, 0.2, raiz.Size.X * 0.7)
 	local marco = CFrame.lookAlong(raiz.Position, self.frente, arriba)
-	local filtro, aparta = self.filtro, nil
+	local filtro, aparta = if raiz.Size.X > ENORME then Estado.SoloMapa() else self.filtro, nil
 	local choque = workspace:Blockcast(marco, pies, -arriba * alcance, filtro)
 	local otro = choque and choque.Instance:FindFirstAncestorOfClass("Model")
 	if otro and CollectionService:HasTag(otro, Estado.ETIQUETA) then
@@ -211,10 +231,51 @@ function Cuerpo:Brincar(velocidad: number)
 	self.Humanoide:ChangeState(Enum.HumanoidStateType.Jumping)
 end
 
+local function rapidezAlCaer(alto: number): number
+	return DESPLOME / math.max(alto / 3, 1) ^ 0.8
+end
+
+-- Los segundos que una criatura tarda en llegar al suelo desde que la tumban.
+function Cuerpo.Desplome(modelo: Model): number?
+	local humanoide = modelo:FindFirstChildOfClass("Humanoid")
+	local raiz = modelo:FindFirstChild("HumanoidRootPart") :: BasePart?
+	if not humanoide or not raiz or not modelo:GetAttribute("Criatura") then
+		return nil
+	end
+	return math.rad(88) / rapidezAlCaer(humanoide.HipHeight + raiz.Size.Y / 2)
+end
+
+-- Una criatura cae como un árbol: gira sobre sus pies y queda encima del suelo, sin hundirse.
+local function tender(c: any)
+	local raiz, arriba = c.Raiz, c.Arriba
+	local alto = c.Humanoide.HipHeight + raiz.Size.Y / 2
+	local rapidez = rapidezAlCaer(alto)
+	c.derecho.CFrame = CFrame.lookAlong(Vector3.zero, Esfera.Plano(c.frente, arriba), arriba) * c.tendido
+	c.derecho.MaxAngularVelocity = rapidez
+	c.derecho.Responsiveness = 20
+
+	local derecha = math.clamp(raiz.CFrame.UpVector:Dot(arriba), 0, 1) -- 1 es de pie y 0, tendida
+	local apoyo = alto * derecha + c.grueso * (1 - derecha)
+	local distancia = c:Suelo(alto + 1)
+	if distancia and distancia < apoyo then
+		local velocidad = raiz.AssemblyLinearVelocity
+		local plana = Esfera.Plano(velocidad, arriba) * 0.9
+		local cae = Esfera.Plano(raiz.CFrame.UpVector, arriba)
+		if derecha > 0.1 and cae.Magnitude > 0.05 then
+			plana = cae.Unit * alto * derecha * rapidez
+		end
+		local sube = math.max(velocidad:Dot(arriba), math.min((apoyo - distancia) * 10, 30))
+		raiz.AssemblyLinearVelocity = plana + arriba * sube
+	end
+end
+
 local function caer(c: any)
 	local peso = Esfera.GRAVEDAD
 	if Esfera.Altura(c.Raiz.Position) < 0 and Esfera.HayMar(c.Raiz.Position) then
 		peso *= 0.1
+	end
+	if c.tendido then
+		tender(c)
 	end
 	for parte, fuerza in c.pesos do
 		fuerza.Force = Esfera.Arriba(parte.Position) * (-peso * parte:GetMass())

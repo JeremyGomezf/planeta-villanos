@@ -2,18 +2,33 @@
 -- la animación normal, sin subir nada a Roblox. Cuando el equipo tenga
 -- animaciones propias, pueden reemplazar estas.
 --
+-- Las de los enemigos están en PosesDeEnemigos.
+--
 -- Cada cuadro tiene un tiempo T y los grados {X, Y, Z} de cada articulación.
 --   Hombros y caderas: +X lleva el brazo o la pierna al frente, +Z a la derecha.
 --   Codos: +X dobla. Rodillas: -X dobla.
 --   Cintura y cuerpo (Root): -X inclina al frente, +Y gira a la izquierda.
+--
+-- Las criaturas que no son personas tienen otros huesos (ver Criaturas); una pose puede llevar
+-- los de las dos, y a cada quien se le mueven los que tenga. En Root y Cadera un cuarto número
+-- sube o baja el cuerpo: 3 es lo que mide la pierna.
 --
 -- "Pega" es el momento del golpe en los ataques que avisan antes: la pose se estira o se
 -- encoge para que caiga justo cuando el servidor pega (ver Servidor/Tecnicas).
 
 local RunService = game:GetService("RunService")
 
+local Criaturas = require(script.Parent:WaitForChild("Criaturas"))
+local PosesDeEnemigos = require(script.Parent:WaitForChild("PosesDeEnemigos"))
+
 type Cuadro = { T: number, [string]: any }
-type Animacion = { Duracion: number, Sostener: boolean?, Pega: number?, Cuadros: { Cuadro } }
+type Animacion = {
+	Duracion: number,
+	Sostener: boolean?,
+	Pega: number?,
+	Gira: boolean?, -- el animal da la vuelta entero, con patas y todo
+	Cuadros: { Cuadro },
+}
 
 local ANIMACIONES: { [string]: Animacion } = {
 	Golpe1 = {
@@ -74,14 +89,14 @@ local ANIMACIONES: { [string]: Animacion } = {
 	Golpeado1 = {
 		Duracion = 0.4,
 		Cuadros = {
-			{ T = 0.05, Root = { 8, 0, 0 }, Waist = { 16, 22, 0 }, Neck = { 14, 18, 0 }, RightShoulder = { -18, 0, 26 }, LeftShoulder = { -12, 0, -26 } },
+			{ T = 0.05, Root = { 8, 0, 0 }, Waist = { 16, 22, 0 }, Neck = { 14, 18, 0 }, RightShoulder = { -18, 0, 26 }, LeftShoulder = { -12, 0, -26 }, Cadera = { 4, 0, 4 }, Cuello = { 14, 20, 0 }, Cabeza = { 8, 12, 0 } },
 			{ T = 0.14, Root = { 8, 0, 0 }, Waist = { 14, 20, 0 }, Neck = { 10, 14, 0 }, RightShoulder = { -14, 0, 22 }, LeftShoulder = { -10, 0, -22 } },
 		},
 	},
 	Golpeado2 = {
 		Duracion = 0.4,
 		Cuadros = {
-			{ T = 0.05, Root = { 8, 0, 0 }, Waist = { 16, -22, 0 }, Neck = { 14, -18, 0 }, RightShoulder = { -12, 0, 26 }, LeftShoulder = { -18, 0, -26 } },
+			{ T = 0.05, Root = { 8, 0, 0 }, Waist = { 16, -22, 0 }, Neck = { 14, -18, 0 }, RightShoulder = { -12, 0, 26 }, LeftShoulder = { -18, 0, -26 }, Cadera = { 4, 0, -4 }, Cuello = { 14, -20, 0 }, Cabeza = { 8, -12, 0 } },
 			{ T = 0.14, Root = { 8, 0, 0 }, Waist = { 14, -20, 0 }, Neck = { 10, -14, 0 }, RightShoulder = { -10, 0, 22 }, LeftShoulder = { -14, 0, -22 } },
 		},
 	},
@@ -115,6 +130,7 @@ local ANIMACIONES: { [string]: Animacion } = {
 	},
 	LanzaSolar = { -- la arroja como una jabalina
 		Duracion = 0.9,
+		Pega = 0.37,
 		Cuadros = {
 			{ T = 0.18, Root = { 0, -20, 0 }, Waist = { 10, -46, 0 }, RightShoulder = { 140, 0, 46 }, RightElbow = { 75, 0, 0 }, LeftShoulder = { 92, 0, 40 }, LeftElbow = { 4, 0, 0 } },
 			{ T = 0.32, Root = { 0, -22, 0 }, Waist = { 14, -50, 0 }, RightShoulder = { 142, 0, 48 }, RightElbow = { 82, 0, 0 }, LeftShoulder = { 94, 0, 44 }, LeftElbow = { 4, 0, 0 } },
@@ -124,6 +140,7 @@ local ANIMACIONES: { [string]: Animacion } = {
 	},
 	PozoNegro = { -- levanta el puño y tira hacia abajo
 		Duracion = 1,
+		Pega = 0.42,
 		Cuadros = {
 			{ T = 0.2, Waist = { 10, -8, 0 }, Neck = { 14, 0, 0 }, RightShoulder = { 174, 0, 8 }, RightElbow = { 8, 0, 0 }, LeftShoulder = { -14, 0, -24 }, LeftElbow = { 20, 0, 0 } },
 			{ T = 0.36, Waist = { 12, -8, 0 }, Neck = { 14, 0, 0 }, RightShoulder = { 178, 0, 8 }, RightElbow = { 4, 0, 0 }, LeftShoulder = { -14, 0, -24 }, LeftElbow = { 20, 0, 0 } },
@@ -141,6 +158,7 @@ local ANIMACIONES: { [string]: Animacion } = {
 	},
 	GuardiaDeHueso = { -- toca el suelo y los levanta
 		Duracion = 1,
+		Pega = 0.3,
 		Cuadros = {
 			{ T = 0.2, Waist = { -38, 0, 0 }, Neck = { 16, 0, 0 }, RightShoulder = { 46, 0, 10 }, RightElbow = { 10, 0, 0 }, LeftShoulder = { 46, 0, -10 }, LeftElbow = { 10, 0, 0 } },
 			{ T = 0.45, Waist = { 12, 0, 0 }, Neck = { 8, 0, 0 }, RightShoulder = { 110, 0, 50 }, RightElbow = { 40, 0, 0 }, LeftShoulder = { 110, 0, -50 }, LeftElbow = { 40, 0, 0 } },
@@ -167,86 +185,15 @@ local ANIMACIONES: { [string]: Animacion } = {
 		Duracion = 0.7,
 		Sostener = true,
 		Cuadros = {
-			{ T = 0.12, Root = { 10, 0, 0 }, Waist = { 20, 14, 0 }, Neck = { 18, 0, 0 }, RightShoulder = { -20, 0, 34 }, RightElbow = { 20, 0, 0 }, LeftShoulder = { -20, 0, -34 }, LeftElbow = { 20, 0, 0 } },
-			{ T = 0.45, Root = { -6, 0, 0 }, Waist = { -44, 0, 0 }, Neck = { -18, 0, 0 }, RightShoulder = { 34, 0, 10 }, RightElbow = { 10, 0, 0 }, LeftShoulder = { 34, 0, -10 }, LeftElbow = { 10, 0, 0 } },
-		},
-	},
-	TirarLadrillo = {
-		Duracion = 1,
-		Pega = 0.5,
-		Cuadros = {
-			{ T = 0.26, Root = { 0, -18, 0 }, Waist = { 8, -40, 0 }, RightShoulder = { 150, 0, 36 }, RightElbow = { 70, 0, 0 }, LeftShoulder = { 80, 0, 20 }, LeftElbow = { 16, 0, 0 } },
-			{ T = 0.42, Root = { 0, -22, 0 }, Waist = { 14, -48, 0 }, RightShoulder = { 156, 0, 40 }, RightElbow = { 88, 0, 0 }, LeftShoulder = { 88, 0, 30 }, LeftElbow = { 8, 0, 0 } },
-			{ T = 0.5, Root = { -10, 18, 0 }, Waist = { -16, 40, 0 }, RightShoulder = { 104, 0, 24 }, RightElbow = { 4, 0, 0 }, LeftShoulder = { -30, 0, -18 }, LeftElbow = { 40, 0, 0 } },
-			{ T = 0.7, Root = { -12, 20, 0 }, Waist = { -20, 44, 0 }, RightShoulder = { 70, 0, 8 }, RightElbow = { 10, 0, 0 }, LeftShoulder = { -30, 0, -18 }, LeftElbow = { 40, 0, 0 } },
-		},
-	},
-	Mazazo = { -- los dos puños desde arriba
-		Duracion = 1.35,
-		Pega = 0.7,
-		Cuadros = {
-			{ T = 0.4, Waist = { 14, 0, 0 }, Neck = { 8, 0, 0 }, RightShoulder = { 172, 0, -14 }, RightElbow = { 46, 0, 0 }, LeftShoulder = { 172, 0, 14 }, LeftElbow = { 46, 0, 0 } },
-			{ T = 0.6, Waist = { 20, 0, 0 }, Neck = { 10, 0, 0 }, RightShoulder = { 178, 0, -14 }, RightElbow = { 56, 0, 0 }, LeftShoulder = { 178, 0, 14 }, LeftElbow = { 56, 0, 0 } },
-			{ T = 0.7, Root = { -10, 0, 0 }, Waist = { -40, 0, 0 }, Neck = { 22, 0, 0 }, RightShoulder = { 56, 0, -14 }, RightElbow = { 4, 0, 0 }, LeftShoulder = { 56, 0, 14 }, LeftElbow = { 4, 0, 0 } },
-			{ T = 1, Root = { -10, 0, 0 }, Waist = { -42, 0, 0 }, Neck = { 22, 0, 0 }, RightShoulder = { 52, 0, -14 }, RightElbow = { 4, 0, 0 }, LeftShoulder = { 52, 0, 14 }, LeftElbow = { 4, 0, 0 } },
-		},
-	},
-	Manojo = { -- lleva el brazo atrás y barre de derecha a izquierda
-		Duracion = 1.5,
-		Pega = 0.6,
-		Cuadros = {
-			{ T = 0.34, Root = { 0, -24, 0 }, Waist = { 4, -46, 0 }, Neck = { 0, 40, 0 }, RightShoulder = { 70, 0, 96 }, RightElbow = { 24, 0, 0 }, LeftShoulder = { 46, 0, 6 }, LeftElbow = { 70, 0, 0 } },
-			{ T = 0.5, Root = { 0, -30, 0 }, Waist = { 6, -54, 0 }, Neck = { 0, 46, 0 }, RightShoulder = { 72, 0, 104 }, RightElbow = { 30, 0, 0 }, LeftShoulder = { 50, 0, 12 }, LeftElbow = { 80, 0, 0 } },
-			{ T = 0.62, Root = { -8, 14, 0 }, Waist = { -12, 26, 0 }, Neck = { 0, -10, 0 }, RightShoulder = { 82, 0, 30 }, RightElbow = { 0, 0, 0 }, LeftShoulder = { -30, 0, -34 }, LeftElbow = { 40, 0, 0 } },
-			{ T = 0.72, Root = { -8, 34, 0 }, Waist = { -14, 54, 0 }, Neck = { 0, -30, 0 }, RightShoulder = { 78, 0, -30 }, RightElbow = { 14, 0, 0 }, LeftShoulder = { -36, 0, -40 }, LeftElbow = { 40, 0, 0 } },
-			{ T = 1.05, Root = { -8, 36, 0 }, Waist = { -14, 56, 0 }, Neck = { 0, -30, 0 }, RightShoulder = { 72, 0, -34 }, RightElbow = { 18, 0, 0 }, LeftShoulder = { -36, 0, -40 }, LeftElbow = { 40, 0, 0 } },
-		},
-	},
-	Derrumbe = { -- como el mazazo, pero se toma su tiempo y se echa entero
-		Duracion = 1.95,
-		Pega = 0.95,
-		Cuadros = {
-			{ T = 0.55, Root = { 6, 0, 0 }, Waist = { 16, 0, 0 }, Neck = { 12, 0, 0 }, RightShoulder = { 176, 0, -10 }, RightElbow = { 26, 0, 0 }, LeftShoulder = { 176, 0, 10 }, LeftElbow = { 26, 0, 0 } },
-			{ T = 0.85, Root = { 8, 0, 0 }, Waist = { 22, 0, 0 }, Neck = { 14, 0, 0 }, RightShoulder = { 184, 0, -10 }, RightElbow = { 40, 0, 0 }, LeftShoulder = { 184, 0, 10 }, LeftElbow = { 40, 0, 0 } },
-			{ T = 0.95, Root = { -14, 0, 0 }, Waist = { -56, 0, 0 }, Neck = { 28, 0, 0 }, RightShoulder = { 58, 0, -12 }, RightElbow = { 2, 0, 0 }, LeftShoulder = { 58, 0, 12 }, LeftElbow = { 2, 0, 0 } },
-			{ T = 1.45, Root = { -14, 0, 0 }, Waist = { -58, 0, 0 }, Neck = { 28, 0, 0 }, RightShoulder = { 54, 0, -12 }, RightElbow = { 2, 0, 0 }, LeftShoulder = { 54, 0, 12 }, LeftElbow = { 2, 0, 0 } },
-		},
-	},
-	Desahucio = { -- baja el hombro y arranca
-		Duracion = 2.1,
-		Pega = 0.8,
-		Cuadros = {
-			{ T = 0.35, Root = { 8, 0, 0 }, Waist = { 6, -30, 0 }, Neck = { 0, 20, 0 }, RightShoulder = { -40, 0, 26 }, RightElbow = { 60, 0, 0 }, LeftShoulder = { 60, 0, 30 }, LeftElbow = { 100, 0, 0 } },
-			{ T = 0.7, Root = { -10, 0, 0 }, Waist = { -18, -38, 0 }, Neck = { 14, 30, 0 }, RightShoulder = { -50, 0, 28 }, RightElbow = { 60, 0, 0 }, LeftShoulder = { 70, 0, 36 }, LeftElbow = { 112, 0, 0 } },
-			{ T = 0.8, Root = { -20, 0, 0 }, Waist = { -22, -40, 0 }, Neck = { 26, 34, 0 }, RightShoulder = { -60, 0, 24 }, RightElbow = { 40, 0, 0 }, LeftShoulder = { 74, 0, 40 }, LeftElbow = { 116, 0, 0 } },
-			{ T = 1.7, Root = { -20, 0, 0 }, Waist = { -22, -40, 0 }, Neck = { 26, 34, 0 }, RightShoulder = { -60, 0, 24 }, RightElbow = { 40, 0, 0 }, LeftShoulder = { 74, 0, 40 }, LeftElbow = { 116, 0, 0 } },
-		},
-	},
-	Escombro = { -- se agacha, lo arranca, lo levanta y lo tira
-		Duracion = 1.8,
-		Pega = 1.1,
-		Cuadros = {
-			{ T = 0.3, Root = { -10, 0, 0 }, Waist = { -56, 0, 0 }, Neck = { 24, 0, 0 }, RightShoulder = { 48, 0, 4 }, RightElbow = { 14, 0, 0 }, LeftShoulder = { 48, 0, -4 }, LeftElbow = { 14, 0, 0 } },
-			{ T = 0.42, Root = { -10, 0, 0 }, Waist = { -58, 0, 0 }, Neck = { 24, 0, 0 }, RightShoulder = { 46, 0, 4 }, RightElbow = { 20, 0, 0 }, LeftShoulder = { 46, 0, -4 }, LeftElbow = { 20, 0, 0 } },
-			{ T = 0.75, Root = { 4, 0, 0 }, Waist = { 14, 0, 0 }, Neck = { 6, 0, 0 }, RightShoulder = { 168, 0, 16 }, RightElbow = { 24, 0, 0 }, LeftShoulder = { 168, 0, -16 }, LeftElbow = { 24, 0, 0 } },
-			{ T = 0.98, Root = { 8, 0, 0 }, Waist = { 22, 0, 0 }, Neck = { 6, 0, 0 }, RightShoulder = { 180, 0, 16 }, RightElbow = { 34, 0, 0 }, LeftShoulder = { 180, 0, -16 }, LeftElbow = { 34, 0, 0 } },
-			{ T = 1.1, Root = { -10, 0, 0 }, Waist = { -30, 0, 0 }, Neck = { 20, 0, 0 }, RightShoulder = { 94, 0, 6 }, RightElbow = { 0, 0, 0 }, LeftShoulder = { 94, 0, -6 }, LeftElbow = { 0, 0, 0 } },
-			{ T = 1.4, Root = { -10, 0, 0 }, Waist = { -34, 0, 0 }, Neck = { 20, 0, 0 }, RightShoulder = { 80, 0, 4 }, RightElbow = { 0, 0, 0 }, LeftShoulder = { 80, 0, -4 }, LeftElbow = { 0, 0, 0 } },
-		},
-	},
-	Llamar = { -- agita las llaves en alto
-		Duracion = 1.4,
-		Pega = 0.9,
-		Cuadros = {
-			{ T = 0.22, Waist = { 8, 0, 0 }, Neck = { 14, 0, 0 }, RightShoulder = { 170, 0, 20 }, RightElbow = { 10, 0, 0 }, LeftShoulder = { -16, 0, -30 }, LeftElbow = { 60, 0, 0 } },
-			{ T = 0.36, RightShoulder = { 170, 0, -4 } },
-			{ T = 0.5, RightShoulder = { 170, 0, 26 } },
-			{ T = 0.64, RightShoulder = { 170, 0, -4 } },
-			{ T = 0.78, RightShoulder = { 170, 0, 26 } },
-			{ T = 0.92, RightShoulder = { 170, 0, 6 } },
+			{ T = 0.12, Root = { 10, 0, 0 }, Waist = { 20, 14, 0 }, Neck = { 18, 0, 0 }, RightShoulder = { -20, 0, 34 }, RightElbow = { 20, 0, 0 }, LeftShoulder = { -20, 0, -34 }, LeftElbow = { 20, 0, 0 }, Cadera = { 6, 0, 5 }, Cuello = { 20, 16, 0 }, Cabeza = { 14, 0, 0 } },
+			{ T = 0.45, Root = { -6, 0, 0 }, Waist = { -44, 0, 0 }, Neck = { -18, 0, 0 }, RightShoulder = { 34, 0, 10 }, RightElbow = { 10, 0, 0 }, LeftShoulder = { 34, 0, -10 }, LeftElbow = { 10, 0, 0 }, Cadera = { -4, 0, -3, -0.35 }, Cuello = { -26, -8, 0 }, Cabeza = { -20, 0, 8 } },
 		},
 	},
 }
+
+for nombre, animacion in PosesDeEnemigos :: any do
+	ANIMACIONES[nombre] = animacion
+end
 
 -- De grados a rotaciones. Si un cuadro no menciona una articulación, repite la del anterior.
 for _, animacion in ANIMACIONES do
@@ -255,7 +202,8 @@ for _, animacion in ANIMACIONES do
 		local giros = table.clone(anterior)
 		for nombre, grados in cuadro :: any do
 			if nombre ~= "T" then
-				giros[nombre] = CFrame.Angles(math.rad(grados[1]), math.rad(grados[2]), math.rad(grados[3]))
+				giros[nombre] = CFrame.new(0, grados[4] or 0, 0)
+					* CFrame.Angles(math.rad(grados[1]), math.rad(grados[2]), math.rad(grados[3]))
 			end
 		end
 		cuadro.Giros = giros
@@ -275,16 +223,43 @@ type Activa = {
 
 local activas: { [Model]: Activa } = {}
 local articulaciones: { [Model]: { [string]: any } } = {}
+local altos: { [Model]: number } = setmetatable({}, { __mode = "k" }) :: any
+
+-- Los huesos de las criaturas con forma de persona se llaman como las partes de Roblox.
+local ARTICULACION: { [string]: string } = {
+	LowerTorso = "Root",
+	UpperTorso = "Waist",
+	Head = "Neck",
+	RightUpperArm = "RightShoulder",
+	RightLowerArm = "RightElbow",
+	RightHand = "RightWrist",
+	RightUpperLeg = "RightHip",
+	RightLowerLeg = "RightKnee",
+	RightFoot = "RightAnkle",
+	LeftUpperArm = "LeftShoulder",
+	LeftLowerArm = "LeftElbow",
+	LeftHand = "LeftWrist",
+	LeftUpperLeg = "LeftHip",
+	LeftLowerLeg = "LeftKnee",
+	LeftFoot = "LeftAnkle",
+}
 
 local function buscarArticulaciones(modelo: Model): { [string]: any }
 	local encontradas = articulaciones[modelo]
 	if not encontradas then
 		encontradas = {}
 		for _, objeto in modelo:GetDescendants() do
-			if objeto:IsA("AnimationConstraint") or objeto:IsA("Motor6D") then
+			if objeto:FindFirstAncestorOfClass("Model") ~= modelo then
+				continue -- es de quien lleva encima
+			elseif objeto:IsA("AnimationConstraint") or objeto:IsA("Motor6D") then
 				encontradas[objeto.Name] = objeto
+			elseif objeto:IsA("Bone") then
+				encontradas[ARTICULACION[objeto.Name] or objeto.Name] = objeto
 			end
 		end
+		local humanoide = modelo:FindFirstChildOfClass("Humanoid")
+		local raiz = modelo:FindFirstChild("HumanoidRootPart") :: BasePart?
+		altos[modelo] = if humanoide and raiz then (humanoide.HipHeight + raiz.Size.Y / 2) / 3 else 1
 		articulaciones[modelo] = encontradas
 		modelo.Destroying:Once(function()
 			articulaciones[modelo] = nil
@@ -345,9 +320,15 @@ local function suavizar(x: number): number
 	return 1 - (1 - math.clamp(x, 0, 1)) ^ 2
 end
 
+-- Lo que sube o baja el cuerpo depende de lo alto que sea.
+local function aSuAlto(giro: CFrame, alto: number): CFrame
+	return if giro.Y ~= 0 then giro.Rotation + giro.Position * alto else giro
+end
+
 local function aplicar(modelo: Model, activa: Activa)
 	local cuadros = activa.Animacion.Cuadros :: { any }
 	local partes = buscarArticulaciones(modelo)
+	local alto = altos[modelo] or 1
 	local t = activa.Tiempo
 	local siguiente
 	for i, cuadro in cuadros do
@@ -362,7 +343,7 @@ local function aplicar(modelo: Model, activa: Activa)
 		for nombre, giro in cuadros[1].Giros do
 			local parte = partes[nombre]
 			if parte then
-				parte.Transform = (activa.Desde[nombre] or parte.Transform):Lerp(giro, avance)
+				parte.Transform = (activa.Desde[nombre] or parte.Transform):Lerp(aSuAlto(giro, alto), avance)
 			end
 		end
 	elseif siguiente then
@@ -371,7 +352,8 @@ local function aplicar(modelo: Model, activa: Activa)
 		for nombre, giro in b.Giros do
 			local parte = partes[nombre]
 			if parte then
-				parte.Transform = (a.Giros[nombre] or parte.Transform):Lerp(giro, avance)
+				local antes = a.Giros[nombre]
+				parte.Transform = (if antes then aSuAlto(antes, alto) else parte.Transform):Lerp(aSuAlto(giro, alto), avance)
 			end
 		end
 	else
@@ -384,14 +366,18 @@ local function aplicar(modelo: Model, activa: Activa)
 		for nombre, giro in ultimo.Giros do
 			local parte = partes[nombre]
 			if parte then
-				parte.Transform = giro:Lerp(parte.Transform, suavizar(salida))
+				parte.Transform = aSuAlto(giro, alto):Lerp(parte.Transform, suavizar(salida))
 			end
 		end
 	end
+	local puestos = (if siguiente then cuadros[siguiente] else cuadros[#cuadros]).Giros
+	if puestos.Cadera and partes.Cadera and not activa.Animacion.Gira then
+		Criaturas.Apoyar(modelo, puestos)
+	end
 end
 
--- Justo después de la animación normal y antes de la física.
-RunService.PreSimulation:Connect(function(paso)
+function Poses.Paso(paso: number)
+	Criaturas.Paso(paso)
 	for modelo, activa in activas do
 		if activa.Congelada > 0 then
 			activa.Congelada -= paso
@@ -400,6 +386,9 @@ RunService.PreSimulation:Connect(function(paso)
 		end
 		aplicar(modelo, activa)
 	end
-end)
+end
+
+-- Justo después de la animación normal y antes de la física.
+RunService.PreSimulation:Connect(Poses.Paso)
 
 return Poses

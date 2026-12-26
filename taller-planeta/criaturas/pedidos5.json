@@ -1,0 +1,78 @@
+[
+ {
+  "n": "Roca",
+  "tool": "generate_mesh",
+  "args": {
+   "segmentation": "none",
+   "maxTriangles": 700,
+   "size": {
+    "x": 6,
+    "y": 5,
+    "z": 6
+   },
+   "textPrompt": "single rough boulder, grey granite, angular fractured faces, a little dry dirt in the cracks, stylized realistic game prop"
+  },
+  "jobId": "f9565413-28da-42a4-9344-6c9e5ef59bfb",
+  "listo": true,
+  "piezas": 1,
+  "mesh": "rbxassetid://87130461389087",
+  "textura": "rbxassetid://72486226952204"
+ },
+ {
+  "n": "Tronco",
+  "tool": "generate_mesh",
+  "args": {
+   "segmentation": "none",
+   "maxTriangles": 1200,
+   "size": {
+    "x": 12,
+    "y": 3,
+    "z": 3
+   },
+   "textPrompt": "broken tree trunk log lying on its side, torn splintered ends, rough brown bark, short snapped branch stubs, stylized realistic game prop"
+  },
+  "jobId": "be2086b2-2416-47f2-a6f8-e1fd10694606",
+  "listo": true,
+  "piezas": 1,
+  "mesh": "rbxassetid://88144872132453",
+  "textura": "rbxassetid://107098363099486"
+ },
+ {
+  "n": "Cristales",
+  "tool": "generate_mesh",
+  "args": {
+   "segmentation": "none",
+   "maxTriangles": 900,
+   "size": {
+    "x": 5,
+    "y": 6,
+    "z": 5
+   },
+   "textPrompt": "cluster of tall sharp quartz crystals growing upward from a small rock base, violet, stylized realistic game prop"
+  },
+  "jobId": "39aa990d-a05b-4f2b-9b6b-6a98d67c39f9",
+  "listo": true,
+  "piezas": 1,
+  "mesh": "rbxassetid://115699377383346",
+  "textura": "rbxassetid://92823765438527"
+ },
+ {
+  "n": "Mano",
+  "tool": "generate_mesh",
+  "args": {
+   "segmentation": "none",
+   "maxTriangles": 1200,
+   "size": {
+    "x": 2.5,
+    "y": 4,
+    "z": 2.5
+   },
+   "textPrompt": "weathered grey mummy forearm and open hand reaching straight up out of a small mound of dirt, clawed fingers, stylized realistic game prop"
+  },
+  "jobId": "41078afa-3557-43ca-8510-67f17e7ea4c1",
+  "listo": true,
+  "piezas": 1,
+  "mesh": "rbxassetid://80941180587708",
+  "textura": "rbxassetid://129407611167752"
+ }
+]

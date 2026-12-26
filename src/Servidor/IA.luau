@@ -1,5 +1,5 @@
 -- Hace pelear solo a un personaje: busca un rival, se acerca y le pega. La usan el rival
--- de práctica, los aliados invocados y la banda de El Casero.
+-- de práctica, los aliados invocados y los enemigos de cada tierra.
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Compartido = ReplicatedStorage:WaitForChild("Compartido")
@@ -138,6 +138,7 @@ function IA.Pelear(c: Combatiente, forma: Comportamiento)
 	local cuerpo = Cuerpo.De(c.Modelo)
 	local ir = IA.Rumbo(c)
 	local lado = if math.random() < 0.5 then 1 else -1
+	local alcance = DISTANCIA_GOLPE + math.max(c.Raiz.Size.X / 2 - 1, 0) -- los grandes llegan más lejos
 	local descansaHasta = 0
 	local amagaHasta: number? = nil
 
@@ -219,7 +220,7 @@ function IA.Pelear(c: Combatiente, forma: Comportamiento)
 					descansaHasta = Estado.Ahora() + forma.Descanso
 				elseif forma.Ronda and (espera or not pedirTurno(c, rival)) then
 					rondar(rival)
-				elseif distancia > DISTANCIA_GOLPE then
+				elseif distancia > alcance then
 					ir(rival.Position)
 				elseif distancia > 0.1 then
 					pegar(rival, separacion.Unit)

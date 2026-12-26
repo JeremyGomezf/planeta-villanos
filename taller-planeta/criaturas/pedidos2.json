@@ -1,0 +1,173 @@
+[
+ {
+  "n": "Escuadra",
+  "tool": "generate_mesh",
+  "args": {
+   "segmentation": "none",
+   "maxTriangles": 6000,
+   "size": {
+    "x": 5,
+    "y": 6,
+    "z": 2.5
+   },
+   "textPrompt": "full body character in A-pose, arms away from the body, legs apart, facing forward: slender humanoid automaton soldier, smooth ivory porcelain plates over brass joints, flat triangular head with a single thin vertical black slit, engraved ruler marks on the forearms, sharp triangular blade hands, stylized realistic game character"
+  },
+  "jobId": "d4fceb26-1f35-4064-8cb5-a801e3f46246",
+  "listo": true,
+  "piezas": 1,
+  "mesh": "rbxassetid://115835671672138",
+  "textura": "rbxassetid://84593285458437"
+ },
+ {
+  "n": "Cartabon",
+  "tool": "generate_mesh",
+  "args": {
+   "segmentation": "none",
+   "maxTriangles": 8000,
+   "size": {
+    "x": 8,
+    "y": 8,
+    "z": 4
+   },
+   "textPrompt": "full body character in A-pose, arms away from the body, legs apart, facing forward: bulky heavy humanoid automaton, ivory porcelain armor plates, brass pistons, huge square hammer fists, small dome head sunk between the shoulders with one horizontal black slit, stylized realistic game character"
+  },
+  "jobId": "92528790-ee68-4746-8294-e3555e5c765b",
+  "listo": true,
+  "piezas": 1,
+  "mesh": "rbxassetid://138229769076885",
+  "textura": "rbxassetid://108907680042069"
+ },
+ {
+  "n": "Plomada",
+  "tool": "generate_mesh",
+  "args": {
+   "segmentation": "none",
+   "maxTriangles": 3500,
+   "size": {
+    "x": 5,
+    "y": 7,
+    "z": 5
+   },
+   "textPrompt": "floating brass plumb bob machine, pointed teardrop shape with the tip pointing down, ivory porcelain ring around the middle with measuring marks, one round dark glass eye in front, neutral standing pose, side view symmetrical, stylized realistic game creature"
+  },
+  "jobId": "75bf7119-dc87-4e34-b9ad-e2ba2b520548",
+  "listo": true,
+  "piezas": 1,
+  "mesh": "rbxassetid://119267605447062",
+  "textura": "rbxassetid://133513364185016"
+ },
+ {
+  "n": "Corrector",
+  "tool": "generate_mesh",
+  "args": {
+   "segmentation": "none",
+   "maxTriangles": 11000,
+   "size": {
+    "x": 7,
+    "y": 10,
+    "z": 3.5
+   },
+   "textPrompt": "full body character in A-pose, arms away from the body, legs apart, facing forward: tall majestic automaton judge, smooth white porcelain mask face without mouth, large brass protractor halo behind the head, black glass torso with thin golden light lines, long ivory armor plates over the hips, long thin fingers, stylized realistic game character"
+  },
+  "jobId": "46d29ae9-e6c4-45ef-84bf-cd178cb6827b",
+  "listo": true,
+  "piezas": 1,
+  "mesh": "rbxassetid://102314229694868",
+  "textura": "rbxassetid://90636330687395"
+ },
+ {
+  "n": "Draugr",
+  "tool": "generate_mesh",
+  "args": {
+   "segmentation": "none",
+   "maxTriangles": 7000,
+   "size": {
+    "x": 5,
+    "y": 6,
+    "z": 2.5
+   },
+   "textPrompt": "full body character in A-pose, arms away from the body, legs apart, facing forward: undead viking warrior, blue-gray dried skin, braided icy beard, rusted chainmail over torn wool tunic, fur collar, dented iron nasal helmet, leather boots, stylized realistic game character"
+  },
+  "jobId": "9ac83b9a-824d-43ea-a924-42ddbb4f58f2",
+  "listo": true,
+  "piezas": 1,
+  "mesh": "rbxassetid://86921105872682",
+  "textura": "rbxassetid://96011095496464"
+ },
+ {
+  "n": "Jotun",
+  "tool": "generate_mesh",
+  "args": {
+   "segmentation": "none",
+   "maxTriangles": 9000,
+   "size": {
+    "x": 9,
+    "y": 10,
+    "z": 5
+   },
+   "textPrompt": "full body character in A-pose, arms away from the body, legs apart, facing forward: frost giant from old norse myth, massive body of pale blue cracked ice skin, icicle beard, fur loincloth, jagged ice crystals growing from shoulders and forearms, stylized realistic game character"
+  },
+  "jobId": "eaa9d774-fa14-4625-bc97-0462bedd751c",
+  "listo": true,
+  "piezas": 1,
+  "mesh": "rbxassetid://74041536851532",
+  "textura": "rbxassetid://83489784795702"
+ },
+ {
+  "n": "Valquiria",
+  "tool": "generate_mesh",
+  "args": {
+   "segmentation": "none",
+   "maxTriangles": 8000,
+   "size": {
+    "x": 6,
+    "y": 7,
+    "z": 3
+   },
+   "textPrompt": "full body character in A-pose, arms away from the body, legs apart, facing forward: female winged warrior from old norse myth, steel scale armor over dark blue cloth, long blond braid, simple iron helmet, large gray feathered wings folded behind the back, stylized realistic game character"
+  },
+  "jobId": "ca64613a-f6b4-4b79-a93c-c5e16deec213",
+  "listo": true,
+  "piezas": 1,
+  "mesh": "rbxassetid://135397253863309",
+  "textura": "rbxassetid://132573687652339"
+ },
+ {
+  "n": "Hacha",
+  "tool": "generate_mesh",
+  "args": {
+   "segmentation": "none",
+   "maxTriangles": 2000,
+   "size": {
+    "x": 2,
+    "y": 4.5,
+    "z": 0.6
+   },
+   "textPrompt": "old viking bearded axe, rusted iron head, worn wooden handle with carved runes, standing upright, single object, stylized realistic game prop"
+  },
+  "jobId": "01eddcd0-9e9b-4c86-ad77-fc2f48168735",
+  "listo": true,
+  "piezas": 1,
+  "mesh": "rbxassetid://74586483990881",
+  "textura": "rbxassetid://132927526784340"
+ },
+ {
+  "n": "Martillo",
+  "tool": "generate_mesh",
+  "args": {
+   "segmentation": "none",
+   "maxTriangles": 2500,
+   "size": {
+    "x": 2.6,
+    "y": 3.6,
+    "z": 1.4
+   },
+   "textPrompt": "ancient norse war hammer shaped like the viking mjolnir amulets, wide angular dark iron head with knotwork engraving, short leather-wrapped handle with a ring at the end, standing upright, single object, stylized realistic game prop"
+  },
+  "jobId": "7a76156d-2cbc-45a8-9a6a-7ccfe256d117",
+  "listo": true,
+  "piezas": 1,
+  "mesh": "rbxassetid://104050596180571",
+  "textura": "rbxassetid://132178383246456"
+ }
+]

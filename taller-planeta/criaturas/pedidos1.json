@@ -1,0 +1,170 @@
+[
+ {
+  "n": "Caida",
+  "tool": "generate_mesh",
+  "args": {
+   "segmentation": "none",
+   "maxTriangles": 6000,
+   "size": {
+    "x": 5,
+    "y": 6,
+    "z": 2.5
+   },
+   "textPrompt": "full body character in A-pose, arms away from the body, legs apart, facing forward: undead fallen heroine, gray-violet decayed skin, short ragged dark hair, torn deep green and bone-white bodysuit, one broken bronze shoulder guard, tattered waist sash, bandaged legs, stylized realistic game character"
+  },
+  "jobId": "c0f57783-c63c-492e-bc5a-4a5e79f5134a",
+  "falla": "{\"status\":\"Failed\",\"jobResult\":{\"content\":[{\"text\":\"Mesh generation failed with error: Moderation failed\",\"type\":\"text\"}],\"isError\":true}}"
+ },
+ {
+  "n": "Abanderado",
+  "tool": "generate_mesh",
+  "args": {
+   "segmentation": "none",
+   "maxTriangles": 7000,
+   "size": {
+    "x": 5,
+    "y": 6,
+    "z": 2.5
+   },
+   "textPrompt": "full body character in A-pose, arms away from the body, legs apart, facing forward: undead fallen champion with a broad build, gray-green skin, dented open bronze helmet, faded ochre and navy plated suit with a cracked crescent moon emblem on the chest, torn leather belt, stylized realistic game character"
+  },
+  "jobId": "e6a84be6-da6c-4185-9eaa-9659d73e606e",
+  "listo": true,
+  "piezas": 1,
+  "mesh": "rbxassetid://132571845374525",
+  "textura": "rbxassetid://84271697611399"
+ },
+ {
+  "n": "Trepador",
+  "tool": "generate_mesh",
+  "args": {
+   "segmentation": "none",
+   "maxTriangles": 6000,
+   "size": {
+    "x": 5,
+    "y": 6,
+    "z": 2.5
+   },
+   "textPrompt": "full body character in A-pose, arms away from the body, legs apart, facing forward: undead fallen acrobat, very lean, long arms with claw-like fingers, gray skin, torn ochre and charcoal striped bodysuit, cloth wraps hanging from forearms and shins, blindfold over the eyes, stylized realistic game character"
+  },
+  "jobId": "f58cc991-45a3-48ac-964b-087f4b665e57",
+  "listo": true,
+  "piezas": 1,
+  "mesh": "rbxassetid://82539714113599",
+  "textura": "rbxassetid://105132755766340"
+ },
+ {
+  "n": "Mole",
+  "tool": "generate_mesh",
+  "args": {
+   "segmentation": "none",
+   "maxTriangles": 8000,
+   "size": {
+    "x": 8,
+    "y": 9,
+    "z": 4
+   },
+   "textPrompt": "full body character in A-pose, arms away from the body, legs apart, facing forward: huge bloated undead strongman, stitched gray-blue skin, exposed ribs on one side, torn rust-colored wrestling singlet, iron collar with broken chains, bandaged fists, stylized realistic game character"
+  },
+  "jobId": "0359f9dc-1033-40a5-bc73-df9326d2a536",
+  "listo": true,
+  "piezas": 1,
+  "mesh": "rbxassetid://78557190262728",
+  "textura": "rbxassetid://97441567050556"
+ },
+ {
+  "n": "Primero",
+  "tool": "generate_mesh",
+  "args": {
+   "segmentation": "none",
+   "maxTriangles": 11000,
+   "size": {
+    "x": 7,
+    "y": 9,
+    "z": 3.5
+   },
+   "textPrompt": "full body character in A-pose, arms away from the body, legs apart, facing forward: undead warlord king, tall and gaunt, crown of broken bone and iron fused to the skull, cracked black and dark maroon plate armor with bone-white rib details, short tattered mantle on the shoulders, long clawed hands, stylized realistic game character"
+  },
+  "jobId": "a2b3cbe8-d55b-476b-8e77-cb9a022d0e9c",
+  "listo": true,
+  "piezas": 1,
+  "mesh": "rbxassetid://103279078675418",
+  "textura": "rbxassetid://121283162025254"
+ },
+ {
+  "n": "Domador",
+  "tool": "generate_mesh",
+  "args": {
+   "segmentation": "none",
+   "maxTriangles": 11000,
+   "size": {
+    "x": 8,
+    "y": 9,
+    "z": 4
+   },
+   "textPrompt": "full body character in A-pose, arms away from the body, legs apart, facing forward: colossal desert giant king, slate-gray cracked skin, thick braided white beard, headdress made of dinosaur bones and feathers, necklace of big fangs, bone and leather kilt, bronze arm rings, stylized realistic game character"
+  },
+  "jobId": "e8d05f91-ea54-4dbf-9a26-8b44a37fcc37",
+  "listo": true,
+  "piezas": 1,
+  "mesh": "rbxassetid://136130934581782",
+  "textura": "rbxassetid://118109622434739"
+ },
+ {
+  "n": "Raptor",
+  "tool": "generate_mesh",
+  "args": {
+   "segmentation": "none",
+   "maxTriangles": 6000,
+   "size": {
+    "x": 3,
+    "y": 6,
+    "z": 10
+   },
+   "textPrompt": "velociraptor dinosaur standing on two legs, body horizontal, tail straight back, feathered crest on the head, teal-gray scales with orange stripes, sickle claws, neutral standing pose, side view symmetrical, stylized realistic game creature"
+  },
+  "jobId": "d4832225-0931-4d7d-834a-90c1b35ab874",
+  "listo": true,
+  "piezas": 1,
+  "mesh": "rbxassetid://104121569471634",
+  "textura": "rbxassetid://115680058207569"
+ },
+ {
+  "n": "Triceratops",
+  "tool": "generate_mesh",
+  "args": {
+   "segmentation": "none",
+   "maxTriangles": 8000,
+   "size": {
+    "x": 6,
+    "y": 8,
+    "z": 14
+   },
+   "textPrompt": "triceratops dinosaur standing on four legs, mossy green-brown scales, big frill, cracked horns with painted red ochre bands, neutral standing pose, side view symmetrical, stylized realistic game creature"
+  },
+  "jobId": "eb9f551a-c44c-4efe-bcd2-8d60fdb13e0b",
+  "listo": true,
+  "piezas": 1,
+  "mesh": "rbxassetid://73625145092697",
+  "textura": "rbxassetid://110369539454354"
+ },
+ {
+  "n": "Montura",
+  "tool": "generate_mesh",
+  "args": {
+   "segmentation": "none",
+   "maxTriangles": 11000,
+   "size": {
+    "x": 10,
+    "y": 14,
+    "z": 24
+   },
+   "textPrompt": "armored tyrannosaurus dinosaur war mount standing on two legs, body horizontal, tail straight back, dark slate scales with pale scars, bone plates tied on the head and neck, leather harness and saddle on the back, neutral standing pose, side view symmetrical, stylized realistic game creature"
+  },
+  "jobId": "b35e5620-f0b6-48f4-a6ec-4f573512978b",
+  "listo": true,
+  "piezas": 1,
+  "mesh": "rbxassetid://88379214985518",
+  "textura": "rbxassetid://100626892630218"
+ }
+]

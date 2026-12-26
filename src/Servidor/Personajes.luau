@@ -2,6 +2,7 @@
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
+local ServerStorage = game:GetService("ServerStorage")
 
 local Compartido = ReplicatedStorage:WaitForChild("Compartido")
 local Cuerpo = require(Compartido:WaitForChild("Cuerpo"))
@@ -13,10 +14,20 @@ local Objetos = require(script.Parent.Objetos)
 
 type Combatiente = Combatiente.Combatiente
 
--- Animaciones básicas de Roblox, libres para cualquier juego.
-local ANIMACION_QUIETO = "rbxassetid://507766388"
-local ANIMACION_CAMINAR = "rbxassetid://913402848"
-local ANIMACION_CORRER = "rbxassetid://913376220"
+-- Cómo camina cada uno: animaciones de Roblox, libres para cualquier juego. Las que llevan
+-- dos números son { animación, a cuántos studs por segundo avanza sin patinar }.
+type Andar = { Quieto: number, Caminar: { number }, Correr: { number } }
+local ANDARES: { [string]: Andar } = {
+	Normal = { Quieto = 507766388, Caminar = { 913402848, 8 }, Correr = { 913376220, 16 } },
+	Zombi = { Quieto = 616158929, Caminar = { 616168032, 7.5 }, Correr = { 616163682, 15 } },
+	Bestia = { Quieto = 1083195517, Caminar = { 1083178339, 12 }, Correr = { 1083216690, 13 } },
+	Vampiro = { Quieto = 1083445855, Caminar = { 1083473930, 10 }, Correr = { 1083462077, 20 } },
+	Robot = { Quieto = 616088211, Caminar = { 616095330, 11 }, Correr = { 616091570, 13 } },
+	Anciano = { Quieto = 845397899, Caminar = { 845403856, 10 }, Correr = { 845386501, 13 } },
+	Guerrero = { Quieto = 657595757, Caminar = { 657552124, 11 }, Correr = { 657564596, 14 } },
+	Volador = { Quieto = 616006778, Caminar = { 616013216, 10 }, Correr = { 616010382, 20 } },
+}
+local CADERA = 3 -- a cuántos studs del suelo la tiene alguien normal
 
 local MEMORIA_ATAQUE = 10 -- segundos que cuenta el último ataque para la baja
 
@@ -32,13 +43,19 @@ export type Aspecto = {
 	Ancho: number?,
 	TamanoCabeza: number?,
 	Esbelto: number?, -- de 0 a 1: más alto y con las piernas más largas
-	EnLaMano: { Objeto: string, Mano: string, Agarre: CFrame }?,
 }
 
 export type Diseno = {
 	Nombre: string,
 	Color: Color3?, -- de un solo color, como los muñecos
 	Aspecto: Aspecto?, -- o con cara y ropa
+	Criatura: string?, -- o una de ServerStorage.Criaturas: una sola malla con huesos dentro
+	Escala: number?, -- solo para las criaturas
+	Flota: number?, -- a cuántos studs del suelo va
+	Andar: string?, -- ver ANDARES; a los animales los mueve Cliente/Criaturas
+	Golpes: string?, -- con qué pose pega, si no es a puñetazos (ver Cliente/Poses)
+	EnLaMano: { Objeto: string, Mano: string, Agarre: CFrame }?,
+	Jinete: { Criatura: string, Escala: number, Hueso: string, Lugar: CFrame }?, -- quien lo monta
 	Vida: number,
 	Velocidad: number,
 	Equipo: string,
@@ -90,20 +107,20 @@ end
 
 -- Devuelve cómo ajustar el paso a la velocidad que lleva. Un cuerpo más alto da pasos más
 -- largos, así que a la misma velocidad los da más despacio.
-local function animar(humanoide: Humanoid, alto: number): (number) -> ()
+local function animar(humanoide: Humanoid, alto: number, andar: Andar): (number) -> ()
 	local animador = humanoide:FindFirstChildOfClass("Animator") or Instance.new("Animator", humanoide)
-	local function cargar(id: string, prioridad: Enum.AnimationPriority): AnimationTrack
+	local function cargar(numero: number, prioridad: Enum.AnimationPriority): AnimationTrack
 		local animacion = Instance.new("Animation")
-		animacion.AnimationId = id
+		animacion.AnimationId = "rbxassetid://" .. numero
 		local pista = animador:LoadAnimation(animacion)
 		pista.Priority = prioridad
 		pista.Looped = true
 		return pista
 	end
-	cargar(ANIMACION_QUIETO, Enum.AnimationPriority.Idle):Play()
+	cargar(andar.Quieto, Enum.AnimationPriority.Idle):Play(nil, nil, 1 / math.sqrt(alto))
 	local pasos = {
-		Caminar = { Pista = cargar(ANIMACION_CAMINAR, Enum.AnimationPriority.Movement), Normal = 8 },
-		Correr = { Pista = cargar(ANIMACION_CORRER, Enum.AnimationPriority.Movement), Normal = 16 },
+		Caminar = { Pista = cargar(andar.Caminar[1], Enum.AnimationPriority.Movement), Normal = andar.Caminar[2] },
+		Correr = { Pista = cargar(andar.Correr[1], Enum.AnimationPriority.Movement), Normal = andar.Correr[2] },
 	}
 	return function(velocidad: number)
 		velocidad /= alto
@@ -152,16 +169,57 @@ local function describir(aspecto: Aspecto): HumanoidDescription
 	return d
 end
 
+-- Lo sientan encima: va pegado a un hueso y ni pesa ni choca. Su pose la pone Cliente/Efectos.
+local function montar(modelo: Model, jinete: any)
+	local encima = ServerStorage.Criaturas[jinete.Criatura]:Clone()
+	encima:ScaleTo(jinete.Escala)
+	encima.Name = "Jinete"
+	encima.Humanoid:Destroy()
+	encima.Head:Destroy()
+	for _, parte in encima:GetDescendants() do
+		if parte:IsA("BasePart") then
+			parte.CanCollide, parte.CanQuery, parte.CanTouch, parte.Massless = false, false, false, true
+		end
+	end
+	local silla = modelo:FindFirstChild(jinete.Hueso, true) :: Bone
+	local asiento = Instance.new("Attachment")
+	asiento.Name = "Asiento"
+	asiento.CFrame = jinete.Lugar:Inverse()
+	asiento.Parent = encima.HumanoidRootPart
+	local union = Instance.new("RigidConstraint")
+	union.Attachment0, union.Attachment1 = silla, asiento
+	union.Parent = asiento
+	encima:PivotTo(silla.WorldCFrame * jinete.Lugar)
+	encima.Parent = modelo
+end
+
+-- Una criatura a su tamaño. Escalar no cambia lo que la separa del suelo.
+local function criar(diseno: Diseno): Model
+	local modelo = ServerStorage.Criaturas[diseno.Criatura :: string]:Clone()
+	local humanoide = modelo:FindFirstChildOfClass("Humanoid") :: Humanoid
+	local cadera, escala = humanoide.HipHeight, diseno.Escala or 1
+	modelo:ScaleTo(escala)
+	humanoide.HipHeight = cadera * escala + (diseno.Flota or 0)
+	modelo:SetAttribute("Criatura", diseno.Criatura)
+	if diseno.Jinete then
+		montar(modelo, diseno.Jinete)
+	end
+	return modelo
+end
+
 -- Armar un personaje tarda, así que se arma uno de cada aspecto y luego se copia.
 local moldes: { [any]: Model | boolean } = {}
 local function molde(diseno: Diseno): Model
-	local clave: any = diseno.Aspecto or (diseno.Color :: Color3):ToHex()
+	local clave: any = if diseno.Criatura then diseno else diseno.Aspecto or (diseno.Color :: Color3):ToHex()
 	while moldes[clave] == false do
 		task.wait() -- ya se está armando
 	end
 	if not moldes[clave] then
 		moldes[clave] = false
 		local bien, modelo = pcall(function()
+			if diseno.Criatura then
+				return criar(diseno)
+			end
 			local descripcion = describir(diseno.Aspecto or { Piel = diseno.Color :: Color3 })
 			return Players:CreateHumanoidModelFromDescriptionAsync(descripcion, Enum.HumanoidRigType.R15)
 		end)
@@ -189,8 +247,8 @@ function Personajes.Crear(diseno: Diseno, lugar: CFrame): Combatiente?
 	humanoide.NameDisplayDistance = diseno.SeLeeDe or 0
 	humanoide.HealthDisplayDistance = diseno.SeLeeDe or 60
 	modelo:SetAttribute("Zancada", diseno.Zancada)
-	local alto = if diseno.Aspecto then diseno.Aspecto.Alto or 1 else 1
-	local enLaMano = diseno.Aspecto and diseno.Aspecto.EnLaMano
+	modelo:SetAttribute("Golpes", diseno.Golpes)
+	local enLaMano = diseno.EnLaMano
 	if enLaMano then
 		Objetos.EnLaMano(modelo, enLaMano.Objeto, enLaMano.Mano, enLaMano.Agarre)
 	end
@@ -201,7 +259,11 @@ function Personajes.Crear(diseno: Diseno, lugar: CFrame): Combatiente?
 	raiz:SetNetworkOwner(nil)
 	local cuerpo = Cuerpo.Nuevo(modelo)
 	cuerpo.Giro = diseno.Giro
-	local caminar = animar(humanoide, alto)
+	local caminar: ((number) -> ())? = nil
+	if not diseno.Criatura or diseno.Andar then
+		local cadera = humanoide.HipHeight + raiz.Size.Y / 2 - (diseno.Flota or 0)
+		caminar = animar(humanoide, cadera / CADERA, ANDARES[diseno.Andar or "Normal"])
+	end
 
 	local c = Personajes.Preparar(modelo, {
 		Equipo = diseno.Equipo,
@@ -220,8 +282,10 @@ function Personajes.Crear(diseno: Diseno, lugar: CFrame): Combatiente?
 			local velocidad, salto = Estado.Movimiento(modelo, true, golpeando)
 			humanoide.WalkSpeed = math.min(velocidad, diseno.Velocidad)
 			humanoide.JumpHeight = salto
-			local pasos = Esfera.Plano(raiz.AssemblyLinearVelocity, cuerpo.Arriba).Magnitude
-			caminar(if cuerpo.Estado == "Suelo" then pasos else 0)
+			if caminar then
+				local pasos = Esfera.Plano(raiz.AssemblyLinearVelocity, cuerpo.Arriba).Magnitude
+				caminar(if cuerpo.Estado == "Suelo" then pasos else 0)
+			end
 			RunService.Heartbeat:Wait()
 		end
 	end)

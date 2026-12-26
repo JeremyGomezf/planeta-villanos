@@ -1,0 +1,40 @@
+[
+ {
+  "n": "EscudoLuna",
+  "tool": "generate_mesh",
+  "args": {
+   "segmentation": "none",
+   "maxTriangles": 900,
+   "size": {
+    "x": 4,
+    "y": 4,
+    "z": 1
+   },
+   "textPrompt": "round battered iron shield, a pale crescent moon painted on the front, dented rusty rim, single prop standing upright facing forward, stylized realistic game prop"
+  },
+  "jobId": "f863d1e6-7050-4456-8749-483deb4c0801",
+  "listo": true,
+  "piezas": 1,
+  "mesh": "rbxassetid://108324628594424",
+  "textura": "rbxassetid://98852809582575"
+ },
+ {
+  "n": "Lanza",
+  "tool": "generate_mesh",
+  "args": {
+   "segmentation": "none",
+   "maxTriangles": 900,
+   "size": {
+    "x": 1,
+    "y": 8,
+    "z": 0.6
+   },
+   "textPrompt": "long norse spear standing upright, broad leaf shaped steel head, wooden shaft wrapped with dark leather, bronze ring under the head, stylized realistic game prop"
+  },
+  "jobId": "faa90688-e773-460e-9b3b-b6ca266c2197",
+  "listo": true,
+  "piezas": 1,
+  "mesh": "rbxassetid://122129339450610",
+  "textura": "rbxassetid://85458446487358"
+ }
+]

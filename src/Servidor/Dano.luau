@@ -22,6 +22,7 @@ export type Golpe = {
 	Aturdir: number?,
 	Derribo: number?,
 	Empuje: Vector3?,
+	Dura: number?, -- cuántos segundos lo empuja, si no es solo un golpe
 	RompeGuardia: boolean?,
 	PegaEnSuelo: boolean?, -- también alcanza a los derribados
 	Fuerte: boolean?, -- con efecto grande
@@ -143,7 +144,7 @@ function Dano.Golpear(atacante: Combatiente, objetivo: Combatiente, ataque: Golp
 			Combatiente.Poner(objetivo, "AturdidoHasta", ataque.Aturdir)
 		end
 		if ataque.Empuje then
-			Dano.Empujar(objetivo, ataque.Empuje, if ataque.Derribo then 0.16 else 0.12)
+			Dano.Empujar(objetivo, ataque.Empuje, ataque.Dura or (if ataque.Derribo then 0.16 else 0.12))
 		end
 	end
 

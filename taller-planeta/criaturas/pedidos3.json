@@ -1,0 +1,192 @@
+[
+ {
+  "n": "Tomado",
+  "tool": "generate_mesh",
+  "args": {
+   "segmentation": "none",
+   "maxTriangles": 6500,
+   "size": {
+    "x": 5,
+    "y": 6,
+    "z": 2.5
+   },
+   "textPrompt": "full body character in A-pose, arms away from the body, legs apart, facing forward: person overtaken by living black tar, half of the body wears a torn yellow quarantine suit, the other half is covered in glossy black tar with amber glowing cracks, smooth faceless head with one amber glowing hollow, stylized realistic game character"
+  },
+  "jobId": "382d2b89-1d59-4133-bcf2-29df19e9b467",
+  "listo": true,
+  "piezas": 1,
+  "mesh": "rbxassetid://74483414243689",
+  "textura": "rbxassetid://97680424279960"
+ },
+ {
+  "n": "Latigo",
+  "tool": "generate_mesh",
+  "args": {
+   "segmentation": "none",
+   "maxTriangles": 6000,
+   "size": {
+    "x": 7,
+    "y": 8,
+    "z": 2.5
+   },
+   "textPrompt": "full body character in A-pose, arms away from the body, legs apart, facing forward: tall thin creature made of glossy black tar, arms are very long thick whip-like tendrils that reach the ground, amber glowing cracks on the chest, smooth faceless head, stylized realistic game character"
+  },
+  "jobId": "0062cef7-e532-4f46-933c-0c1e7e2daa3b",
+  "listo": true,
+  "piezas": 1,
+  "mesh": "rbxassetid://97431269340907",
+  "textura": "rbxassetid://92247420227538"
+ },
+ {
+  "n": "Charco",
+  "tool": "generate_mesh",
+  "args": {
+   "segmentation": "none",
+   "maxTriangles": 5500,
+   "size": {
+    "x": 3.5,
+    "y": 5,
+    "z": 8
+   },
+   "textPrompt": "large hound creature made of shiny black tar standing on four legs, glowing amber stripes along the back, long tail, smooth head, neutral standing pose, side view symmetrical, stylized realistic game creature"
+  },
+  "jobId": "000bb0f0-23b0-4fc3-807a-41a190d21f2f",
+  "listo": true,
+  "piezas": 1,
+  "mesh": "rbxassetid://120046296346328",
+  "textura": "rbxassetid://111406886282198"
+ },
+ {
+  "n": "Huesped",
+  "tool": "generate_mesh",
+  "args": {
+   "segmentation": "none",
+   "maxTriangles": 11000,
+   "size": {
+    "x": 11,
+    "y": 11,
+    "z": 6
+   },
+   "textPrompt": "full body character in A-pose, arms away from the body, legs apart, facing forward: huge hulking humanoid mass of glossy black tar, street signs, wooden planks and a car wheel stuck in the body, amber glowing core in the chest, very thick arms, smooth faceless head, stylized realistic game character"
+  },
+  "jobId": "8d833f5f-f115-42ed-ae72-4fcd6efb42d2",
+  "listo": true,
+  "piezas": 1,
+  "mesh": "rbxassetid://88891763859012",
+  "textura": "rbxassetid://92235150166214"
+ },
+ {
+  "n": "Musgo",
+  "tool": "generate_mesh",
+  "args": {
+   "segmentation": "none",
+   "maxTriangles": 12000,
+   "size": {
+    "x": 12,
+    "y": 12,
+    "z": 7
+   },
+   "textPrompt": "full body character in A-pose, arms away from the body, legs apart, facing forward: colossal ancient ape titan, dark gray fur, big stone plates and green moss growing on the back and shoulders, two short curved tusks, small amber eyes, long heavy arms, stylized realistic game character"
+  },
+  "jobId": "b6943798-09f2-4645-9b2c-d844c8afcc75",
+  "listo": true,
+  "piezas": 1,
+  "mesh": "rbxassetid://70659473139802",
+  "textura": "rbxassetid://96643381831518"
+ },
+ {
+  "n": "Cuarzo",
+  "tool": "generate_mesh",
+  "args": {
+   "segmentation": "none",
+   "maxTriangles": 12000,
+   "size": {
+    "x": 12,
+    "y": 12,
+    "z": 26
+   },
+   "textPrompt": "colossal armored reptile titan standing on four thick legs, tortoise-like beak, sandy brown scales, crest of violet quartz crystals along the back and the long tail, neutral standing pose, side view symmetrical, stylized realistic game creature"
+  },
+  "jobId": "61c8c0eb-896a-40dc-ad02-51c9900daeda",
+  "listo": true,
+  "piezas": 1,
+  "mesh": "rbxassetid://95659630516069",
+  "textura": "rbxassetid://134472332383076"
+ },
+ {
+  "n": "Mono",
+  "tool": "generate_mesh",
+  "args": {
+   "segmentation": "none",
+   "maxTriangles": 6500,
+   "size": {
+    "x": 7,
+    "y": 7,
+    "z": 4
+   },
+   "textPrompt": "full body character in A-pose, arms away from the body, legs apart, facing forward: young ape creature, gray fur with patches of green moss, small tusks, stone plates on the forearms, long arms, stylized realistic game character"
+  },
+  "jobId": "fd84de58-5f53-498c-95b7-08d7ab4a8d87",
+  "listo": true,
+  "piezas": 1,
+  "mesh": "rbxassetid://127312335307109",
+  "textura": "rbxassetid://129742995824268"
+ },
+ {
+  "n": "Escarabajo",
+  "tool": "generate_mesh",
+  "args": {
+   "segmentation": "none",
+   "maxTriangles": 6000,
+   "size": {
+    "x": 8,
+    "y": 6,
+    "z": 11
+   },
+   "textPrompt": "giant beetle insect standing on six legs, emerald green shell with moss, one big curved horn, neutral standing pose, side view symmetrical, stylized realistic game creature"
+  },
+  "jobId": "ce5bd09f-5ad4-4485-9822-130283a0f50a",
+  "listo": true,
+  "piezas": 1,
+  "mesh": "rbxassetid://135130628288159",
+  "textura": "rbxassetid://129767353712337"
+ },
+ {
+  "n": "Lobo",
+  "tool": "generate_mesh",
+  "args": {
+   "segmentation": "none",
+   "maxTriangles": 8000,
+   "size": {
+    "x": 6,
+    "y": 7,
+    "z": 3.5
+   },
+   "textPrompt": "full body character in A-pose, arms away from the body, legs apart, facing forward: werewolf, humanoid wolf standing on two legs, dark brown shaggy fur, torn trousers, long claws, wolf muzzle with bared teeth, bushy tail, stylized realistic game character"
+  },
+  "jobId": "dc82264b-16b1-4553-93e0-ebc5230cef5e",
+  "listo": true,
+  "piezas": 1,
+  "mesh": "rbxassetid://106612281190527",
+  "textura": "rbxassetid://81847517355453"
+ },
+ {
+  "n": "Vampiro",
+  "tool": "generate_mesh",
+  "args": {
+   "segmentation": "none",
+   "maxTriangles": 7000,
+   "size": {
+    "x": 5,
+    "y": 6.5,
+    "z": 2.5
+   },
+   "textPrompt": "full body character in A-pose, arms away from the body, legs apart, facing forward: vampire count of old folklore, tall and gaunt, pale gray skin, slicked back gray hair, pointed ears, long dark green coat with high collar, waistcoat, long nails, stylized realistic game character"
+  },
+  "jobId": "d46e4af8-d9a5-4c57-bec4-49dfce4f03d3",
+  "listo": true,
+  "piezas": 1,
+  "mesh": "rbxassetid://72529279931020",
+  "textura": "rbxassetid://102431236544197"
+ }
+]

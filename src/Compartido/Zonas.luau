@@ -37,6 +37,12 @@ function Zonas.Parado(modelo: Model): Vector3
 	return centro - Esfera.Arriba(centro) * (alto - ALTO)
 end
 
+-- Desde dónde pega con el cuerpo un personaje del juego: los grandes, desde su borde.
+function Zonas.Puno(modelo: Model, direccion: Vector3): Vector3
+	local raiz = modelo:FindFirstChild("HumanoidRootPart") :: BasePart?
+	return Zonas.Parado(modelo) + direccion * (if raiz then math.max(raiz.Size.X / 2 - 1, 0) else 0)
+end
+
 -- Una caja justo delante del atacante. Al centro del rival se le suma su grosor, para que
 -- a uno grande se le pueda pegar en el borde.
 function Zonas.EnCaja(
@@ -106,6 +112,25 @@ local function masCerca(desde: Vector3, hasta: Vector3, otro: Vector3): Vector3
 	return desde + tramo.Unit * math.clamp((otro - desde):Dot(tramo.Unit), 0, tramo.Magnitude)
 end
 
+-- Lo que hay de un punto a un cuerpo. A uno grande se le toca desde los pies hasta los hombros,
+-- no solo en el centro.
+local function hastaElCuerpo(punto: Vector3, raiz: BasePart): Vector3
+	local arriba = Esfera.Arriba(raiz.Position)
+	local humanoide = (raiz.Parent :: Instance):FindFirstChildOfClass("Humanoid")
+	local hacia = raiz.Position - punto
+	local sube = hacia:Dot(arriba)
+	local pecho = math.max(raiz.Size.Y / 2 - 1, 0)
+	local piernas = if humanoide then math.max(humanoide.HipHeight - 2, 0) else 0
+	sube = if sube > 0 then math.max(sube - pecho - piernas, 0) else math.min(sube + pecho, 0)
+	return Esfera.Plano(hacia, arriba) + arriba * sube
+end
+
+-- Un rayo recto con grosor.
+function Zonas.Cruza(desde: Vector3, hasta: Vector3, raiz: BasePart, radio: number): boolean
+	local cercano = masCerca(desde, hasta, raiz.Position)
+	return hastaElCuerpo(cercano, raiz).Magnitude <= radio + math.max(raiz.Size.X / 2 - 1, 0)
+end
+
 -- Un camino con grosor que pasa por varios puntos. Con uno solo es una esfera.
 function Zonas.Linea(atacante: Model, puntos: { Vector3 }, radio: number, margen: number): { Model }
 	local lista = {}
@@ -113,7 +138,7 @@ function Zonas.Linea(atacante: Model, puntos: { Vector3 }, radio: number, margen
 		for i, desde in puntos do
 			local cercano = masCerca(desde, puntos[i + 1] or desde, raiz.Position)
 			local alcance = radio + math.max(raiz.Size.X / 2 - 1, 0) + margen
-			if (raiz.Position - cercano).Magnitude <= alcance and not Zonas.HayPared(cercano, raiz.Position) then
+			if hastaElCuerpo(cercano, raiz).Magnitude <= alcance and not Zonas.HayPared(cercano, raiz.Position) then
 				table.insert(lista, raiz.Parent :: Model)
 				break
 			end

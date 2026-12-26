@@ -1,29 +1,13 @@
 -- La banda de El Casero: tras el choque de mundos se quedó con todos los edificios de
 -- Metrópolis Rota y manda a su gente a cobrar el alquiler. Aquí está cómo se ve cada uno y
 -- cómo pelea. Las caras y la ropa las hizo Roblox: cualquier juego puede usarlas.
---
--- Las técnicas son sus ataques propios (ver Tecnicas). "Aviso" es lo que dura la pose antes
--- de pegar: con menos, cuesta más esquivarlas.
-local IA = require(script.Parent.IA)
-local Personajes = require(script.Parent.Personajes)
-
 local Ropa = Enum.AccessoryType
 
-export type Miembro = {
-	Diseno: Personajes.Diseno,
-	Forma: IA.Comportamiento?, -- los jefes pelean a su manera (ver Regente)
-	Suero: number?, -- probabilidad de que suelte uno al caer, de 0 a 1
-	[string]: any,
-}
-
-local EQUIPO = "Banda"
-
-local Banda: { [string]: Miembro } = {
+return {
 	-- Pega de cerca. Solo es poca cosa, cae con dos combos; el peligro es que vengan varios.
 	Cobrador = {
 		Diseno = {
 			Nombre = "Cobrador",
-			Equipo = EQUIPO,
 			Vida = 26,
 			Velocidad = 21,
 			Fuerza = 0.8,
@@ -33,8 +17,8 @@ local Banda: { [string]: Miembro } = {
 				Pantalon = 129459077,
 				Sombrero = 113329705,
 				Ropa = { { 8516638468, Ropa.Jacket } },
-				EnLaMano = { Objeto = "Maletin", Mano = "LeftHand", Agarre = CFrame.new(0, -0.8, 0) },
 			},
+			EnLaMano = { Objeto = "Maletin", Mano = "LeftHand", Agarre = CFrame.new(0, -0.8, 0) },
 		},
 		Forma = {
 			Radio = 45,
@@ -50,7 +34,6 @@ local Banda: { [string]: Miembro } = {
 	Ladrillero = {
 		Diseno = {
 			Nombre = "Ladrillero",
-			Equipo = EQUIPO,
 			Vida = 26,
 			Velocidad = 20,
 			Fuerza = 0.8,
@@ -60,8 +43,8 @@ local Banda: { [string]: Miembro } = {
 				Pantalon = 129458426,
 				Sombrero = 11844853,
 				Ropa = { { 7178744611, Ropa.Shirt } },
-				EnLaMano = { Objeto = "Ladrillo", Mano = "RightHand", Agarre = CFrame.new(0, -0.35, 0) },
 			},
+			EnLaMano = { Objeto = "Ladrillo", Mano = "RightHand", Agarre = CFrame.new(0, -0.35, 0) },
 		},
 		Forma = {
 			Radio = 60,
@@ -95,7 +78,6 @@ local Banda: { [string]: Miembro } = {
 	Portero = {
 		Diseno = {
 			Nombre = "Portero",
-			Equipo = EQUIPO,
 			Vida = 90,
 			Velocidad = 15,
 			Aguante = 26,
@@ -142,7 +124,6 @@ local Banda: { [string]: Miembro } = {
 	Casero = {
 		Diseno = {
 			Nombre = "El Casero",
-			Equipo = EQUIPO,
 			Vida = 650,
 			Velocidad = 15,
 			Aguante = 110,
@@ -161,8 +142,8 @@ local Banda: { [string]: Miembro } = {
 				Ancho = 1.75,
 				TamanoCabeza = 1.5,
 				Esbelto = 0.5,
-				EnLaMano = { Objeto = "Manojo", Mano = "RightHand", Agarre = CFrame.new(0, -1.7, 0) },
 			},
+			EnLaMano = { Objeto = "Manojo", Mano = "RightHand", Agarre = CFrame.new(0, -1.7, 0) },
 		},
 		VidaPorJugador = 350, -- la que gana por cada jugador de más que lo enfrenta
 		Descanso = 1.1, -- entre un ataque y el siguiente
@@ -242,5 +223,3 @@ local Banda: { [string]: Miembro } = {
 		},
 	},
 }
-
-return Banda

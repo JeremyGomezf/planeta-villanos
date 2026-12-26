@@ -17,7 +17,7 @@ local Alcanza: { [string]: (any, BasePart) -> boolean } = {}
 
 function Alcanza.Golpe(d, raiz)
 	task.wait(Ajustes.Golpe.Preparacion)
-	return Zonas.EnCaja(d.Personaje:GetPivot().Position, d.Direccion, Ajustes.Golpe.Caja, 0, 0, raiz)
+	return Zonas.EnCaja(Zonas.Puno(d.Personaje, d.Direccion), d.Direccion, Ajustes.Golpe.Caja, 0, 0, raiz)
 end
 
 function Alcanza.Barrido(d, raiz)
@@ -54,6 +54,26 @@ end
 function Alcanza.Proyectil(d, raiz)
 	task.wait(d.Segundos)
 	return Zonas.Estalla(d.Hasta, raiz, d.Radio)
+end
+
+function Alcanza.Estallido(d, raiz)
+	return Zonas.Estalla(d.Posicion, raiz, d.Radio)
+end
+
+-- Salen uno detrás de otro.
+function Alcanza.Brotes(d, raiz)
+	local inicio = os.clock()
+	for i, lugar in d.Lugares do
+		task.wait(d.Retraso + (i - 1) * d.Cada - (os.clock() - inicio))
+		if Zonas.Estalla(lugar, raiz, d.Radio) then
+			return true
+		end
+	end
+	return false
+end
+
+function Alcanza.Haz(d, raiz)
+	return Zonas.Cruza(d.Desde, d.Hasta, raiz, d.Radio)
 end
 
 local Defensa = {}
