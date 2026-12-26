@@ -1,5 +1,14 @@
 -- Las cumbres donde aún se cree en los viejos dioses del norte: sus muertos, sus gigantes, las
 -- valquirias que eligen a los caídos y el dios del trueno en persona.
+
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+
+local Armas = require(ReplicatedStorage:WaitForChild("Compartido"):WaitForChild("Armas")).Todas
+
+local function empuna(arma: string): { [string]: any }
+	return { Objeto = Armas[arma].Objeto, Mano = "RightHand", Agarre = Armas[arma].Agarre }
+end
+
 return {
 	-- Guerreros que no descansan en su túmulo.
 	Draugr = {
@@ -9,7 +18,7 @@ return {
 			Escala = 1.05,
 			Andar = "Guerrero",
 			Golpes = "Hachazo",
-			EnLaMano = { Objeto = "Hacha", Mano = "RightHand", Agarre = CFrame.new() },
+			EnLaMano = empuna("Hacha"),
 			Vida = 42,
 			Velocidad = 18,
 			Fuerza = 0.9,
@@ -40,6 +49,7 @@ return {
 			},
 		},
 		Suero = 0.1,
+		Arma = "Hacha",
 	},
 
 	-- Gigantes de hielo: pegan duro de cerca y de lejos arrancan el hielo del suelo.
@@ -112,7 +122,7 @@ return {
 			Flota = 2.4,
 			Andar = "Volador",
 			Golpes = "Hachazo",
-			EnLaMano = { Objeto = "Lanza", Mano = "RightHand", Agarre = CFrame.new() },
+			EnLaMano = empuna("Lanza"),
 			Vida = 48,
 			Velocidad = 21,
 			Fuerza = 0.9,
@@ -162,6 +172,7 @@ return {
 			},
 		},
 		Suero = 0.12,
+		Arma = "Lanza",
 	},
 
 	-- El Regente, el dios del trueno de las leyendas nórdicas.
@@ -172,7 +183,7 @@ return {
 			Escala = 1.35,
 			Andar = "Guerrero",
 			Golpes = "Hachazo",
-			EnLaMano = { Objeto = "Martillo", Mano = "RightHand", Agarre = CFrame.new() },
+			EnLaMano = empuna("Martillo"),
 			Vida = 800,
 			Velocidad = 18,
 			Aguante = 115,
@@ -182,6 +193,7 @@ return {
 			SeLeeDe = 100,
 			Zancada = 8,
 		},
+		Arma = "Martillo",
 		VidaPorJugador = 350,
 		Descanso = 1.1,
 		Ayuda = { 0.7, 0.35 },

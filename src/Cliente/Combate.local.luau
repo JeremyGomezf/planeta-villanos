@@ -8,16 +8,17 @@ local UserInputService = game:GetService("UserInputService")
 
 local Compartido = ReplicatedStorage:WaitForChild("Compartido")
 local Ajustes = require(Compartido:WaitForChild("Ajustes"))
+local Armas = require(Compartido:WaitForChild("Armas"))
 local Esfera = require(Compartido:WaitForChild("Esfera"))
 local Estado = require(Compartido:WaitForChild("Estado"))
 local Poderes = require(Compartido:WaitForChild("Poderes"))
 local Zonas = require(Compartido:WaitForChild("Zonas"))
 local Apuntar = require(script.Parent:WaitForChild("Apuntar"))
+local Cosas = require(script.Parent:WaitForChild("Cosas"))
 local Defensa = require(script.Parent:WaitForChild("Defensa"))
 local Efectos = require(script.Parent:WaitForChild("Efectos"))
 local Fijar = require(script.Parent:WaitForChild("Fijar"))
 local Movimiento = require(script.Parent:WaitForChild("Movimiento"))
-local Poses = require(script.Parent:WaitForChild("Poses"))
 local Tactil = require(script.Parent:WaitForChild("Tactil"))
 
 local eventos = ReplicatedStorage:WaitForChild("Eventos")
@@ -31,7 +32,8 @@ local TECLAS: { [string]: { Enum.KeyCode } } = {
 	Furia = { Enum.KeyCode.G, Enum.KeyCode.ButtonY },
 	Fijar = { Enum.KeyCode.T, Enum.KeyCode.MouseMiddleButton },
 }
--- Con teclado, ratón o dedo, los poderes se eligen en la barra de Roblox.
+-- Con teclado, ratón o dedo, los poderes se eligen en la barra de Roblox; con el dedo, el cuarto
+-- tiene su botón. Con mando, uno por casilla.
 local CRUCETA = { Enum.KeyCode.DPadUp, Enum.KeyCode.DPadRight, Enum.KeyCode.DPadDown, Enum.KeyCode.DPadLeft }
 local ADELANTO = 0.2 -- un clic un poco antes de tiempo también cuenta
 
@@ -47,6 +49,8 @@ local cubierto = false
 local avisarGuardia = 0
 -- Recargas que este jugador ya gastó y el servidor todavía no confirma.
 local gastado: { [string]: number } = {}
+-- El punto al que regresa si repite el poder que lo sacó de ahí.
+local vuelta: { Id: string, Lugar: Vector3 }? = nil
 
 local function propio(): (Model?, Humanoid?, BasePart?)
 	local personaje = jugador.Character
@@ -98,19 +102,25 @@ local function puedeActuar(personaje: Model): boolean
 		and not Estado.Activo(personaje, "OcupadoHasta")
 end
 
--- Con un frasco en la mano, golpear es beberlo.
-local function beber(personaje: Model, raiz: BasePart)
+-- Lo que se gasta al usarlo: un frasco de suero o la piedra de un poder.
+local function enLaMano(personaje: Model): Tool?
+	local cosa = personaje:FindFirstChildOfClass("Tool")
+	return if cosa and (cosa:GetAttribute("Suero") or cosa:GetAttribute("Piedra")) then cosa else nil
+end
+
+-- Con uno en la mano, golpear es usarlo.
+local function usar(personaje: Model, raiz: BasePart, cosa: Tool)
 	clicHasta = 0
 	if puedeActuar(personaje) then
 		ocupadoHasta = Estado.Ahora() + Ajustes.Suero.Trago
 		Movimiento.MarcarGolpe(Ajustes.Suero.Trago)
-		Efectos.Dibujar("Beber", { Personaje = personaje })
-		pedir("Beber", raiz, {})
+		Efectos.Dibujar(if cosa:GetAttribute("Suero") then "Beber" else "Aprender", { Personaje = personaje })
+		pedir("Usar", raiz, {})
 	end
 end
 
 local function golpear(personaje: Model, humanoide: Humanoid, raiz: BasePart)
-	local golpe = Ajustes.Golpe
+	local golpe = Armas.Golpe(personaje)
 	local ahora = Estado.Ahora()
 	if ahora < siguienteGolpe or not puedeActuar(personaje) or not listo(personaje, "Golpe") then
 		return
@@ -134,10 +144,7 @@ local function golpear(personaje: Model, humanoide: Humanoid, raiz: BasePart)
 	Movimiento.Paso(raiz, direccion)
 	Efectos.Dibujar("Golpe", { Personaje = personaje, Combo = combo, Tipo = tipo })
 	pedir("Golpe", raiz, { Direccion = direccion, Tipo = tipo })
-	local caja, altura = golpe.Caja, 0
-	if tipo == "Abajo" then
-		caja, altura = golpe.CajaAbajo, golpe.AlturaAbajo
-	end
+	local caja, altura = Armas.Caja(personaje, combo, tipo)
 	conectar(personaje, raiz, golpe.Preparacion, combo == 4, function(desde)
 		return Zonas.Caja(personaje, desde, direccion, caja, altura, 0)
 	end)
@@ -153,11 +160,7 @@ local function actualizarGuardia(personaje: Model, raiz: BasePart)
 	if quiere ~= cubierto then
 		cubierto = quiere
 		avisarGuardia = 0
-		if quiere then
-			Poses.Reproducir(personaje, "Bloqueo")
-		else
-			Poses.Soltar(personaje, "Bloqueo")
-		end
+		Efectos.Guardia(personaje, quiere)
 	end
 	if personaje:GetAttribute("Bloqueando") ~= quiere and os.clock() > avisarGuardia then
 		avisarGuardia = os.clock() + 0.1
@@ -171,7 +174,7 @@ local function esquivar()
 		return
 	end
 	if Estado.Activo(personaje, "DerribadoHasta") then
-		if listo(personaje, "Escape") then
+		if (personaje:GetAttribute("Escape") or 0) >= 100 and Estado.Ahora() >= (gastado.Escape or 0) then
 			gastado.Escape = Estado.Ahora() + 0.5
 			pedir("Escapar", raiz, { Direccion = Movimiento.Direccion() })
 		end
@@ -194,7 +197,7 @@ local function esquivar()
 	if not listo(personaje, esquive.Grupo) then
 		return
 	end
-	gastado[esquive.Grupo] = Estado.Ahora() + esquive.Enfriamiento * Estado.Suero(personaje, "Esquive")
+	gastado[esquive.Grupo] = Estado.Ahora() + esquive.Enfriamiento * Estado.Ventaja(personaje, "Esquive")
 
 	if tipo == "Frente" then
 		direccion = Apuntar.Hacia(personaje, raiz, direccion, 34, 25)
@@ -205,7 +208,7 @@ local function esquivar()
 	Movimiento.MarcarGolpe(esquive.Duracion)
 	Efectos.Dibujar("Esquive", { Personaje = personaje, Tipo = tipo, Direccion = direccion })
 	pedir("Esquivar", raiz, { Tipo = tipo, Direccion = direccion })
-	Movimiento.Esquivar(personaje, raiz, tipo, direccion, function(haciaEnemigo)
+	Movimiento.Esquivar(personaje, raiz, tipo, direccion, Fijar.Objetivo(), function(haciaEnemigo)
 		siguienteGolpe = Estado.Ahora() + Ajustes.Golpe.Intervalo
 		Movimiento.MarcarGolpe(Ajustes.Golpe.Intervalo)
 		Movimiento.Mirar(raiz, haciaEnemigo)
@@ -222,18 +225,22 @@ end
 local function lanzar(id: string, desdeCasilla: boolean)
 	local poder = Poderes[id]
 	local personaje, _, raiz = propio()
-	if not personaje or not raiz or not puedeActuar(personaje) or not listo(personaje, id) then
+	if not personaje or not raiz or not puedeActuar(personaje) then
+		return
+	end
+	local regreso = if vuelta and vuelta.Id == id and Estado.Activo(personaje, "VuelveHasta") then vuelta.Lugar else nil
+	if not regreso and not listo(personaje, id) then
 		return
 	end
 	local ahora = Estado.Ahora()
 	gastado[id] = ahora + 0.5
 	ocupadoHasta = ahora + poder.Preparacion + poder.Recuperacion
 
-	local objetivo = Apuntar.Punto(personaje, raiz, poder.Alcance, desdeCasilla)
+	local objetivo = regreso or Apuntar.Punto(personaje, raiz, poder.Alcance, desdeCasilla)
 	local mirar = Esfera.Hacia(raiz.Position, objetivo)
 	if mirar.Magnitude > 1 then
 		Movimiento.Mirar(raiz, mirar.Unit)
-		if poder.Pieza == "Impulso" then
+		if poder.Pieza == "Impulso" and not regreso then
 			objetivo += mirar.Unit * 6 -- pasa de largo, para quedar a su espalda
 		end
 	end
@@ -247,10 +254,14 @@ local function lanzar(id: string, desdeCasilla: boolean)
 			Efectos.Dibujar("Rayo", { Desde = origen, Hasta = final, Color = poder.Color })
 			return Zonas.Linea(personaje, { origen, final }, poder.Radio, 0)
 		elseif poder.Pieza == "Impulso" then
+			vuelta = if poder.Vuelve and not regreso then { Id = id, Lugar = desde } else nil
 			local camino = Zonas.Avance(desde, objetivo, poder.Alcance)
 			Efectos.Dibujar("Impulso", { Personaje = personaje, Desde = desde, Hasta = camino[#camino] })
 			task.spawn(Movimiento.Cruzar, raiz, camino, -raiz.CFrame.LookVector, poder.Viaje)
 			return Zonas.Linea(personaje, camino, poder.Radio, 0)
+		elseif poder.Pieza == "Embestida" then
+			local rumbo = if mirar.Magnitude > 1 then mirar.Unit else Apuntar.Frente(raiz)
+			Movimiento.Embestir(personaje, raiz, rumbo, poder.Velocidad, poder.Largo / poder.Velocidad)
 		end
 		return {} -- los demás los resuelve el servidor
 	end)
@@ -264,7 +275,15 @@ local function desatarFuria()
 end
 
 -- Las acciones propias ya se dibujaron al pulsar la tecla.
-local YA_DIBUJADO = { Golpe = true, Esquive = true, Carga = true, Rayo = true, Impulso = true, Beber = true }
+local YA_DIBUJADO = {
+	Golpe = true,
+	Esquive = true,
+	Carga = true,
+	Rayo = true,
+	Impulso = true,
+	Beber = true,
+	Aprender = true,
+}
 
 efecto.OnClientEvent:Connect(function(tipo: string, datos: any)
 	local personaje, _, raiz = propio()
@@ -287,45 +306,55 @@ efecto.OnClientEvent:Connect(function(tipo: string, datos: any)
 	Efectos.Dibujar(tipo, datos)
 end)
 
-local function frascoEnMano(personaje: Model): Tool?
-	local herramienta = personaje:FindFirstChildOfClass("Tool")
-	return if herramienta and herramienta:GetAttribute("Suero") then herramienta else nil
-end
-
--- Tomar un poder de la barra de Roblox lo usa y lo devuelve a su lugar. Un frasco de suero
--- se queda en la mano hasta que se golpea o, con el dedo, hasta que se toca la pantalla.
--- Con mando, L1 y R1 solo recorren la barra hasta los frascos: los poderes van en la cruceta.
+-- Tomar un poder de la barra de Roblox lo usa, y a la mano vuelve el arma que tuviera. Lo demás
+-- se queda en la mano hasta que se golpea o, con el dedo, hasta que se toca la pantalla. Con
+-- mando, L1 y R1 solo recorren la barra: los poderes van en la cruceta.
 local conocidos: { [Instance]: boolean } = setmetatable({}, { __mode = "k" }) :: any
 local function vigilarBarra(personaje: Model)
+	local arma: Instance?, guardada = nil, 0
+	personaje.ChildRemoved:Connect(function(objeto)
+		if objeto:GetAttribute("Arma") then
+			arma, guardada = objeto, os.clock()
+		end
+	end)
 	personaje.ChildAdded:Connect(function(objeto)
 		if not objeto:IsA("Tool") then
 			return
 		end
-		if objeto:GetAttribute("Suero") and not conocidos[objeto] then
-			conocidos[objeto] = true
-			objeto.Activated:Connect(function()
-				clicHasta = os.clock() + ADELANTO
-			end)
-		end
 		local nombre = objeto:GetAttribute("Accion")
-		local entrada = UserInputService:GetLastInputType()
-		if not nombre or entrada.Name:find("Gamepad") then
+		if not nombre then
+			if not conocidos[objeto] then
+				conocidos[objeto] = true
+				objeto.Activated:Connect(function()
+					clicHasta = os.clock() + ADELANTO
+				end)
+			end
 			return
 		end
+		local entrada = UserInputService:GetLastInputType()
+		if entrada.Name:find("Gamepad") then
+			return
+		end
+		local tenia = if os.clock() - guardada < 0.1 then arma else nil
 		if nombre == "Furia" then
 			desatarFuria()
 		else
 			lanzar(nombre, entrada ~= Enum.UserInputType.Keyboard)
 		end
-		local humanoide = personaje:FindFirstChildOfClass("Humanoid")
-		if humanoide then
-			task.defer(humanoide.UnequipTools, humanoide)
-		end
+		task.defer(function()
+			local humanoide = personaje:FindFirstChildOfClass("Humanoid")
+			if humanoide then
+				humanoide:UnequipTools()
+				if tenia and tenia.Parent then
+					humanoide:EquipTool(tenia :: Tool)
+				end
+			end
+		end)
 	end)
 end
 
 jugador.CharacterAdded:Connect(function(personaje)
-	combo, ultimoGolpe, siguienteGolpe, ocupadoHasta, cubierto = 0, 0, 0, 0, false
+	combo, ultimoGolpe, siguienteGolpe, ocupadoHasta, cubierto, vuelta = 0, 0, 0, 0, false, nil
 	table.clear(gastado)
 	vigilarBarra(personaje)
 end)
@@ -337,13 +366,18 @@ RunService.Heartbeat:Connect(function()
 	local personaje, humanoide, raiz = propio()
 	if personaje and humanoide and raiz then
 		actualizarGuardia(personaje, raiz)
-		if os.clock() < clicHasta and frascoEnMano(personaje) then
-			beber(personaje, raiz)
-		elseif (pulsado.Golpe or os.clock() < clicHasta) and not frascoEnMano(personaje) then
+		local cosa = enLaMano(personaje)
+		if cosa and os.clock() < clicHasta then
+			usar(personaje, raiz, cosa)
+		elseif not cosa and (pulsado.Golpe or os.clock() < clicHasta) then
 			golpear(personaje, humanoide, raiz)
 		end
 	end
 end)
+
+Movimiento.AlApoyarse = function(pose, lugar)
+	Efectos.Dibujar("Apoyo", { Personaje = jugador.Character, Pose = pose, Lugar = lugar })
+end
 
 local botones = Tactil.Crear()
 local contexto = Instance.new("InputContext")
@@ -398,10 +432,19 @@ ContextActionService:BindActionAtPriority("FijarConMando", function(_, estado)
 	end
 	return Enum.ContextActionResult.Sink
 end, false, Enum.ContextActionPriority.High.Value, Enum.KeyCode.ButtonR3)
-enlazar("Furia", TECLAS.Furia, nil, desatarFuria)
-for id, poder in Poderes do
-	enlazar(id, { CRUCETA[poder.Orden] }, nil, function()
-		lanzar(id, false)
+enlazar("Furia", TECLAS.Furia, botones.Furia, desatarFuria)
+for casilla, tecla in CRUCETA do
+	local nombre = "Poder" .. casilla
+	enlazar(nombre, { tecla }, botones[nombre], function()
+		for _, lugar in { jugador:FindFirstChildOfClass("Backpack"), jugador.Character } :: { Instance } do
+			for _, objeto in lugar:GetChildren() do
+				if objeto:GetAttribute("Casilla") == casilla then
+					lanzar(objeto:GetAttribute("Accion"), false)
+					return
+				end
+			end
+		end
 	end)
 end
+enlazar("Cosa", {}, botones.Cosa, Cosas.Sacar)
 contexto.Parent = ReplicatedStorage

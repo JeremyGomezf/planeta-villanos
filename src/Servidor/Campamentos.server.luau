@@ -1,5 +1,6 @@
--- Los campamentos de la banda de El Casero en Metrópolis Rota. Cada uno existe solo
--- mientras hay algún jugador cerca, para no mover a cientos de personajes que nadie ve.
+-- Los campamentos de cada tierra (ver Territorios). Cada uno existe solo mientras hay algún
+-- jugador cerca, para no mover a cientos de personajes que nadie ve. Pelean para el bando que
+-- tenga su tierra, si alguno la conquistó.
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
@@ -7,73 +8,25 @@ local Compartido = ReplicatedStorage:WaitForChild("Compartido")
 local Esfera = require(Compartido:WaitForChild("Esfera"))
 local Planeta = require(Compartido:WaitForChild("Planeta"))
 local Zonas = require(Compartido:WaitForChild("Zonas"))
-local Banda = require(script.Parent.Banda)
+local Bandos = require(script.Parent.Bandos)
 local Combatiente = require(script.Parent.Combatiente)
+local Conquista = require(script.Parent.Conquista)
+local Enemigos = require(script.Parent.Enemigos)
 local Frascos = require(script.Parent.Frascos)
+local Herramientas = require(script.Parent.Herramientas)
 local IA = require(script.Parent.IA)
+local Perfiles = require(script.Parent.Perfiles)
 local Personajes = require(script.Parent.Personajes)
+local Territorios = require(script.Parent.Territorios)
 
 local CERCA, LEJOS = 260, 340 -- studs a los que un campamento aparece y desaparece
-local MAXIMO = 60 -- enemigos a la vez en todo el servidor
+local MAXIMO = 80 -- enemigos a la vez en todo el servidor
 local REAPARECER = 45 -- segundos que tarda en volver cada uno
 local ESPACIO = 35 -- nadie vuelve con un jugador más cerca que esto
 local CAIDO = 4 -- segundos que se queda el cuerpo en el suelo
-local TECHO = 60 -- desde qué altura se busca el suelo; más arriba cuelga la otra ciudad
-
--- Dónde está cada uno, en studs al este y al norte del centro de su tierra, y quiénes son.
--- A menos de 160 studs de un jefe se meterían en su pelea.
--- Las Colinas Tranquilas no tienen: ahí nadie molesta.
-local CAMPAMENTOS: { [string]: { { any } } } = {
-	["Ciudad Doble"] = {
-		{ 140, 60, "Cobrador", "Cobrador", "Ladrillero" },
-		{ -228, 102, "Cobrador", "Cobrador", "Ladrillero", "Portero" },
-		{ 24, -264, "Cobrador", "Cobrador", "Cobrador" },
-		{ -72, 246, "Ladrillero", "Ladrillero", "Portero" },
-		{ 204, 168, "Cobrador", "Cobrador", "Ladrillero", "Portero" },
-	},
-	["Ciudad Vigilada"] = {
-		{ 150, 174, "Cobrador", "Cobrador", "Portero" },
-		{ -30, -210, "Cobrador", "Cobrador", "Ladrillero" },
-		{ 222, -24, "Cobrador", "Ladrillero", "Ladrillero" },
-		{ -198, 102, "Cobrador", "Cobrador", "Cobrador", "Portero" },
-	},
-	["La Cúspide"] = {
-		{ 84, 144, "Cobrador", "Cobrador", "Portero" },
-		{ -216, 90, "Cobrador", "Cobrador", "Ladrillero" },
-		{ -168, -168, "Portero", "Portero" },
-	},
-	["Bosque de Piedra"] = {
-		{ -198, -60, "Cobrador", "Cobrador", "Ladrillero", "Portero" },
-		{ 120, -102, "Cobrador", "Cobrador", "Cobrador" },
-		{ -114, 156, "Ladrillero", "Ladrillero", "Cobrador" },
-		{ 168, 48, "Cobrador", "Cobrador", "Portero" },
-	},
-	["Colina de los Telones"] = {
-		{ 0, 156, "Cobrador", "Cobrador", "Ladrillero" },
-		{ 114, 120, "Cobrador", "Cobrador", "Portero" },
-		{ -72, 60, "Cobrador", "Ladrillero", "Ladrillero" },
-	},
-	["Ciudad Jardín"] = {
-		{ 114, 72, "Cobrador", "Cobrador", "Ladrillero" },
-		{ -18, -132, "Cobrador", "Cobrador", "Portero" },
-		{ -168, 72, "Cobrador", "Cobrador", "Cobrador" },
-	},
-	["Ciudad Ley"] = {
-		{ 66, 12, "Cobrador", "Cobrador", "Portero" },
-		{ -12, -174, "Cobrador", "Cobrador", "Ladrillero" },
-		{ 186, 30, "Cobrador", "Cobrador", "Cobrador" },
-	},
-	["Villa Miniatura"] = {
-		{ -66, -120, "Cobrador", "Cobrador", "Ladrillero" },
-		{ 72, -126, "Cobrador", "Portero" },
-		{ 114, 60, "Cobrador", "Cobrador", "Cobrador" },
-	},
-	["Patio de Demolición"] = {
-		{ -18, -60, "Ladrillero", "Ladrillero", "Portero" },
-		{ -72, 126, "Ladrillero", "Cobrador", "Cobrador" },
-		{ -162, 24, "Ladrillero", "Ladrillero", "Portero", "Portero" },
-	},
-}
+local ARMA = 0.2 -- probabilidad de que deje su arma a quien no la tenga
+local ALTO = 60 -- desde qué altura se busca el suelo; más arriba, en Ciudad Doble, cuelga la otra ciudad
+local HONDO = 110 -- y hasta qué profundidad: El Hueco es un pozo
 
 type Puesto = {
 	Quien: string,
@@ -83,6 +36,7 @@ type Puesto = {
 }
 
 type Campamento = {
+	Tierra: string,
 	Centro: Vector3,
 	Puestos: { Puesto },
 	Activo: boolean,
@@ -100,16 +54,18 @@ local function lugarCerca(centro: Vector3, giro: number, lejos: number): Vector3
 	return if parado and not Zonas.HayPared(centro, parado) then parado else centro
 end
 
-for tierra, lista in CAMPAMENTOS do
-	for _, datos in lista do
+for tierra, territorio in Territorios do
+	for _, datos in territorio.Campamentos do
 		local punto = Planeta.Punto(tierra, datos[1], datos[2])
-		local suelo = Zonas.Suelo(punto + Esfera.Arriba(punto) * TECHO, TECHO + 30)
+		local alto = territorio.Alto or ALTO
+		local suelo = Zonas.Suelo(punto + Esfera.Arriba(punto) * alto, alto + HONDO)
 		if not suelo then
 			warn("No hay dónde poner un campamento en " .. tierra)
 			continue
 		end
 		local centro = suelo + Esfera.Arriba(suelo) * 3
 		local campamento: Campamento = {
+			Tierra = tierra,
 			Centro = centro,
 			Puestos = {},
 			Activo = false,
@@ -119,7 +75,7 @@ for tierra, lista in CAMPAMENTOS do
 			local giro = 2 * math.pi * i / (#datos - 2)
 			table.insert(campamento.Puestos, {
 				Quien = datos[i],
-				Lugar = lugarCerca(centro, giro, 7),
+				Lugar = lugarCerca(centro, giro, 5 + #datos * 0.7),
 				Vuelve = 0,
 			})
 		end
@@ -137,18 +93,28 @@ local function jugadorMasCercano(punto: Vector3): number
 	return menor
 end
 
+-- Para quién pelean ahora.
+local function alistar(campamento: Campamento, puesto: Puesto)
+	local c = puesto.Ocupante
+	local equipo = Conquista.Dueno(campamento.Tierra) or Enemigos[puesto.Quien].Diseno.Equipo
+	if c and c.Equipo ~= equipo then
+		Combatiente.CambiarEquipo(c, equipo)
+	end
+end
+
 local function ocupar(campamento: Campamento, puesto: Puesto)
-	local miembro = Banda[puesto.Quien]
-	local arriba = Esfera.Arriba(puesto.Lugar)
+	local miembro = Enemigos[puesto.Quien]
+	local lugar = puesto.Lugar + Esfera.Arriba(puesto.Lugar) * (Personajes.Altura(miembro.Diseno) - 2)
 	local c = Personajes.Crear(
 		miembro.Diseno,
-		Esfera.Marco(puesto.Lugar + arriba, campamento.Centro - puesto.Lugar) * CFrame.Angles(0, math.random() * 2, 0)
+		Esfera.Marco(lugar, campamento.Centro - lugar) * CFrame.Angles(0, math.random() * 2, 0)
 	)
 	if not c then
 		return
 	end
 	puesto.Ocupante = c
 	vivos += 1
+	alistar(campamento, puesto)
 
 	-- Mientras no hay nadie, cambia de sitio de vez en cuando.
 	local paseo, cambia = puesto.Lugar, os.clock() + math.random(4, 14)
@@ -165,8 +131,14 @@ local function ocupar(campamento: Campamento, puesto: Puesto)
 
 	c.Humanoide.Died:Once(function()
 		puesto.Vuelve = os.clock() + REAPARECER
-		if c.UltimoAtacante and c.UltimoAtacante.Jugador and math.random() < (miembro.Suero or 0) then
-			Frascos.Soltar(Frascos.AlAzar(), c.Raiz.Position)
+		local jugador = c.UltimoAtacante and c.UltimoAtacante.Jugador
+		if jugador then
+			local suerte, arma = Bandos.Suerte(jugador), miembro.Arma
+			if arma and math.random() < ARMA * suerte and not Perfiles.De(jugador).Armas[arma] then
+				Herramientas.SoltarArma(arma, c.Raiz.Position)
+			elseif math.random() < (miembro.Suero or 0) * suerte then
+				Frascos.Soltar(Frascos.AlAzar(), c.Raiz.Position)
+			end
 		end
 		task.wait(CAIDO)
 		c.Modelo:Destroy()
@@ -190,6 +162,7 @@ while true do
 		elseif distancia < CERCA then
 			campamento.Activo = true
 			for _, puesto in campamento.Puestos do
+				alistar(campamento, puesto)
 				if
 					not puesto.Ocupante
 					and os.clock() > puesto.Vuelve

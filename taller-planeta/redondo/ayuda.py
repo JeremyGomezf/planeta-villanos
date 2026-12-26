@@ -34,9 +34,9 @@ def foto(g,nombre,dm="Client"):
     x=g.red.rpc("tools/call",{"name":"screen_capture","arguments":{"capture_id":"f%d"%int(time.time()*1000),"datamodel_type":dm,"studio_id":g.id}},40); os.makedirs(FOTOS,exist_ok=True)
     for d in x.get("result",{}).get("content",[]):
         if d.get("type")=="image": open(FOTOS+nombre+".jpg","wb").write(base64.b64decode(d["data"])); return
-def mosaico(nombre,columnas,L):
+def mosaico(nombre,columnas,L,ancho=1500):
     """Junta fotos en redondo/fotos/nombre.jpg. L: (foto, rótulo)."""
-    open(FOTOS+"_l.txt","w",encoding="utf-8").write("\n".join(f"{FOTOS}{a}.jpg {b}" for a,b in L)); os.system(f"py -3.14 mosaico.py {FOTOS}{nombre}.jpg {columnas} {FOTOS}_l.txt"); [os.remove(f"{FOTOS}{a}.jpg") for a,_ in L if os.path.exists(f"{FOTOS}{a}.jpg")]; os.remove(FOTOS+"_l.txt"); print("fotos en",FOTOS+nombre+".jpg")
+    open(FOTOS+"_l.txt","w",encoding="utf-8").write("\n".join(f"{FOTOS}{a}.jpg {b}" for a,b in L)); os.system(f"py -3.14 mosaico.py {FOTOS}{nombre}.jpg {columnas} {FOTOS}_l.txt {ancho}"); [os.remove(f"{FOTOS}{a}.jpg") for a,_ in L if os.path.exists(f"{FOTOS}{a}.jpg")]; os.remove(FOTOS+"_l.txt"); print("fotos en",FOTOS+nombre+".jpg")
 def avisos(g):
     """Errores y avisos de la partida, del jugador y del servidor, sin los del propio Studio."""
     x='local n,t={},{} for _,l in game:GetService("LogService"):GetLogHistory() do local m=l.message:sub(1,170) if (l.messageType==Enum.MessageType.MessageError or l.messageType==Enum.MessageType.MessageWarning) and not (m:find("content representation") or m:find("mcp") or m:find("execute_luau") or m:find("Assistant")) then if not n[m] then t[#t+1]=m end n[m]=(n[m] or 0)+1 end end local o={} for _,m in t do o[#o+1]=n[m].."× "..m end return #t.." avisos "..table.concat(o," | ")'
@@ -110,10 +110,17 @@ class T:
     """Un celular simulado: tocar botones y arrastrar el dedo. Cada toque va en una sola llamada; si no, se queda pulsado."""
     def __init__(s,g): s.g=g; s.DX=s.DY=0
     def C(s,c): return s.g.cl(c).strip()
-    def dispositivo(s,d):
-        x=s.C(SVC+f'local ok,e=pcall(function() s:SetDeviceAsync("{d}") end) return ok and "ok" or tostring(e)'); time.sleep(1.4)
-        s.g.raton(('m',200,60),('w',60),('c',)); time.sleep(.25); a=s.C('local m=game:GetService("UserInputService"):GetMouseLocation() return string.format("%d %d",m.X,m.Y)').split(); s.DX=200-int(a[0]); s.DY=60-(int(a[1])-58); return x+" desfase %d %d"%(s.DX,s.DY)
+    @staticmethod
+    def juega(d):
+        """Empieza la partida ya en ese aparato: cambiarlo a media partida deja la barra y la lista de jugadores como en la computadora."""
+        r,g=abre(); para(g); x=lua(g,SVC+f'local ok,e=pcall(function() s:SetDeviceAsync("{d}") end) return ok and "ok" or tostring(e)',"Edit",25); r.cerrar()
+        r,g=juega(); t=T(g); print(d,x,t.calibra()); return r,g,t
+    def calibra(s):
+        s.g.raton(('m',200,60),('w',60),('c',)); time.sleep(.25); a=s.C('local m=game:GetService("UserInputService"):GetMouseLocation() return string.format("%d %d",m.X,m.Y)').split(); s.DX=200-int(a[0]); s.DY=60-(int(a[1])-58); return "desfase %d %d"%(s.DX,s.DY)
     def normal(s): return s.C(SVC+'s:StopSimulationAsync() return s:GetDeviceAsync()')
+    def barra(s):
+        """Las casillas de la barra de Roblox que se ven, con lo que dice cada una."""
+        return s.C('local o={} for _,x in game:GetService("CoreGui").RobloxGui.Backpack.Hotbar:GetChildren() do if x:IsA("GuiObject") and x.Visible then local t=x:FindFirstChild("ToolName",true) o[#o+1]=string.format("%s «%s» en %d,%d",x.Name,t and t.Text or "",x.AbsolutePosition.X,x.AbsolutePosition.Y) end end table.sort(o) return table.concat(o," | ")')
     def centro(s,n):
         x=s.C(f'local pg=game.Players.LocalPlayer.PlayerGui local b=("{n}"):match("^%d$") and game:GetService("CoreGui").RobloxGui.Backpack.Hotbar["{n}"] or pg:FindFirstChild("{n}",true) local p=b.AbsolutePosition+b.AbsoluteSize/2 return string.format("%d %d",p.X,p.Y)').split(); return int(x[-2]),int(x[-1])
     def tocar(s,n,ms=60): x,y=s.centro(n); s.g.raton(('m',x+s.DX,y+s.DY),('w',80),('d',),('w',ms),('u',))

@@ -1,0 +1,192 @@
+[
+ {
+  "n": "Remendon",
+  "tool": "generate_mesh",
+  "args": {
+   "segmentation": "none",
+   "maxTriangles": 12000,
+   "size": {
+    "x": 9,
+    "y": 13,
+    "z": 5
+   },
+   "textPrompt": "full body character in A-pose, arms away from the body, legs apart, facing forward: colossal cosmic tailor giant, long open coat sewn from mismatched patches of grass, desert sand, city bricks and ice held with thick golden stitches, smooth blank oval porcelain mask with no face, dark thin limbs, long fingers, thread spools on the belt, stylized realistic game character"
+  },
+  "jobId": "b4e541d4-2a1d-48ef-8436-acd260193a62",
+  "listo": true,
+  "piezas": 1,
+  "mesh": "rbxassetid://87858744221431",
+  "textura": "rbxassetid://91267577389825"
+ },
+ {
+  "n": "Conquistadores",
+  "tool": "generate_mesh",
+  "args": {
+   "segmentation": "none",
+   "maxTriangles": 1500,
+   "size": {
+    "x": 4,
+    "y": 7,
+    "z": 0.6
+   },
+   "textPrompt": "war banner cloth hanging straight down from a short horizontal wooden crossbar, heavy deep crimson fabric with soft folds, torn swallowtail bottom edge, faded painted iron crown emblem in the middle, front view, single object, stylized realistic game prop"
+  },
+  "jobId": "45f4ed57-a49a-400c-bd19-096fd5016c4d",
+  "listo": true,
+  "piezas": 1,
+  "mesh": "rbxassetid://116105691189838",
+  "textura": "rbxassetid://91048739825159"
+ },
+ {
+  "n": "Renegados",
+  "tool": "generate_mesh",
+  "args": {
+   "segmentation": "none",
+   "maxTriangles": 1500,
+   "size": {
+    "x": 4,
+    "y": 7,
+    "z": 0.6
+   },
+   "textPrompt": "war banner cloth hanging straight down from a short horizontal wooden crossbar, ragged dark teal fabric sewn from patches with soft folds, torn bottom edge, white painted broken chain emblem in the middle, front view, single object, stylized realistic game prop"
+  },
+  "jobId": "72b753f9-eafb-4be3-873c-db7528ebf1ba",
+  "listo": true,
+  "piezas": 1,
+  "mesh": "rbxassetid://94962145189792",
+  "textura": "rbxassetid://137169725854819"
+ },
+ {
+  "n": "Asta",
+  "tool": "generate_mesh",
+  "args": {
+   "segmentation": "none",
+   "maxTriangles": 1500,
+   "size": {
+    "x": 3,
+    "y": 17,
+    "z": 3
+   },
+   "textPrompt": "very tall thin weathered wooden flagpole standing upright, iron spike on top, rope along the pole, small pile of rocks around the base, single object, stylized realistic game prop"
+  },
+  "jobId": "dac31441-16f1-4dfe-904c-e0ec9bff3568",
+  "listo": true,
+  "piezas": 1,
+  "mesh": "rbxassetid://129596980562491",
+  "textura": "rbxassetid://139797239342782"
+ },
+ {
+  "n": "Aguja",
+  "tool": "generate_mesh",
+  "args": {
+   "segmentation": "none",
+   "maxTriangles": 900,
+   "size": {
+    "x": 0.8,
+    "y": 9,
+    "z": 0.5
+   },
+   "textPrompt": "giant tailor sewing needle standing upright, long tapered dark iron needle, eye hole near the top with golden thread wrapped around it, single object, stylized realistic game prop"
+  },
+  "jobId": "f6b19a49-c222-4927-b9dd-a3ae8b2839e3",
+  "listo": true,
+  "piezas": 1,
+  "mesh": "rbxassetid://121253337362062",
+  "textura": "rbxassetid://114623026505728"
+ },
+ {
+  "n": "Guardafaro",
+  "tool": "generate_mesh",
+  "args": {
+   "segmentation": "none",
+   "maxTriangles": 7000,
+   "size": {
+    "x": 5,
+    "y": 6,
+    "z": 2.5
+   },
+   "textPrompt": "full body character in A-pose, arms away from the body, legs apart, facing forward: old lighthouse keeper, thick gray beard, yellow worn oilskin coat, dark wool cap, rubber boots, knitted sweater, stylized realistic game character"
+  },
+  "jobId": "1dcc3bfa-0405-4817-bb11-49233ded2fba",
+  "listo": true,
+  "piezas": 1,
+  "mesh": "rbxassetid://90595128084818",
+  "textura": "rbxassetid://133515611385813"
+ },
+ {
+  "n": "Cartografa",
+  "tool": "generate_mesh",
+  "args": {
+   "segmentation": "none",
+   "maxTriangles": 7000,
+   "size": {
+    "x": 5,
+    "y": 6,
+    "z": 2.5
+   },
+   "textPrompt": "full body character in A-pose, arms away from the body, legs apart, facing forward: middle aged woman explorer and mapmaker, short curly dark hair, round goggles on the forehead, brown leather jacket full of pockets, rolled maps in a tube on the back, hiking boots, stylized realistic game character"
+  },
+  "jobId": "3dcf6701-53f8-46fd-8dd9-70e37e474299",
+  "listo": true,
+  "piezas": 1,
+  "mesh": "rbxassetid://109265094247917",
+  "textura": "rbxassetid://78403969195254"
+ },
+ {
+  "n": "Doctora",
+  "tool": "generate_mesh",
+  "args": {
+   "segmentation": "none",
+   "maxTriangles": 7000,
+   "size": {
+    "x": 5,
+    "y": 6,
+    "z": 2.5
+   },
+   "textPrompt": "full body character in A-pose, arms away from the body, legs apart, facing forward: tired field doctor woman, gray hair in a bun, patched beige lab coat over a dark green jumpsuit, rubber gloves, small satchel, sturdy boots, stylized realistic game character"
+  },
+  "jobId": "e3c9ae51-1544-4498-9419-2a860ee3998a",
+  "listo": true,
+  "piezas": 1,
+  "mesh": "rbxassetid://133620817456707",
+  "textura": "rbxassetid://89329906347711"
+ },
+ {
+  "n": "Mercenario",
+  "tool": "generate_mesh",
+  "args": {
+   "segmentation": "none",
+   "maxTriangles": 7000,
+   "size": {
+    "x": 5,
+    "y": 6,
+    "z": 2.5
+   },
+   "textPrompt": "full body character in A-pose, arms away from the body, legs apart, facing forward: weathered bounty hunter man, shaved head, short gray beard, dark gray padded vest over a rust colored shirt, wide tool belt with pouches, heavy boots, fingerless gloves, stylized realistic game character"
+  },
+  "jobId": "aaece17d-96f4-4ffb-92d4-bb5a5c6d4475",
+  "listo": true,
+  "piezas": 1,
+  "mesh": "rbxassetid://85752423280397",
+  "textura": "rbxassetid://109212461730226"
+ },
+ {
+  "n": "Heraldo",
+  "tool": "generate_mesh",
+  "args": {
+   "segmentation": "none",
+   "maxTriangles": 8000,
+   "size": {
+    "x": 5,
+    "y": 6.5,
+    "z": 2.5
+   },
+   "textPrompt": "full body character in A-pose, arms away from the body, legs apart, facing forward: dethroned old king in exile, thin, long white hair, tarnished broken crown, ragged dark purple cloak on the shoulders over worn ceremonial armor, bandaged hands, stylized realistic game character"
+  },
+  "jobId": "958b8cbe-a4ce-4c30-9c9d-810a3084234d",
+  "listo": true,
+  "piezas": 1,
+  "mesh": "rbxassetid://140168019825037",
+  "textura": "rbxassetid://114221309747862"
+ }
+]

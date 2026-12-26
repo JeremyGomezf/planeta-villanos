@@ -86,6 +86,20 @@ local ANIMACIONES: { [string]: Animacion } = {
 			{ T = 0.08, Waist = { -10, 0, 0 }, Neck = { -8, 0, 0 }, RightShoulder = { 78, 0, -30 }, RightElbow = { 82, 0, 0 }, LeftShoulder = { 70, 0, 30 }, LeftElbow = { 82, 0, 0 } },
 		},
 	},
+	BloqueoConEscudo = { -- el antebrazo cruzado, con el escudo por fuera
+		Duracion = 0.24,
+		Sostener = true,
+		Cuadros = {
+			{ T = 0.08, Waist = { -12, 10, 0 }, Neck = { -4, -8, 0 }, RightShoulder = { 58, 90, 0 }, RightElbow = { 84, 0, 0 }, LeftShoulder = { 30, 0, -10 }, LeftElbow = { 70, 0, 0 } },
+		},
+	},
+	Senalar = { -- quien da una misión, por dónde queda
+		Duracion = 2.6,
+		Cuadros = {
+			{ T = 0.3, Waist = { 0, 14, 0 }, Neck = { 2, -12, 0 }, RightShoulder = { 88, 0, 10 }, RightElbow = { 4, 0, 0 } },
+			{ T = 2.1, Waist = { 0, 14, 0 }, Neck = { 2, -12, 0 }, RightShoulder = { 88, 0, 10 }, RightElbow = { 4, 0, 0 } },
+		},
+	},
 	Golpeado1 = {
 		Duracion = 0.4,
 		Cuadros = {
@@ -126,6 +140,20 @@ local ANIMACIONES: { [string]: Animacion } = {
 		Cuadros = {
 			{ T = 0.06, Root = { -8, 0, -24 }, Waist = { 0, 0, 8 }, LeftShoulder = { 10, 0, -50 }, LeftElbow = { 40, 0, 0 }, RightShoulder = { 40, 0, -10 }, RightElbow = { 70, 0, 0 }, LeftHip = { 0, 0, -18 }, RightHip = { 24, 0, 8 }, RightKnee = { -44, 0, 0 } },
 			{ T = 0.24, Root = { -8, 0, -24 }, Waist = { 0, 0, 8 }, LeftShoulder = { 10, 0, -50 }, LeftElbow = { 40, 0, 0 }, RightShoulder = { 40, 0, -10 }, RightElbow = { 70, 0, 0 }, LeftHip = { 0, 0, -18 }, RightHip = { 24, 0, 8 }, RightKnee = { -44, 0, 0 } },
+		},
+	},
+	Apoyo = { -- se impulsa en una pared con la pierna
+		Duracion = 0.42,
+		Cuadros = {
+			{ T = 0.05, Root = { -14, 0, 0 }, Waist = { -10, 0, 0 }, RightShoulder = { 60, 0, 30 }, RightElbow = { 50, 0, 0 }, LeftShoulder = { 60, 0, -30 }, LeftElbow = { 50, 0, 0 }, RightHip = { 86, 0, 0 }, RightKnee = { -96, 0, 0 }, LeftHip = { 20, 0, 0 }, LeftKnee = { -40, 0, 0 } },
+			{ T = 0.2, Root = { 8, 0, 0 }, Waist = { 10, 0, 0 }, RightShoulder = { 150, 0, 24 }, RightElbow = { 14, 0, 0 }, LeftShoulder = { 150, 0, -24 }, LeftElbow = { 14, 0, 0 }, RightHip = { -14, 0, 0 }, RightKnee = { -10, 0, 0 }, LeftHip = { 34, 0, 0 }, LeftKnee = { -60, 0, 0 } },
+		},
+	},
+	Trepar = { -- se cuelga del borde, empuja con los brazos y sube una rodilla
+		Duracion = 0.55,
+		Cuadros = {
+			{ T = 0.05, Neck = { 18, 0, 0 }, RightShoulder = { 164, 0, 8 }, RightElbow = { 24, 0, 0 }, LeftShoulder = { 164, 0, -8 }, LeftElbow = { 24, 0, 0 }, RightHip = { 30, 0, 0 }, RightKnee = { -50, 0, 0 }, LeftHip = { 6, 0, 0 }, LeftKnee = { -30, 0, 0 } },
+			{ T = 0.24, Waist = { -30, 0, 0 }, Neck = { 20, 0, 0 }, RightShoulder = { 26, 0, 16 }, RightElbow = { 34, 0, 0 }, LeftShoulder = { 26, 0, -16 }, LeftElbow = { 34, 0, 0 }, RightHip = { 96, 0, 0 }, RightKnee = { -108, 0, 0 }, LeftHip = { -6, 0, 0 }, LeftKnee = { -12, 0, 0 } },
 		},
 	},
 	LanzaSolar = { -- la arroja como una jabalina
@@ -179,6 +207,14 @@ local ANIMACIONES: { [string]: Animacion } = {
 			{ T = 0.25, Waist = { 2, 0, 0 }, RightShoulder = { 96, 36, -4 }, RightElbow = { 56, 0, 0 }, RightWrist = { 8, 18, 0 } },
 			{ T = 0.45, Waist = { 8, 0, 0 }, Neck = { 22, 0, 0 }, RightShoulder = { 105, 39, -4 }, RightElbow = { 60, 0, 0 }, RightWrist = { 13, 33, 4 } },
 			{ T = 1.1, Waist = { 10, 0, 0 }, Neck = { 28, 0, 0 }, RightShoulder = { 114, 31, -6 }, RightElbow = { 60, 0, 0 }, RightWrist = { 11, 34, -12 } },
+		},
+	},
+	Aprender = { -- aprieta la piedra en el puño hasta deshacerla
+		Duracion = 1.45,
+		Cuadros = {
+			{ T = 0.25, Waist = { 2, 0, 0 }, Neck = { -10, 0, 0 }, RightShoulder = { 76, 26, -8 }, RightElbow = { 76, 0, 0 } },
+			{ T = 1, Waist = { -8, 0, 0 }, Neck = { -16, 0, 0 }, RightShoulder = { 70, 30, -12 }, RightElbow = { 92, 0, 0 } },
+			{ T = 1.12, Waist = { 14, 0, 0 }, Neck = { 14, 0, 0 }, RightShoulder = { 88, 10, 26 }, RightElbow = { 34, 0, 0 } },
 		},
 	},
 	Quebrado = { -- sin aire, con los brazos colgando

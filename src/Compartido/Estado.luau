@@ -12,6 +12,8 @@ local Estado = {}
 
 Estado.ETIQUETA = "Combatiente"
 
+local PRONTO = 0.4 -- si le queda menos que esto de protección, ya no cuenta
+
 function Estado.Ahora(): number
 	return workspace:GetServerTimeNow()
 end
@@ -36,15 +38,26 @@ function Estado.Libre(modelo: Model): boolean
 		and not Estado.Activo(modelo, "DerribadoHasta")
 end
 
--- Cuánto le cambia algo el suero que lleva: "Dano", "Velocidad", "Esquive" o "Vida".
-function Estado.Suero(modelo: Model, que: string): number
-	local suero = Sueros[modelo:GetAttribute("Suero") or ""] :: any
-	return suero and suero[que] or 1
+-- Si a alguien se le puede hacer algo ya: ni está en el suelo ni acaba de aparecer. Los
+-- personajes del juego esperan a que sí, en vez de malgastar un ataque.
+function Estado.Expuesto(modelo: Model): boolean
+	return not Estado.Activo(modelo, "DerribadoHasta")
+		and (modelo:GetAttribute("IntocableHasta") or 0) - Estado.Ahora() < PRONTO
 end
 
--- Quienes comparten equipo no se hacen daño. Cada jugador empieza en el suyo.
+-- Cuánto le cambian algo el suero que lleva y su bando: "Dano", "Velocidad", "Esquive" o "Vida".
+function Estado.Ventaja(modelo: Model, que: string): number
+	local suero = Sueros[modelo:GetAttribute("Suero") or ""] :: any
+	local bando = Ajustes.Bandos[modelo:GetAttribute("Equipo") or ""]
+	return (suero and suero[que] or 1) * (bando and bando[que] or 1)
+end
+
+-- Quienes comparten equipo no se hacen daño, y en la ciudad segura no se lo hacen los
+-- jugadores. Cada uno empieza en su propio equipo (ver Servidor/Bandos).
 function Estado.SonEnemigos(a: Model, b: Model): boolean
-	return a ~= b and a:GetAttribute("Equipo") ~= b:GetAttribute("Equipo")
+	return a ~= b
+		and a:GetAttribute("Equipo") ~= b:GetAttribute("Equipo")
+		and not (a:GetAttribute("EnPaz") and b:GetAttribute("EnPaz"))
 end
 
 -- El centro del cuerpo de cada enemigo vivo.
@@ -94,7 +107,7 @@ function Estado.Movimiento(modelo: Model, corriendo: boolean, golpeando: boolean
 	elseif golpeando or Estado.Activo(modelo, "OcupadoHasta") then
 		return v.Golpeando, 0
 	end
-	return (if corriendo then v.Correr else v.Caminar) * Estado.Suero(modelo, "Velocidad"), Ajustes.Salto
+	return (if corriendo then v.Correr else v.Caminar) * Estado.Ventaja(modelo, "Velocidad"), Ajustes.Salto
 end
 
 return Estado

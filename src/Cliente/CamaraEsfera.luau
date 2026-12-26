@@ -17,7 +17,7 @@ local CamaraEsfera = {
 local ultima: CFrame? = nil -- dónde quedó la cámara, sin contar paredes ni mar
 local puesta: CFrame? = nil -- y como se vio al final
 local antes: Vector3? = nil
-local mar = 0 -- de 0 a 1: si debajo hay mar
+local mar = 0 -- de 0 a 1: si el mar está justo debajo
 
 -- Le quita a la cámara lo que se le sumó al final. Si alguien la movió desde entonces, se
 -- queda como está.
@@ -36,9 +36,9 @@ local function sobreElMar(camara: Camera, dt: number)
 	local alto = Esfera.Altura(punto)
 	local roce = 5.5 - 4 * math.max(arriba.Y, 0) ^ 2 -- en el norte lo dibuja mejor
 	local falta = roce + SUAVE - alto
-	local cerca = falta > 0 and alto > -SUAVE and Esfera.HayMar(punto)
+	local cerca = falta > 0 and alto > 0 and Esfera.HayMar(punto)
 	mar += ((if cerca then 1 else 0) - mar) * (1 - math.exp(-dt * 10))
-	if alto <= 0 or falta <= 0 or mar < 0.01 then
+	if falta <= 0 or mar < 0.01 then
 		return
 	end
 	local sube = if falta < 2 * SUAVE then falta * falta / (4 * SUAVE) else roce - alto

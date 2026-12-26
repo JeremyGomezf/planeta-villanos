@@ -21,6 +21,7 @@ local TUMBADO = math.rad(55) -- cuánto se echa hacia delante al nadar
 local LEVANTARSE = 0.35 -- segundos que tarda en ponerse de pie tras una caída
 local LLEGAR = 1 -- a esta distancia de su destino se detiene
 local APARTAR = 14 -- lo rápido que se quita de encima de otro
+local VACIO = 600 -- sin nada en todo esto hacia abajo, es que ese trozo de mapa aún no ha cargado
 local CAMBIO = 8 -- si se mueve más que esto en un paso, es que lo pusieron en otro sitio
 local DESPLOME = 6 -- lo rápido que se tiende una criatura, en radianes por segundo; las grandes, menos
 local ENORME = 5 -- con el cuerpo más ancho que esto, no se aparta de nadie
@@ -28,6 +29,8 @@ local ENORME = 5 -- con el cuerpo más ancho que esto, no se aparta de nadie
 -- Las criaturas son una sola malla: no tienen articulaciones que soltar y se tienden enteras.
 local DE_ESPALDAS = CFrame.Angles(math.rad(88), 0, 0)
 local DE_LADO = CFrame.Angles(0, 0, math.rad(88)) -- los animales
+
+local EN_PANTALLA = RunService:IsClient() -- el servidor siempre tiene el mapa entero
 
 local ESTADOS = {
 	Suelo = Enum.HumanoidStateType.Running,
@@ -53,6 +56,23 @@ local function crear(clase: string, padre: Instance, propiedades: { [string]: an
 	end
 	objeto.Parent = padre
 	return objeto
+end
+
+-- De pie no roza con nada: si no, pegado a una pared saltaría menos. Caído, sí.
+local function rozar(modelo: Model, roza: boolean)
+	for _, parte in modelo:GetDescendants() do
+		if parte:IsA("BasePart") and parte.CanCollide then
+			local fisica = PhysicalProperties.new(parte.Material)
+			local tiene = parte.CurrentPhysicalProperties
+			parte.CustomPhysicalProperties = PhysicalProperties.new(
+				tiene.Density,
+				if roza then fisica.Friction else 0,
+				tiene.Elasticity,
+				if roza then fisica.FrictionWeight else 100,
+				tiene.ElasticityWeight
+			)
+		end
+	end
 end
 
 function Cuerpo.Nuevo(modelo: Model): any
@@ -119,6 +139,7 @@ function Cuerpo.Nuevo(modelo: Model): any
 		}),
 	}, Cuerpo)
 	humanoide.EvaluateStateMachine = false
+	rozar(modelo, false)
 	vivos[modelo] = c
 	modelo.Destroying:Once(function()
 		vivos[modelo] = nil
@@ -158,6 +179,7 @@ function Cuerpo:Soltar(suelto: boolean)
 	self.mover.Enabled = not suelto
 	self.derecho.Enabled = not suelto or self.tendido ~= nil
 	self.peso.Enabled = not suelto
+	rozar(self.Modelo, suelto)
 	if suelto then
 		self.pesos = {}
 		for _, parte in self.Modelo:GetDescendants() do
@@ -200,8 +222,10 @@ function Cuerpo:Suelo(alcance: number): (number?, Vector3?, Vector3?)
 		filtro = Estado.SoloMapa()
 		choque = workspace:Blockcast(marco, pies, -arriba * alcance, filtro)
 	end
-	if choque and choque.Normal:Dot(arriba) < LISO then
-		-- Una arista o una pared: cuenta si justo debajo hay algo más llano.
+	-- Un jugador no sube de un paso a lo que le llega más arriba de la cadera: ahí tiene que saltar.
+	local alta = EN_PANTALLA and choque and (raiz.Position - choque.Position):Dot(arriba) < raiz.Size.Y / 2
+	if choque and (alta or choque.Normal:Dot(arriba) < LISO) then
+		-- Eso, una arista o una pared: lo que cuenta es lo que haya justo debajo.
 		choque = workspace:Raycast(raiz.Position, -arriba * alcance, filtro)
 	end
 	if not choque or choque.Normal:Dot(arriba) < LISO then
@@ -221,14 +245,18 @@ function Cuerpo:EnElAire(velocidad: Vector3, fuerza: number)
 	mover.MaxForce = fuerza
 end
 
-function Cuerpo:Brincar(velocidad: number)
-	local raiz, arriba = self.Raiz, self.Arriba
-	local plana = Esfera.Plano(raiz.AssemblyLinearVelocity, arriba)
-	self:EnElAire(plana, raiz.AssemblyMass * FUERZA.Aire)
+-- Sale por el aire a esa velocidad.
+function Cuerpo:Lanzar(velocidad: Vector3)
+	local raiz = self.Raiz
+	self:EnElAire(Esfera.Plano(velocidad, self.Arriba), raiz.AssemblyMass * FUERZA.Aire)
 	self.despega = os.clock() + 0.15
-	raiz.AssemblyLinearVelocity = plana + arriba * velocidad
+	raiz.AssemblyLinearVelocity = velocidad
 	self.Estado = "Aire"
 	self.Humanoide:ChangeState(Enum.HumanoidStateType.Jumping)
+end
+
+function Cuerpo:Brincar(velocidad: number)
+	self:Lanzar(Esfera.Plano(self.Raiz.AssemblyLinearVelocity, self.Arriba) + self.Arriba * velocidad)
 end
 
 local function rapidezAlCaer(alto: number): number
@@ -371,6 +399,10 @@ function Cuerpo:Paso(dt: number)
 		end
 	else
 		peso = Esfera.GRAVEDAD
+		if EN_PANTALLA and sube < 1 and not workspace:Raycast(raiz.Position, arriba * -VACIO, Estado.SoloMapa()) then
+			peso, va = 0, Vector3.zero -- espera quieto a que cargue el suelo, en vez de atravesarlo
+			raiz.AssemblyLinearVelocity = Vector3.zero
+		end
 		self:EnElAire(va, masa * (if avance then FUERZA.Avance else FUERZA.Aire))
 		if self.Estado ~= "Aire" or (sube < 0 and humanoide:GetState() == Enum.HumanoidStateType.Jumping) then
 			self.Estado = "Aire"

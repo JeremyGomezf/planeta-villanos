@@ -1,5 +1,6 @@
 -- Los mensajes entre el servidor y los jugadores.
--- Accion: un jugador pide hacer algo. Efecto: el servidor avisa qué dibujar.
+-- Accion: un jugador pide hacer algo. Efecto: el servidor avisa qué dibujar. Noticia: una línea
+-- en el chat (ver Cliente/Noticias).
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
@@ -13,6 +14,9 @@ accion.Parent = eventos
 local efecto = Instance.new("RemoteEvent")
 efecto.Name = "Efecto"
 efecto.Parent = eventos
+local noticia = Instance.new("RemoteEvent")
+noticia.Name = "Noticia"
+noticia.Parent = eventos
 eventos.Parent = ReplicatedStorage
 
 local Avisos = {}
@@ -28,6 +32,20 @@ function Avisos.Efecto(tipo: string, datos: { [string]: any })
 		if personaje and (personaje:GetPivot().Position - lugar).Magnitude < LEJOS then
 			efecto:FireClient(jugador, tipo, datos)
 		end
+	end
+end
+
+-- Algo que solo ve un jugador.
+function Avisos.Solo(jugador: Player, tipo: string, datos: { [string]: any })
+	efecto:FireClient(jugador, tipo, datos)
+end
+
+-- Se lo dice a uno o, sin decir a quién, a todos.
+function Avisos.Decir(texto: string, jugador: Player?)
+	if jugador then
+		noticia:FireClient(jugador, texto)
+	else
+		noticia:FireAllClients(texto)
 	end
 end
 

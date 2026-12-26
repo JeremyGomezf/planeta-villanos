@@ -13,7 +13,7 @@ return {
 		AlturaAbajo = -5, -- baja hasta el suelo, también si el rival está cuesta abajo
 		Aturdir = 0.75,
 		Empuje = 10,
-		PausaPorBloqueo = 0.3, -- lo que pierde quien golpea una guardia
+		PausaPorBloqueo = 0.36, -- lo que pierde quien golpea una guardia: tarda el doble en volver a pegar
 	},
 
 	-- El cuarto golpe derriba y cambia según el salto.
@@ -28,7 +28,8 @@ return {
 		Espera = 0.2, -- después de golpear, antes de poder bloquear
 	},
 
-	-- Los esquives del mismo grupo comparten enfriamiento.
+	-- Los esquives del mismo grupo comparten enfriamiento. El lateral gira con la cámara, así que
+	-- sirve para ponerse a la espalda de alguien.
 	Esquive = {
 		Lateral = { Velocidad = 52, Duracion = 0.28, Enfriamiento = 2, Grupo = "Lateral" },
 		Atras = { Velocidad = 58, Duracion = 0.4, Enfriamiento = 5, Grupo = "Largo" },
@@ -44,8 +45,9 @@ return {
 		},
 	},
 
-	-- Levantarse antes de tiempo con un esquive mientras estás derribado.
-	Escape = { Enfriamiento = 25, Intocable = 0.8 },
+	-- Levantarse antes de tiempo con un esquive mientras estás derribado. Hace falta tenerlo a
+	-- 100: se recarga dando y recibiendo golpes, y se llena al vencer a otro jugador.
+	Escape = { PorDano = 2, PorRecibir = 2, PorSegundo = 2, Intocable = 0.8 },
 
 	Proteccion = {
 		Aparecer = 3,
@@ -62,6 +64,7 @@ return {
 		Radio = 14,
 		Dano = 5,
 		Derribo = 1.5,
+		Cura = 25, -- vida que devuelve al desatarla
 	},
 
 	-- Lo que hace cada suero está en Sueros.
@@ -69,6 +72,12 @@ return {
 		Trago = 1.1, -- lo que tarda en beberse; si te pegan, no te lo tomas
 		Calma = 6, -- segundos sin recibir golpes para curarse más rápido, con el que cura
 	},
+
+	-- En qué se nota pelear con cada bando.
+	Bandos = {
+		Conquistadores = { Dano = 1.05 },
+		Renegados = { Velocidad = 1.05 },
+	} :: { [string]: { [string]: number } },
 
 	-- Seguir a un enemigo con la cámara.
 	Fijar = {
@@ -88,4 +97,10 @@ return {
 		Bloqueando = 6,
 	},
 	Salto = 7.2,
+	CambiarPoder = 3, -- segundos para estrenar un poder recién puesto en la barra
+
+	-- Saltar otra vez apoyándose en una pared. Con poca vida quedan menos saltos.
+	Pared = { Saltos = 3, Arriba = 50, Afuera = 24 },
+	-- Subirse a un borde que quede a mano al saltar contra él.
+	Trepar = { Alto = 3.6, Rapidez = 9 },
 }

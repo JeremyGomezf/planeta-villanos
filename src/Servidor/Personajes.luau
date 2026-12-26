@@ -54,7 +54,7 @@ export type Diseno = {
 	Flota: number?, -- a cuántos studs del suelo va
 	Andar: string?, -- ver ANDARES; a los animales los mueve Cliente/Criaturas
 	Golpes: string?, -- con qué pose pega, si no es a puñetazos (ver Cliente/Poses)
-	EnLaMano: { Objeto: string, Mano: string, Agarre: CFrame }?,
+	EnLaMano: { Objeto: string, Mano: string, Agarre: CFrame, Talla: number? }?,
 	Jinete: { Criatura: string, Escala: number, Hueso: string, Lugar: CFrame }?, -- quien lo monta
 	Vida: number,
 	Velocidad: number,
@@ -73,6 +73,14 @@ local Personajes = {}
 
 -- Se llama con quien venció y quien cayó.
 Personajes.AlVencer = nil :: ((Combatiente, Combatiente) -> ())?
+
+-- Le cuenta la baja a quien lo atacó hace poco.
+function Personajes.Acreditar(c: Combatiente)
+	local culpable = c.UltimoAtacante
+	if culpable and Personajes.AlVencer and Estado.Ahora() - c.MomentoAtacado < MEMORIA_ATAQUE then
+		Personajes.AlVencer(culpable, c)
+	end
+end
 
 function Personajes.Preparar(modelo: Model, opciones: Combatiente.Opciones): Combatiente?
 	local c = Combatiente.Registrar(modelo, opciones)
@@ -97,10 +105,7 @@ function Personajes.Preparar(modelo: Model, opciones: Combatiente.Opciones): Com
 		if not Cuerpo.De(modelo) then
 			Cuerpo.Nuevo(modelo) -- al morir, Roblox pasa el cuerpo del jugador al servidor
 		end
-		local culpable = c.UltimoAtacante
-		if culpable and Personajes.AlVencer and Estado.Ahora() - c.MomentoAtacado < MEMORIA_ATAQUE then
-			Personajes.AlVencer(culpable, c)
-		end
+		Personajes.Acreditar(c)
 	end)
 	return c
 end
@@ -207,6 +212,22 @@ local function criar(diseno: Diseno): Model
 	return modelo
 end
 
+-- Alguien que no pelea: está de pie en su sitio y nadie le puede pegar.
+function Personajes.Persona(diseno: Diseno, lugar: CFrame): Model
+	local modelo = criar(diseno)
+	local raiz = modelo:FindFirstChild("HumanoidRootPart") :: BasePart
+	local humanoide = modelo:FindFirstChildOfClass("Humanoid") :: Humanoid
+	modelo.Name = diseno.Nombre
+	modelo.ModelStreamingMode = Enum.ModelStreamingMode.Atomic
+	raiz.Anchored = true
+	humanoide.EvaluateStateMachine = false
+	humanoide.DisplayDistanceType = Enum.HumanoidDisplayDistanceType.None
+	modelo:PivotTo(lugar * CFrame.new(0, humanoide.HipHeight + raiz.Size.Y / 2, 0))
+	modelo.Parent = workspace
+	animar(humanoide, 1, ANDARES[diseno.Andar or "Normal"])
+	return modelo
+end
+
 -- Armar un personaje tarda, así que se arma uno de cada aspecto y luego se copia.
 local moldes: { [any]: Model | boolean } = {}
 local function molde(diseno: Diseno): Model
@@ -231,6 +252,12 @@ local function molde(diseno: Diseno): Model
 	return moldes[clave] :: Model
 end
 
+-- A qué altura del suelo queda el centro de alguien de pie: ahí hay que ponerlo.
+function Personajes.Altura(diseno: Diseno): number
+	local modelo = molde(diseno) :: any
+	return modelo.Humanoid.HipHeight + modelo.HumanoidRootPart.Size.Y / 2
+end
+
 function Personajes.Crear(diseno: Diseno, lugar: CFrame): Combatiente?
 	local modelo = molde(diseno):Clone()
 	modelo.Name = diseno.Nombre
@@ -250,7 +277,7 @@ function Personajes.Crear(diseno: Diseno, lugar: CFrame): Combatiente?
 	modelo:SetAttribute("Golpes", diseno.Golpes)
 	local enLaMano = diseno.EnLaMano
 	if enLaMano then
-		Objetos.EnLaMano(modelo, enLaMano.Objeto, enLaMano.Mano, enLaMano.Agarre)
+		Objetos.EnLaMano(modelo, enLaMano.Objeto, enLaMano.Mano, enLaMano.Agarre, enLaMano.Talla)
 	end
 	modelo:PivotTo(lugar)
 	modelo.Parent = workspace

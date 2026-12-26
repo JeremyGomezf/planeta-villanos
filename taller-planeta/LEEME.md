@@ -19,7 +19,7 @@ Todo se ejecuta en PowerShell desde esta carpeta, después de esto:
 
 ```powershell
 $env:PYTHONUTF8 = "1"
-$env:PYTHONPATH = "ensayo;planeta;."
+$env:PYTHONPATH = "ensayo;planeta;redondo;criaturas;."
 ```
 
 ## Dónde se cambia cada cosa
@@ -90,8 +90,12 @@ py -3.14 ensayo/pendiente.py quita      # quita lo que quedó pegado a paredes
 
 ```powershell
 py -3.14 redondo/aplica.py todo         # ve que está plano, gira los modelos con su continente y los asienta
+py -3.14 redondo/cumbre.py              # la cima de El Núcleo: la explanada de retazos y sus dos apariciones
 py -3.14 guarda.py
 ```
+
+Después de cambiar el suelo o las apariciones, `redondo/sitios.py solo=1` y `redondo/puestos.py` dicen qué campamentos
+quedaron en un mal sitio. Los de `src/Servidor/Territorios.luau` se eligieron con `redondo/puebla.py`.
 
 Para volver a plantar una sola tierra, después de `modelos`: `real.py planta doble`. Las claves están en
 `planeta/lugares.py`.
@@ -105,46 +109,73 @@ Las fotos quedan en `redondo/fotos`.
 | Programa | Qué comprueba |
 | --- | --- |
 | `redondo/vuelta.py 9` | Da la vuelta al planeta sin soltar la W. El número es el rumbo: 9 pasa junto a los dos polos |
-| `redondo/puntos.py` | Que se quede de pie en los 116 puntos de aparición. Solo muestra los malos |
+| `redondo/puntos.py` | Que se quede de pie en cada punto de aparición. Solo muestra los malos |
 | `redondo/pelea.py "El Refugio"` | Combo, poderes, furia, esquives, guardia, fijar, muerte y vuelta |
-| `redondo/teclado.py`, `celular.py`, `mando.py` | Caminar, cámara y botones con cada uno |
-| `redondo/banda.py esquivas` | Que cada ataque de El Casero se pueda evitar. Sin nada más, dice qué otras pruebas de enemigos, jefe y sueros hay |
-| `redondo/dos.py` | Dos jugadores en el norte y en el sur, y contra El Casero: que las dos pantallas muestren lo mismo. Usa mucha memoria |
+| `redondo/agilidad.py` | Esquives que rodean, saltos de pared y trepar |
+| `redondo/teclado.py`, `mando.py` | Caminar, cámara y botones con cada uno |
+| `redondo/celular.py iphone_16` | Lo mismo en un aparato táctil simulado; sin nada más, un celular Samsung |
+| `redondo/sube_cima.py` | Subir a pie a la cima de El Núcleo |
+| `redondo/carga.py` | Que nadie atraviese el planeta si el suelo tarda en cargar |
+| `redondo/aguante.py minutos=9` | Una partida larga: que la memoria, las piezas del mundo y los cuadros por segundo no se vayan |
 | `redondo/rinde.py "Ciudad Doble"` | Cuadros por segundo |
+| `redondo/quiebra.py`, `redondo/rompe.py Pino1` | Lo que se rompe del mapa, a golpes de verdad, y cómo se ve y vuelve |
+| `redondo/dos.py golpes jefe` | Dos jugadores: que las dos pantallas muestren lo mismo. Usa mucha memoria. Sus partes están al inicio del archivo; con más de cinco a la vez tarda varios minutos |
+| `redondo/dos.py paz` | Que ningún poder hiera a otro jugador en la ciudad segura, y fuera sí. Tarda unos minutos |
+| `redondo/cierra.py` | Cierra las tres ventanas de `dos.py` si se quedaron abiertas |
 | `final.py` | Que el código en disco y en Studio sea el mismo |
+
+De los enemigos y los jefes:
+
+| Programa | Qué comprueba |
+| --- | --- |
+| `redondo/tropa.py` | Cada uno contra un muñeco en su tierra: si pisa bien, si usa todos sus ataques y cuánto pega |
+| `redondo/sitios.py`, `redondo/puestos.py` | El suelo de cada campamento, y que nadie se caiga ni se hunda al ponerlos a todos |
+| `redondo/fases.py` | Que cada jefe pida ayuda, se enfurezca, caiga, deje lo suyo y vuelva |
+| `redondo/final_jefe.py` | La pelea con El Remendón, desde arrancar la aguja |
+| `redondo/defensa.py Thor:2` | Que un ataque se pueda esquivar, contra el jugador de verdad |
+| `redondo/robot.py "El Orden:112,112"` | Un robot que pelea con teclado y ratón, para medir la dificultad |
+| `redondo/accion.py salida Thor:2`, `redondo/retrato.py salida Thor` | Fotos de un ataque y de cada uno en su tierra |
+| `redondo/jefes.py` | Una foto de cada jefe donde espera a la gente |
+| `redondo/caida.py Raptor` | Cómo cae el cuerpo |
+| `redondo/banda.py esquivas` | Lo mismo para la banda de El Casero. Sin nada más, dice qué otras pruebas hay |
+
+De lo que se gana:
+
+| Programa | Qué comprueba |
+| --- | --- |
+| `redondo/poderes.py salida Derrumbe` | Un poder contra el muñeco: fotos, daño y si lo tumba |
+| `redondo/premios.py`, `redondo/botin.py` | Aprender un poder, cambiarlo en la barra y qué deja cada jefe |
+| `redondo/armas.py Hacha` | Recoger un arma, cómo queda en la mano y sus golpes |
+| `redondo/bandos.py` | Las banderas, el escuadrón y la conquista de una tierra |
+| `redondo/tributo.py` | El frasco que deja una tierra conquistada, y perderla |
+| `redondo/misiones.py` | Hablar con cada persona de la fogata y cumplir lo que pide. Con `contrarias`, aceptar las dos que se pelean |
+| `redondo/guardado.py` | El guardado, con un almacén de mentira |
 
 Las pruebas de cuando era plano están en `../respaldo/planeta-plano/pruebas`.
 
-## Criaturas (a medias desde el 26 de diciembre de 2026)
+## Criaturas
 
-En `criaturas/` se hacen los enemigos de las otras siete tierras. Todavía no hay ninguno dentro del juego, y `src/` no
-se ha tocado. Los modelos salen del generador gratis de Studio y quedan en la cuenta Jeremy6789Go, porque el rol
-Admins del grupo no deja subir. Van con `PYTHONPATH="ensayo;planeta;redondo;criaturas;."` y Studio abierto.
+Los enemigos que no son de la banda, la gente de la fogata, las armas y lo que se arranca o se lanza salieron del
+generador gratis de Studio. Los modelos están en la cuenta Jeremy6789Go, porque el rol Admins del grupo no deja subir.
+Studio tiene que estar abierto.
 
 | Programa | Qué hace |
 | --- | --- |
-| `pide.py pedidos3.json 4` | Pide a Studio los modelos que falten, cuatro como mucho. Más de diez seguidos los rechaza |
-| `recoge.py pedidos3.json 30` | Recoge los que ya salieron, baja su malla a `mallas/` y anota sus números en la lista |
+| `pide.py pedidos7.json 4` | Pide a Studio los modelos que falten, cuatro como mucho. Más de diez seguidos los rechaza |
+| `recoge.py pedidos7.json 30` | Recoge los que ya salieron, baja su malla a `mallas/` y anota sus números en la lista |
 | `galeria.py salida 6 0,35,90 Lobo` | Fotos de cada modelo |
 | `revisa.py salida Lobo Thor` | Dibuja los huesos, el reposo y una zancada. No necesita Studio |
 | `humano.py Lobo` | Le pone 15 huesos, lo sube y lo arma en `ServerStorage.Criaturas` |
-| `mira.py salida Zombi 913376220@0.15` | Fotos con una animación de Roblox puesta |
+| `animal.py sube Raptor` | Lo mismo para los que no caminan como una persona |
+| `mira.py salida Lobo 913376220@0.15` | Fotos con una animación de Roblox puesta |
+| `arma_todo.py`, `arma_objetos.py` | Vuelven a armar en Studio lo que ya está subido, sin subirlo otra vez |
 
-Las marcas que se corrigen a mano están en `marcas.json`. Solo el Zombi tiene ya sus huesos subidos (malla
-126970353536286) y corre con la animación normal de Roblox.
-
-Tierras: zombis en la de los Que Vuelven, colosos y dinosaurios en la Arena de los Colosos, máquinas en El Orden,
-nórdicos en las Cumbres del Trueno, simbiontes en la Provincia en Cuarentena, titanes en El Hueco, y Pie Grande y los
-demás monstruos en el Bosque de los Osos.
-
-Falta: los modelos sin `mesh` en `pedidos1.json` y `pedidos3.json`, a Thor quitarle la capa roja, los huesos de todos
-menos el Zombi (alas de la Valquiria, cuatro patas y dinosaurios aparte), y el código: `Personajes`, `Poses`, la lista
-de enemigos, los campamentos y los ataques nuevos.
+Las marcas que se corrigen a mano están en `marcas.json`, y lo ya subido, en `armados.json`. Para borrar un modelo del
+juego basta con quitarlo de `ServerStorage.Criaturas`; de la cuenta no se borra solo.
 
 ## Qué falta
 
-- Enemigos y jefes en los demás continentes. Solo Metrópolis Rota tiene; hay siete tierras a medias, ver «Criaturas».
-- Misiones y botín. De momento solo hay tres sueros.
+- Probar el guardado con los servidores de Roblox. Con `guardado.py` funciona, pero contra un almacén de mentira.
 - Prueba con cuatro personas por internet, y en un celular y un mando reales.
 - Repetir «Rehacerlo entero» con estos programas: se hizo una sola vez, el 24 de diciembre de 2026, y después se
   ordenaron en esta carpeta.

@@ -101,6 +101,7 @@ local POSES: { [string]: any } = {
 	},
 	Cuchillada1 = { -- con el brazo entero, de lado a lado
 		Duracion = 0.46,
+		Pega = 0.16,
 		Cuadros = {
 			{ T = 0.07, Root = { 0, -16, 0 }, Waist = { 4, -44, 0 }, Neck = { 0, 40, 0 }, RightShoulder = { 84, 0, 84 }, RightElbow = { 24, 0, 0 }, LeftShoulder = { 34, 0, -14 }, LeftElbow = { 54, 0, 0 } },
 			{ T = 0.16, Root = { -8, 14, 0 }, Waist = { -12, 42, 0 }, Neck = { 0, -30, 0 }, RightShoulder = { 88, 0, -8 }, RightElbow = { 0, 0, 0 }, LeftShoulder = { -26, 0, -34 }, LeftElbow = { 24, 0, 0 } },
@@ -109,6 +110,7 @@ local POSES: { [string]: any } = {
 	},
 	Cuchillada3 = { -- las dos hojas cruzadas desde arriba
 		Duracion = 0.7,
+		Pega = 0.18,
 		Cuadros = {
 			{ T = 0.1, Waist = { 16, 0, 0 }, Neck = { 8, 0, 0 }, RightShoulder = { 168, 0, 34 }, RightElbow = { 34, 0, 0 }, LeftShoulder = { 168, 0, -34 }, LeftElbow = { 34, 0, 0 } },
 			{ T = 0.18, Root = { -12, 0, 0 }, Waist = { -30, 0, 0 }, Neck = { 20, 0, 0 }, RightShoulder = { 64, 0, -30 }, RightElbow = { 0, 0, 0 }, LeftShoulder = { 64, 0, 30 }, LeftElbow = { 0, 0, 0 } },
@@ -117,6 +119,7 @@ local POSES: { [string]: any } = {
 	},
 	Hachazo1 = {
 		Duracion = 0.48,
+		Pega = 0.17,
 		Cuadros = {
 			{ T = 0.08, Root = { 0, -10, 0 }, Waist = { 12, -30, 0 }, RightShoulder = { 164, 0, 34 }, RightElbow = { 62, 0, 0 }, LeftShoulder = { 60, 0, 8 }, LeftElbow = { 50, 0, 0 } },
 			{ T = 0.17, Root = { -10, 12, 0 }, Waist = { -28, 34, 0 }, RightShoulder = { 60, 0, -16 }, RightElbow = { 6, 0, 0 }, LeftShoulder = { -22, 0, -22 }, LeftElbow = { 46, 0, 0 } },
@@ -125,6 +128,7 @@ local POSES: { [string]: any } = {
 	},
 	Hachazo2 = { -- de revés
 		Duracion = 0.48,
+		Pega = 0.17,
 		Cuadros = {
 			{ T = 0.08, Root = { 0, 12, 0 }, Waist = { -4, 44, 0 }, Neck = { 0, -34, 0 }, RightShoulder = { 74, 0, -52 }, RightElbow = { 66, 0, 0 }, LeftShoulder = { 20, 0, -30 }, LeftElbow = { 40, 0, 0 } },
 			{ T = 0.17, Root = { -6, -12, 0 }, Waist = { -8, -34, 0 }, Neck = { 0, 30, 0 }, RightShoulder = { 84, 0, 66 }, RightElbow = { 4, 0, 0 }, LeftShoulder = { 34, 0, 6 }, LeftElbow = { 54, 0, 0 } },
@@ -133,10 +137,38 @@ local POSES: { [string]: any } = {
 	},
 	Hachazo3 = {
 		Duracion = 0.74,
+		Pega = 0.18,
 		Cuadros = {
 			{ T = 0.1, Root = { 6, 0, 0 }, Waist = { 22, -10, 0 }, Neck = { 12, 0, 0 }, RightShoulder = { 184, 0, 10 }, RightElbow = { 72, 0, 0 }, LeftShoulder = { 156, 0, 26 }, LeftElbow = { 66, 0, 0 } },
 			{ T = 0.18, Root = { -14, 0, 0 }, Waist = { -42, 8, 0 }, Neck = { 24, 0, 0 }, RightShoulder = { 54, 0, -8 }, RightElbow = { 4, 0, 0 }, LeftShoulder = { 54, 0, 16 }, LeftElbow = { 14, 0, 0 } },
 			{ T = 0.42, Root = { -14, 0, 0 }, Waist = { -44, 8, 0 }, Neck = { 24, 0, 0 }, RightShoulder = { 48, 0, -10 }, RightElbow = { 4, 0, 0 }, LeftShoulder = { 48, 0, 16 }, LeftElbow = { 14, 0, 0 } },
+		},
+	},
+	Lanzazo1 = { -- con el asta pegada al brazo
+		Duracion = 0.46,
+		Pega = 0.17,
+		Cuadros = {
+			{ T = 0.08, Root = { 2, -14, 0 }, Waist = { 4, -36, 0 }, Neck = { 0, 34, 0 }, RightShoulder = { -26, 0, 20 }, RightElbow = { 104, 0, 0 }, RightWrist = { -74, 0, 0 }, LeftShoulder = { 66, 0, 10 }, LeftElbow = { 34, 0, 0 } },
+			{ T = 0.17, Root = { -14, 12, 0 }, Waist = { -8, 34, 0 }, Neck = { 10, -26, 0 }, RightShoulder = { 100, 0, 22 }, RightElbow = { 2, 0, 0 }, RightWrist = { -86, 0, 0 }, LeftShoulder = { -36, 0, -20 }, LeftElbow = { 30, 0, 0 } },
+			{ T = 0.28, Root = { -14, 12, 0 }, Waist = { -8, 36, 0 }, Neck = { 10, -28, 0 }, RightShoulder = { 100, 0, 22 }, RightElbow = { 2, 0, 0 }, RightWrist = { -86, 0, 0 }, LeftShoulder = { -36, 0, -20 }, LeftElbow = { 30, 0, 0 } },
+		},
+	},
+	Lanzazo2 = { -- más bajo, dando un paso
+		Duracion = 0.46,
+		Pega = 0.17,
+		Cuadros = {
+			{ T = 0.08, Root = { 6, -20, 0 }, Waist = { 6, -40, 0 }, Neck = { 0, 44, 0 }, RightShoulder = { -40, 0, 14 }, RightElbow = { 96, 0, 0 }, RightWrist = { -62, 0, 0 }, LeftShoulder = { 50, 0, 20 }, LeftElbow = { 60, 0, 0 }, RightHip = { 34, 0, 0 }, RightKnee = { -50, 0, 0 } },
+			{ T = 0.17, Root = { -20, 16, 0, -0.35 }, Waist = { -10, 32, 0 }, Neck = { 22, -34, 0 }, RightShoulder = { 84, 0, 18 }, RightElbow = { 2, 0, 0 }, RightWrist = { -84, 0, 0 }, LeftShoulder = { -50, 0, -26 }, LeftElbow = { 20, 0, 0 }, RightHip = { 66, 0, 0 }, RightKnee = { -56, 0, 0 }, LeftHip = { -20, 0, 0 }, LeftKnee = { -14, 0, 0 } },
+			{ T = 0.28, Root = { -20, 16, 0, -0.35 }, Waist = { -10, 34, 0 }, Neck = { 22, -36, 0 }, RightShoulder = { 84, 0, 18 }, RightElbow = { 2, 0, 0 }, RightWrist = { -84, 0, 0 }, LeftShoulder = { -50, 0, -26 }, LeftElbow = { 20, 0, 0 }, RightHip = { 66, 0, 0 }, RightKnee = { -56, 0, 0 }, LeftHip = { -20, 0, 0 }, LeftKnee = { -14, 0, 0 } },
+		},
+	},
+	Lanzazo3 = { -- a fondo, con todo el cuerpo detrás
+		Duracion = 0.74,
+		Pega = 0.18,
+		Cuadros = {
+			{ T = 0.1, Root = { 10, -26, 0 }, Waist = { 8, -46, 0 }, Neck = { 0, 56, 0 }, RightShoulder = { -52, 0, 26 }, RightElbow = { 112, 0, 0 }, RightWrist = { -60, 0, 0 }, LeftShoulder = { 78, 0, 26 }, LeftElbow = { 20, 0, 0 }, RightHip = { 50, 0, 0 }, RightKnee = { -70, 0, 0 } },
+			{ T = 0.18, Root = { -30, 20, 0, -0.5 }, Waist = { -12, 40, 0 }, Neck = { 32, -46, 0 }, RightShoulder = { 116, 0, 26 }, RightElbow = { 0, 0, 0 }, RightWrist = { -86, 0, 0 }, LeftShoulder = { -62, 0, -24 }, LeftElbow = { 10, 0, 0 }, RightHip = { 78, 0, 0 }, RightKnee = { -56, 0, 0 }, LeftHip = { -30, 0, 0 }, LeftKnee = { -10, 0, 0 } },
+			{ T = 0.44, Root = { -30, 20, 0, -0.5 }, Waist = { -12, 42, 0 }, Neck = { 32, -48, 0 }, RightShoulder = { 116, 0, 26 }, RightElbow = { 0, 0, 0 }, RightWrist = { -86, 0, 0 }, LeftShoulder = { -62, 0, -24 }, LeftElbow = { 10, 0, 0 }, RightHip = { 78, 0, 0 }, RightKnee = { -56, 0, 0 }, LeftHip = { -30, 0, 0 }, LeftKnee = { -10, 0, 0 } },
 		},
 	},
 	Mordisco1 = {

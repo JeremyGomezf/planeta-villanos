@@ -1,4 +1,5 @@
-import sys,os; os.environ["SIGUE"]="1"; os.chdir("C:/Users/Jeremy/Repositorios/planeta-villanos/taller-planeta"); sys.path[:0]=["redondo","ensayo","planeta","."]
+"""Mide sonidos de la biblioteca de Roblox antes de usarlos: cuánto duran, dónde suenan más fuerte y a qué volumen. Uso: oye.py número …"""
+import sys,os; os.environ["SIGUE"]="1"; sys.path[:0]=["redondo","ensayo","planeta","."]
 from ayuda import *
 r,g=juega(); ids=sys.argv[1:]
 print(g.cl('''local ids={'''+",".join(ids)+'''} local S={} for _,i in ids do local s=Instance.new("Sound") s.SoundId="rbxassetid://"..i s.Volume=.5 s.Parent=game:GetService("SoundService") S[#S+1]=s end

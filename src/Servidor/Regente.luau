@@ -8,23 +8,26 @@ local Esfera = require(Compartido:WaitForChild("Esfera"))
 local Estado = require(Compartido:WaitForChild("Estado"))
 local Zonas = require(Compartido:WaitForChild("Zonas"))
 local Avisos = require(script.Parent.Avisos)
-local Banda = require(script.Parent.Banda)
 local Combatiente = require(script.Parent.Combatiente)
+local Enemigos = require(script.Parent.Enemigos)
 local IA = require(script.Parent.IA)
 local Personajes = require(script.Parent.Personajes)
 local Tecnicas = require(script.Parent.Tecnicas)
 
 type Combatiente = Combatiente.Combatiente
 
-local DESPIERTA = 55 -- a esta distancia nota a quien se acerca
-local ARENA = 100 -- lo más que se aleja de su lugar
-local CERCA = 9 -- a esta distancia ya no camina hacia su rival
-local OLVIDA = 25 -- segundos sin rivales para volver a su sitio y curarse: da tiempo a morir y regresar
+local ARENA = 100 -- lo más que se aleja de su lugar, si no tiene otra
+local DESPIERTA = 0.55 -- a qué parte de esa distancia nota a quien se acerca
+local CERCA = 9 -- a esta distancia ya no camina hacia su rival; los grandes, a más
+local OLVIDA = 25 -- segundos sin rivales para volver a su sitio y curarse, si no dice otra cosa: da
+-- tiempo a morir y regresar
 local INSISTE = 7 -- segundos que persigue al mismo antes de elegir otra vez
 local APURO = 0.7 -- furioso, descansa y recarga en este porcentaje del tiempo
+local PERDIDO = 20 -- segundos intentando volver a su lugar: si no lo logra, aparece en él
 
-local PEDIR_AYUDA = { Pose = "Llamar", Sonido = "Llaves", Aviso = 0.9, Recuperacion = 0.4 }
-local ENFURECERSE = { Pose = "Desatar", Sonido = "Furia", Aviso = 0.9, Recuperacion = 0.3 }
+-- Cómo pide ayuda y cómo se enfurece quien no diga otra cosa.
+local LLAMAR = { Pose = "Llamar", Sonido = "Llaves" }
+local ENFURECER = { Pose = "Desatar", Sonido = "Furia" }
 
 local Regente = {}
 
@@ -39,19 +42,27 @@ local function humear(c: Combatiente): ParticleEmitter
 	humo.Lifetime = NumberRange.new(0.6, 1.1)
 	humo.Rate = 18
 	humo.SpreadAngle = Vector2.new(40, 40)
-	humo.Parent = c.Modelo:FindFirstChild("UpperTorso")
+	humo.Parent = c.Modelo:FindFirstChild("UpperTorso") or c.Raiz
 	return humo
 end
 
--- Pelea hasta morir. Devuelve a los jugadores que participaron.
-function Regente.Pelear(c: Combatiente, miembro: Banda.Miembro, centro: Vector3): { Player }
+-- Pelea hasta morir. Devuelve a los jugadores que participaron. "enMedio" es para quien sigue a
+-- otro en la misma pelea: ya llega despierto y, si se van todos, se retira y no devuelve nada.
+function Regente.Pelear(
+	c: Combatiente,
+	miembro: Enemigos.Miembro,
+	centro: Vector3,
+	enMedio: boolean?
+): { Player }?
 	local cuerpo, ir = Cuerpo.De(c.Modelo), IA.Rumbo(c)
+	local arena, olvida = miembro.Arena or ARENA, miembro.Olvida or OLVIDA
+	local cerca = CERCA + math.max(c.Raiz.Size.X / 2 - 1.5, 0)
 	local vida = c.Humanoide.MaxHealth
 	local humo = humear(c)
-	local furioso, despierto = false, false
+	local furioso, despierto = false, enMedio == true
 	local ayudas = 0
 	local ayudantes: { Combatiente } = {}
-	local vistoA = os.clock()
+	local vistoA, vuelveDesde = os.clock(), nil :: number?
 	local rival: Combatiente?, cambiaA = nil, 0
 	local descansaHasta = 0
 
@@ -59,7 +70,7 @@ function Regente.Pelear(c: Combatiente, miembro: Banda.Miembro, centro: Vector3)
 	local function rivales(): { Combatiente }
 		local lista = {}
 		for _, otro in Combatiente.Rivales(c) do
-			if (otro.Raiz.Position - centro).Magnitude < ARENA then
+			if (otro.Raiz.Position - centro).Magnitude < arena then
 				table.insert(lista, otro)
 			end
 		end
@@ -104,22 +115,37 @@ function Regente.Pelear(c: Combatiente, miembro: Banda.Miembro, centro: Vector3)
 		end
 	end
 
+	-- Un gesto que no pega.
+	local function gesto(como: any, recuperacion: number): boolean
+		return Tecnicas.Avisar(c, {
+			Pose = como.Pose,
+			Sonido = como.Sonido,
+			Aviso = 0.9,
+			Recuperacion = recuperacion,
+		})
+	end
+
 	local function pedirAyuda()
 		ayudas += 1
-		if not Tecnicas.Avisar(c, PEDIR_AYUDA) then
+		if not gesto(miembro.Llamar or LLAMAR, 0.4) then
 			return
 		end
-		for i, quien in miembro.Refuerzos do
-			local giro = 2 * math.pi * (i + math.random()) / #miembro.Refuerzos
-			local punto = (Esfera.Marco(centro) * CFrame.Angles(0, giro, 0) * CFrame.new(0, 0, 38)).Position
-			local suelo = Zonas.Suelo(punto + Esfera.Arriba(punto) * 6, 16)
-			local lugar = if suelo then suelo + Esfera.Arriba(suelo) * 3.5 else centro
-			local ayudante = Personajes.Crear(Banda[quien].Diseno, Esfera.Marco(lugar, centro - lugar))
+		-- Siempre los mismos o, si tiene varios grupos, uno distinto cada vez.
+		local quienes = miembro.Refuerzos
+		if type(quienes[1]) == "table" then
+			quienes = quienes[(ayudas - 1) % #quienes + 1]
+		end
+		for i, quien in quienes do
+			local giro = 2 * math.pi * (i + math.random()) / #quienes
+			local punto = (Esfera.Marco(centro) * CFrame.Angles(0, giro, 0) * CFrame.new(0, 0, arena * 0.38)).Position
+			local suelo = Zonas.Suelo(punto + Esfera.Arriba(punto) * 6, 16) or Zonas.Suelo(centro, 16) or centro
+			local lugar = suelo + Esfera.Arriba(suelo) * (Personajes.Altura(Enemigos[quien].Diseno) + 0.5)
+			local ayudante = Personajes.Crear(Enemigos[quien].Diseno, Esfera.Marco(lugar, centro - lugar))
 			if ayudante then
 				Avisos.Efecto("Llegada", { Posicion = lugar })
 				table.insert(ayudantes, ayudante)
-				local forma = table.clone(Banda[quien].Forma :: IA.Comportamiento)
-				forma.Radio, forma.Correa = ARENA, ARENA * 1.3
+				local forma = table.clone(Enemigos[quien].Forma :: IA.Comportamiento)
+				forma.Radio, forma.Correa = arena, arena * 1.3
 				forma.Centro = function()
 					return centro
 				end
@@ -132,19 +158,28 @@ function Regente.Pelear(c: Combatiente, miembro: Banda.Miembro, centro: Vector3)
 		end
 	end
 
-	local function atacar(lista: { Combatiente })
-		local cerca = lista[1]
+	-- Primero, a los que están en pie: a quien está en el suelo le da tiempo de levantarse.
+	local function atacar(todos: { Combatiente })
+		local lista = {}
+		for _, otro in todos do
+			if Estado.Expuesto(otro.Modelo) then
+				table.insert(lista, otro)
+			end
+		end
+		local hayQuien = #lista > 0
+		lista = if hayQuien then lista else todos
+		local vecino = lista[1]
 		if not rival or not table.find(lista, rival) or os.clock() > cambiaA then
-			rival, cambiaA = cerca, os.clock() + INSISTE
+			rival, cambiaA = vecino, os.clock() + INSISTE
 		end
 		local objetivo = (rival :: Combatiente).Raiz
 		-- A quien se le pega al cuerpo no lo ignora por perseguir a otro.
-		if Esfera.Hacia(c.Raiz.Position, cerca.Raiz.Position).Magnitude < CERCA then
-			objetivo = cerca.Raiz
+		if Esfera.Hacia(c.Raiz.Position, vecino.Raiz.Position).Magnitude < cerca then
+			objetivo = vecino.Raiz
 		end
 		local distancia = Esfera.Hacia(c.Raiz.Position, objetivo.Position).Magnitude
 		local tecnica = nil
-		if os.clock() >= descansaHasta then
+		if hayQuien and os.clock() >= descansaHasta then
 			local lejano = lista[#lista].Raiz
 			local aLoLejos = Esfera.Hacia(c.Raiz.Position, lejano.Position).Magnitude
 			tecnica = Tecnicas.Elegir(c, miembro.Tecnicas, distancia)
@@ -161,7 +196,7 @@ function Regente.Pelear(c: Combatiente, miembro: Banda.Miembro, centro: Vector3)
 			local prisa = if furioso then APURO else 1
 			c.Listas[tecnica] = Estado.Ahora() + tecnica.Enfriamiento * prisa
 			descansaHasta = os.clock() + miembro.Descanso * prisa
-		elseif distancia > CERCA then
+		elseif distancia > cerca or Zonas.HayPared(c.Raiz.Position, objetivo.Position) then
 			ir(objetivo.Position)
 		else
 			cuerpo.Destino, cuerpo.Direccion = nil, Vector3.zero
@@ -173,27 +208,37 @@ function Regente.Pelear(c: Combatiente, miembro: Banda.Miembro, centro: Vector3)
 		cuerpo.Mirar = nil
 		local lista = rivales()
 		if not despierto then
-			local cerca = lista[1]
+			local vecino = lista[1]
 			despierto = Estado.Ahora() - c.MomentoAtacado < 1
-				or (cerca ~= nil and (cerca.Raiz.Position - c.Raiz.Position).Magnitude < DESPIERTA)
+				or (vecino ~= nil and (vecino.Raiz.Position - c.Raiz.Position).Magnitude < arena * DESPIERTA)
 			vistoA = os.clock()
 		end
 		if not despierto or #lista == 0 then
-			if despierto and os.clock() - vistoA > OLVIDA then
+			if despierto and os.clock() - vistoA > olvida then
 				calmarse()
+				if enMedio then
+					return nil
+				end
 			end
-			if (not despierto or os.clock() - vistoA > 3) and (centro - c.Raiz.Position).Magnitude > 8 then
+			if (not despierto or os.clock() - vistoA > 3) and (centro - Zonas.Parado(c.Modelo)).Magnitude > 8 then
 				ir(centro)
+				vuelveDesde = vuelveDesde or os.clock()
+				if os.clock() - vuelveDesde > PERDIDO then
+					local alto = Personajes.Altura(miembro.Diseno) - 2.5
+					c.Modelo:PivotTo(Esfera.Marco(centro + Esfera.Arriba(centro) * alto))
+				end
+			else
+				vuelveDesde = nil
 			end
 		else
-			vistoA = os.clock()
+			vistoA, vuelveDesde = os.clock(), nil
 			crecer()
 			if Estado.Libre(c.Modelo) then
 				local parte = c.Humanoide.Health / c.Humanoide.MaxHealth
 				if parte < miembro.Furioso and not furioso then
 					furioso = true
 					humo.Enabled = true
-					Tecnicas.Avisar(c, ENFURECERSE)
+					gesto(miembro.Enfurecer or ENFURECER, 0.3)
 				elseif miembro.Ayuda[ayudas + 1] and parte < miembro.Ayuda[ayudas + 1] then
 					pedirAyuda()
 				else

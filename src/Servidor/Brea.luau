@@ -167,7 +167,7 @@ return {
 				Desde = 16,
 				Hasta = 36,
 				Radio = 38,
-				Angulo = 50,
+				Angulo = 40,
 				Dano = 8,
 				Aturdir = 1,
 				Atrae = 0.4,

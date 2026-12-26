@@ -5,6 +5,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Compartido = ReplicatedStorage:WaitForChild("Compartido")
 local Ajustes = require(Compartido:WaitForChild("Ajustes"))
+local Armas = require(Compartido:WaitForChild("Armas"))
 local Esfera = require(Compartido:WaitForChild("Esfera"))
 local Estado = require(Compartido:WaitForChild("Estado"))
 local Zonas = require(Compartido:WaitForChild("Zonas"))
@@ -13,6 +14,7 @@ local Avisos = require(script.Parent.Avisos)
 local Combatiente = require(script.Parent.Combatiente)
 local Dano = require(script.Parent.Dano)
 local Derribo = require(script.Parent.Derribo)
+local Rompible = require(script.Parent.Rompible)
 
 type Combatiente = Combatiente.Combatiente
 
@@ -36,14 +38,11 @@ local function conectar(
 	tipo: string,
 	numero: number?
 )
-	local golpe = Ajustes.Golpe
+	local golpe, arma = Armas.Golpe(c.Modelo), Armas.De(c.Modelo)
 	local remate = if combo == 4 then Ajustes.Remate[tipo] else nil
 	local bloqueado = false
 	local desde = if numero then Zonas.Puno(c.Modelo, direccion) else vista.Desde
-	local caja, altura = golpe.Caja, 0
-	if tipo == "Abajo" then
-		caja, altura = golpe.CajaAbajo, golpe.AlturaAbajo
-	end
+	local caja, altura = Armas.Caja(c.Modelo, combo, tipo)
 
 	local function golpear(objetivo: Combatiente)
 		local resultado
@@ -57,7 +56,7 @@ local function conectar(
 				Origen = vista.Desde,
 				Derribo = remate.Derribo,
 				Empuje = direccion * remate.Lejos + Esfera.Arriba(objetivo.Raiz.Position) * sube,
-				RompeGuardia = remate.RompeGuardia,
+				RompeGuardia = remate.RompeGuardia or (arma ~= nil and arma.RompeGuardia),
 				PegaEnSuelo = remate.PegaEnSuelo,
 				Fuerte = true,
 			})
@@ -88,6 +87,11 @@ local function conectar(
 			golpear(objetivo)
 		end
 	end
+	if remate and c.Jugador then
+		-- Lo que tenga delante y también lo que esté pisando.
+		local delante = vista.Desde + direccion * 3.5
+		Rompible.Golpear(delante - Esfera.Arriba(delante), 5, vista.Desde)
+	end
 	if tipo == "Abajo" then
 		local lugar = vista.Desde + direccion * 3
 		local suelo = workspace:Raycast(lugar, Esfera.Arriba(lugar) * -14, Estado.SoloMapa())
@@ -99,7 +103,7 @@ end
 
 -- "desde" es dónde estaba al golpear, para saber si iba por el aire.
 function Golpes.Golpear(c: Combatiente, direccion: Vector3, tipo: string, momento: number, desde: Vector3): boolean
-	local golpe = Ajustes.Golpe
+	local golpe = Armas.Golpe(c.Modelo)
 	if not puedeAtacar(c) or momento < c.SiguienteGolpe - TOLERANCIA then
 		return false
 	end
@@ -143,7 +147,7 @@ function Golpes.Esquivar(c: Combatiente, tipo: string, direccion: Vector3, momen
 	if momento < (c.Modelo:GetAttribute(nombre) or 0) - TOLERANCIA then
 		return
 	end
-	c.Modelo:SetAttribute(nombre, momento + esquive.Enfriamiento * Estado.Suero(c.Modelo, "Esquive"))
+	c.Modelo:SetAttribute(nombre, momento + esquive.Enfriamiento * Estado.Ventaja(c.Modelo, "Esquive"))
 	if tipo == "Frente" then
 		c.ImpulsoHasta = momento + esquive.Duracion + 0.2
 	end
@@ -171,10 +175,10 @@ function Golpes.Embestir(c: Combatiente, vista: Ataque.Vista, direccion: Vector3
 end
 
 function Golpes.Escapar(c: Combatiente, direccion: Vector3)
-	if not c.Derribado or not Combatiente.Vivo(c) or Estado.Activo(c.Modelo, "Listo_Escape") then
+	if not c.Derribado or not Combatiente.Vivo(c) or (c.Modelo:GetAttribute("Escape") or 0) < 100 then
 		return
 	end
-	c.Modelo:SetAttribute("Listo_Escape", Estado.Ahora() + Ajustes.Escape.Enfriamiento)
+	c.Modelo:SetAttribute("Escape", 0)
 	Derribo.Levantar(c, Ajustes.Escape.Intocable)
 	Avisos.Efecto("Escape", { Personaje = c.Modelo, Direccion = direccion })
 end

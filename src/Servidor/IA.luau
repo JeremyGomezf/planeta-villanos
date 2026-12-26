@@ -31,6 +31,7 @@ local DISTANCIA_GOLPE = 5.5
 local ARRINCONADO = 8
 local BUSCAR_PASO = 0.3 -- cada cuántos segundos busca cómo rodear un obstáculo
 local RODEO = 8 -- studs que mira hacia cada lado al rodearlo
+local ATASCO = 0.8 -- segundos sin avanzar para rodear algo que no vio
 
 local TURNOS = 2 -- cuántos de una banda atacan a la vez al mismo rival
 local RESPIRO = 1.4 -- segundos que lo dejan en paz después de derribarlo
@@ -67,37 +68,55 @@ local function elegir(c: Combatiente, centro: Vector3, forma: Comportamiento): B
 	return mejor
 end
 
--- Un punto cercano por donde se puede pasar: en línea recta o, si algo estorba, lo
--- menos desviado posible. "lado" es por dónde lo venía rodeando. Las rutas de Roblox
--- no sirven aquí porque solo entienden el "arriba" del mundo.
-local function rodear(desde: Vector3, destino: Vector3, lado: number): (Vector3, number)
-	local arriba = Esfera.Arriba(desde)
-	local recto = Esfera.Hacia(desde, destino)
-	if recto.Magnitude < 1 then
-		return destino, lado
-	end
-	for desvio = 0, 140, 35 do
+-- Si puede dar esos pasos: sin pared y sin caerse por un barranco.
+local function hayPaso(c: Combatiente, hacia: Vector3, lejos: number): boolean
+	local desde = c.Raiz.Position
+	return not Zonas.HayPared(desde, desde + hacia * lejos)
+		and not Zonas.HayBarranco(Zonas.Parado(c.Modelo) + hacia * lejos)
+end
+
+-- Un punto cercano por donde se puede pasar, lo menos desviado posible. "lado" es por dónde lo
+-- venía rodeando. Las rutas de Roblox no sirven aquí porque solo entienden el "arriba" del mundo.
+local function rodear(c: Combatiente, recto: Vector3, lado: number, minimo: number): (Vector3, number)
+	local desde = c.Raiz.Position
+	local arriba, lejos = Esfera.Arriba(desde), RODEO + c.Raiz.Size.X / 2
+	for desvio = minimo, 140, 35 do
 		for _, signo in { lado, -lado } do
-			local hacia = CFrame.fromAxisAngle(arriba, math.rad(desvio * signo)) * recto.Unit
-			if not Zonas.HayPared(desde, desde + hacia * RODEO) then
-				return desde + hacia * RODEO, if desvio > 0 then signo else lado
+			local hacia = CFrame.fromAxisAngle(arriba, math.rad(desvio * signo)) * recto
+			if hayPaso(c, hacia, lejos) then
+				return desde + hacia * lejos, if desvio > 0 then signo else lado
 			end
 		end
 	end
-	return destino, lado
+	return desde, lado
 end
 
 -- Devuelve cómo mandarlo a un sitio, rodeando lo que haya en medio.
 function IA.Rumbo(c: Combatiente): (Vector3) -> ()
 	local cuerpo = Cuerpo.De(c.Modelo)
 	local lado = if math.random() < 0.5 then 1 else -1
-	local buscaDesde = 0
+	local buscaDesde, llamado = 0, 0
+	local estaba, desdeCuando = c.Raiz.Position, 0
 	return function(destino: Vector3)
-		if not Zonas.HayPared(c.Raiz.Position, destino) then
+		local ahora, aqui = os.clock(), c.Raiz.Position
+		if ahora - llamado > 0.5 or (aqui - estaba).Magnitude > 1.5 or not Estado.Libre(c.Modelo) then
+			estaba, desdeCuando = aqui, ahora
+		end
+		llamado = ahora
+		local recto = Esfera.Hacia(aqui, destino)
+		local lejos = recto.Magnitude
+		local mira = math.min(lejos, RODEO + c.Raiz.Size.X / 2)
+		if lejos > 1 and ahora - desdeCuando > ATASCO then
+			-- Algo bajo lo frena: da un rodeo aunque parezca libre.
+			desdeCuando, buscaDesde = ahora, ahora + ATASCO
+			cuerpo.Destino, lado = rodear(c, recto.Unit, -lado, 70)
+		elseif ahora < buscaDesde then
+			return
+		elseif lejos < 1 or (not Zonas.HayPared(aqui, destino) and hayPaso(c, recto.Unit, mira)) then
 			cuerpo.Destino = destino
-		elseif os.clock() >= buscaDesde then
-			buscaDesde = os.clock() + BUSCAR_PASO
-			cuerpo.Destino, lado = rodear(c.Raiz.Position, destino, lado)
+		else
+			buscaDesde = ahora + BUSCAR_PASO
+			cuerpo.Destino, lado = rodear(c, recto.Unit, lado, 0)
 		end
 	end
 end
@@ -158,7 +177,7 @@ function IA.Pelear(c: Combatiente, forma: Comportamiento)
 			ir(meta)
 		else
 			local hacia = Esfera.Hacia(c.Raiz.Position, meta).Unit
-			if Zonas.HayPared(c.Raiz.Position, c.Raiz.Position + hacia * 4) then
+			if not hayPaso(c, hacia, 4) then
 				lado = -lado
 			end
 			cuerpo.Destino, cuerpo.Direccion = nil, hacia * 0.4
@@ -211,16 +230,20 @@ function IA.Pelear(c: Combatiente, forma: Comportamiento)
 			elseif Estado.Libre(c.Modelo) then
 				local separacion = Esfera.Hacia(c.Raiz.Position, rival.Position)
 				local distancia = separacion.Magnitude
-				local espera = ahora < descansaHasta or (forma.Distante and distancia > ARRINCONADO)
-				local tecnica = if forma.Tecnicas and ahora >= descansaHasta
+				local expuesto = Estado.Expuesto(rival.Parent :: Model)
+				local espera = ahora < descansaHasta
+					or not expuesto
+					or (forma.Distante and distancia > ARRINCONADO)
+				local tecnica = if forma.Tecnicas and expuesto and ahora >= descansaHasta
 					then Tecnicas.Elegir(c, forma.Tecnicas, distancia)
 					else nil
-				if tecnica and not Zonas.HayPared(c.Raiz.Position, rival.Position) then
+				local tapado = Zonas.HayPared(c.Raiz.Position, rival.Position)
+				if tecnica and not tapado then
 					Tecnicas.Usar(c, tecnica, rival)
 					descansaHasta = Estado.Ahora() + forma.Descanso
 				elseif forma.Ronda and (espera or not pedirTurno(c, rival)) then
 					rondar(rival)
-				elseif distancia > alcance then
+				elseif distancia > alcance or tapado then
 					ir(rival.Position)
 				elseif distancia > 0.1 then
 					pegar(rival, separacion.Unit)

@@ -1,5 +1,6 @@
 -- Las piezas con que se arman los poderes. Cada una recibe quién lo lanza, los
 -- números del poder, el punto al que apuntó y lo que vio al lanzarlo (ver Ataque).
+-- Las que no están aquí son las mismas de los enemigos (ver Formas).
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Compartido = ReplicatedStorage:WaitForChild("Compartido")
@@ -12,8 +13,12 @@ local Ataque = require(script.Parent.Ataque)
 local Avisos = require(script.Parent.Avisos)
 local Combatiente = require(script.Parent.Combatiente)
 local Dano = require(script.Parent.Dano)
+local Enemigos = require(script.Parent.Enemigos)
+local Formas = require(script.Parent.Formas)
 local IA = require(script.Parent.IA)
+local Perfiles = require(script.Parent.Perfiles)
 local Personajes = require(script.Parent.Personajes)
+local Rompible = require(script.Parent.Rompible)
 
 type Combatiente = Combatiente.Combatiente
 
@@ -30,6 +35,7 @@ function Pieza.Rayo(c: Combatiente, poder: Poderes.Poder, objetivo: Vector3, vis
 		Hasta = final,
 		Color = poder.Color,
 	})
+	Rompible.Golpear(final, 5, origen)
 	for _, enemigo in Dano.EnLinea(c, vista, { origen, final }, poder.Radio) do
 		local arriba = Esfera.Arriba(enemigo.Raiz.Position)
 		Dano.Golpear(c, enemigo, {
@@ -116,6 +122,14 @@ function Pieza.Impulso(c: Combatiente, poder: Poderes.Poder, objetivo: Vector3, 
 	local origen = vista.Desde
 	local camino = Zonas.Avance(origen, objetivo, poder.Alcance)
 	local final = camino[#camino]
+	if poder.Vuelve and c.Jugador and not c.Vuelta then
+		local hasta = Estado.Ahora() + poder.Vuelve
+		c.Vuelta = { Poder = poder, Lugar = origen, Hasta = hasta }
+		c.Modelo:SetAttribute("VuelveHasta", hasta)
+	else
+		c.Vuelta = nil
+		c.Modelo:SetAttribute("VuelveHasta", 0)
+	end
 	Avisos.Efecto("Impulso", { Personaje = c.Modelo, Desde = origen, Hasta = final })
 	if not c.Jugador and (final - origen).Magnitude > 0.1 then
 		c.Raiz.CFrame = Esfera.Marco(final, origen - final)
@@ -130,34 +144,42 @@ function Pieza.Impulso(c: Combatiente, poder: Poderes.Poder, objetivo: Vector3, 
 	end
 end
 
--- Aliados que pelean solos por un tiempo.
+-- Aliados que pelean un rato a su lado. "Quienes" son enemigos de alguna tierra, con sus propios
+-- ataques; sin eso, son muñecos del color del poder.
 function Pieza.Invocacion(c: Combatiente, poder: Poderes.Poder)
-	for i = 1, poder.Cantidad do
-		local lado = if i % 2 == 1 then -1 else 1
-		local lugar = c.Raiz.CFrame * CFrame.new(lado * 5, 0.5, 1)
+	local quienes: { string } = poder.Quienes or {}
+	for i = 1, if poder.Quienes then #quienes else poder.Cantidad do
+		local miembro = if poder.Quienes then Enemigos[quienes[i]] else nil
+		local diseno: Personajes.Diseno = if miembro
+			then miembro.Diseno
+			else {
+				Nombre = poder.Nombre,
+				Color = poder.Color,
+				Vida = poder.Vida,
+				Velocidad = 22,
+				Equipo = c.Equipo,
+			}
+		local lado = if i == 3 then 0 elseif i % 2 == 1 then -1 else 1
+		local lugar = c.Raiz.CFrame * CFrame.new(lado * 5, 0.5, if i == 3 then 5 else 1)
 		local suelo = Zonas.Suelo(lugar.Position, 10)
 		if suelo then
-			lugar = Esfera.Marco(suelo + Esfera.Arriba(suelo) * 3.5, lugar.LookVector)
+			local alto = Personajes.Altura(diseno) + 0.5
+			lugar = Esfera.Marco(suelo + Esfera.Arriba(suelo) * alto, lugar.LookVector)
 		end
-		local aliado = Personajes.Crear({
-			Nombre = poder.Nombre,
-			Color = poder.Color,
-			Vida = poder.Vida,
-			Velocidad = 22,
-			Equipo = c.Modelo:GetAttribute("Equipo"),
-			Dueno = c,
-			Fuerza = poder.Fuerza,
-		}, lugar)
+		local aliado = Personajes.Crear(diseno, lugar)
 		if aliado then
+			aliado.Dueno, aliado.Fuerza = c, poder.Fuerza
+			aliado.Humanoide.MaxHealth, aliado.Humanoide.Health = poder.Vida, poder.Vida
+			Combatiente.CambiarEquipo(aliado, c.Equipo)
 			Avisos.Efecto("Aparicion", { Posicion = lugar.Position })
-			IA.Pelear(aliado, {
-				Radio = 45,
-				Descanso = 0.8,
-				Bloquea = 0,
-				Centro = function()
-					return c.Raiz.Position
-				end,
-			})
+			local forma: IA.Comportamiento = if miembro
+				then table.clone(miembro.Forma :: IA.Comportamiento)
+				else { Descanso = 0.8, Bloquea = 0 }
+			forma.Radio, forma.Correa = 45, nil
+			forma.Centro = function()
+				return c.Raiz.Position
+			end
+			IA.Pelear(aliado, forma)
 			task.spawn(function()
 				local fin = os.clock() + poder.Duracion
 				while os.clock() < fin and Combatiente.Vivo(aliado) and Combatiente.Vivo(c) do
@@ -170,28 +192,63 @@ function Pieza.Invocacion(c: Combatiente, poder: Poderes.Poder)
 	end
 end
 
+-- Armar el primer muñeco tarda: que ya esté cuando alguien lo invoque.
+task.spawn(Personajes.Altura, { Color = Poderes.GuardiaDeHueso.Color } :: any)
+
+-- Aguanta golpes sin que lo muevan, hasta que se le acabe o se la rompan.
+function Pieza.Coraza(c: Combatiente, poder: Poderes.Poder)
+	c.Aguante, c.Resiste = poder.Aguante, poder.Aguante
+	c.Modelo:SetAttribute("Firme", true)
+	Avisos.Efecto("Coraza", { Personaje = c.Modelo, Color = poder.Color, Segundos = poder.Duracion })
+	task.delay(poder.Duracion, c.Modelo.SetAttribute, c.Modelo, "Firme", false)
+end
+
+-- Las de los enemigos, desde donde el jugador vio que estaba.
+local function comoEllos(c: Combatiente, poder: Poderes.Poder, objetivo: Vector3, vista: Ataque.Vista)
+	local desde, hasta = vista.Desde, objetivo
+	local lejos = hasta - desde
+	if poder.Alcance > 0 and lejos.Magnitude > poder.Alcance then
+		hasta = desde + lejos.Unit * poder.Alcance
+	end
+	local arriba = Esfera.Arriba(desde)
+	local hacia = Esfera.Plano(lejos, arriba)
+	Formas[poder.Pieza](c, poder, {
+		Desde = desde,
+		Hacia = if hacia.Magnitude > 0.5 then hacia.Unit else Esfera.Frente(c.Raiz.CFrame, arriba),
+		Hasta = hasta,
+	})
+end
+
 local Piezas = {}
 
 function Piezas.Lanzar(c: Combatiente, id: string, objetivo: Vector3, momento: number)
 	local poder = Poderes[id]
+	local vuelta = c.Vuelta
+	local regresa = vuelta ~= nil and vuelta.Poder == poder and momento < vuelta.Hasta
 	if
 		not poder
+		or (c.Jugador and Perfiles.De(c.Jugador).Barra[poder.Orden] ~= id)
 		or not Estado.Libre(c.Modelo)
 		or c.Modelo:GetAttribute("Bloqueando")
 		or Estado.Activo(c.Modelo, "OcupadoHasta")
-		or Estado.Activo(c.Modelo, "Listo_" .. id)
+		or (Estado.Activo(c.Modelo, "Listo_" .. id) and not regresa)
 	then
 		return
 	end
-	local desatado = Estado.Activo(c.Modelo, "DesatadoHasta")
-	local espera = poder.Enfriamiento * (if desatado then Ajustes.Furia.Enfriamiento else 1)
-	c.Modelo:SetAttribute("Listo_" .. id, momento + espera)
+	if vuelta and regresa then
+		objetivo = vuelta.Lugar
+	else
+		c.Vuelta = nil
+		local desatado = Estado.Activo(c.Modelo, "DesatadoHasta")
+		local espera = poder.Enfriamiento * (if desatado then Ajustes.Furia.Enfriamiento else 1)
+		c.Modelo:SetAttribute("Listo_" .. id, momento + espera)
+	end
 	c.Modelo:SetAttribute("OcupadoHasta", momento + poder.Preparacion + poder.Recuperacion)
 	Combatiente.Exponer(c)
 	Avisos.Efecto("Carga", { Personaje = c.Modelo, Poder = id })
 
 	Ataque.Preparar(c, momento + poder.Preparacion, function(vista)
-		Pieza[poder.Pieza](c, poder, objetivo, vista)
+		(Pieza[poder.Pieza] or comoEllos)(c, poder, objetivo, vista)
 	end)
 end
 
@@ -204,7 +261,9 @@ function Piezas.Desatar(c: Combatiente, centro: Vector3)
 	c.Modelo:SetAttribute("Bloqueando", false)
 	Combatiente.Poner(c, "DesatadoHasta", furia.Duracion)
 	Combatiente.Poner(c, "IntocableHasta", 1)
+	c.Humanoide.Health = math.min(c.Humanoide.Health + furia.Cura, c.Humanoide.MaxHealth)
 	Avisos.Efecto("Furia", { Personaje = c.Modelo, Duracion = furia.Duracion })
+	Rompible.Golpear(centro, furia.Radio * 0.7, centro)
 	for _, enemigo in Dano.EnLinea(c, Ataque.VistaPropia(c), { centro }, furia.Radio) do
 		local afuera = Esfera.Hacia(centro, enemigo.Raiz.Position)
 		local direccion = if afuera.Magnitude > 0.1 then afuera.Unit else c.Raiz.CFrame.LookVector

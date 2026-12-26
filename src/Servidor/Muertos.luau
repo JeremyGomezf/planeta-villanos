@@ -29,7 +29,11 @@ return {
 			Escala = 1.15,
 			Andar = "Zombi",
 			Golpes = "Hachazo",
-			EnLaMano = { Objeto = "EscudoLuna", Mano = "RightHand", Agarre = CFrame.new() },
+			EnLaMano = {
+				Objeto = "EscudoLuna",
+				Mano = "RightHand",
+				Agarre = CFrame.new(0.5, 0, 0) * CFrame.Angles(0, math.rad(-90), 0),
+			},
 			Vida = 70,
 			Velocidad = 18,
 			Aguante = 18,
@@ -61,6 +65,7 @@ return {
 			},
 		},
 		Suero = 0.15,
+		Arma = "EscudoLuna",
 	},
 
 	-- Trepa, corre a cuatro patas y cae encima desde lejos.

@@ -1,10 +1,13 @@
 -- Las cosas que alguien lleva en la mano, armadas con piezas básicas, y los frascos de suero.
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local ServerStorage = game:GetService("ServerStorage")
 
 local MADERA = Color3.fromRGB(74, 48, 32)
 local METAL = Color3.fromRGB(150, 146, 138)
 local LATON = Color3.fromRGB(168, 134, 72)
 local LADRILLO = Color3.fromRGB(142, 74, 56)
+local CUERO = Color3.fromRGB(46, 30, 22)
+local DE_METAL = Enum.Material.Metal
 
 type Pieza = {
 	Tamano: Vector3,
@@ -18,10 +21,10 @@ type Pieza = {
 local OBJETOS: { [string]: { Pieza } } = {
 	Maletin = {
 		{ Tamano = Vector3.new(0.5, 1.2, 1.7), Color = MADERA },
-		{ Tamano = Vector3.new(0.54, 0.08, 1.74), Lugar = CFrame.new(0, 0.15, 0), Color = Color3.fromRGB(46, 30, 22) },
-		{ Tamano = Vector3.new(0.14, 0.14, 0.6), Lugar = CFrame.new(0, 0.72, 0), Color = Color3.fromRGB(46, 30, 22) },
-		{ Tamano = Vector3.new(0.6, 0.18, 0.14), Lugar = CFrame.new(0, 0.2, 0.5), Color = LATON, Material = Enum.Material.Metal },
-		{ Tamano = Vector3.new(0.6, 0.18, 0.14), Lugar = CFrame.new(0, 0.2, -0.5), Color = LATON, Material = Enum.Material.Metal },
+		{ Tamano = Vector3.new(0.54, 0.08, 1.74), Lugar = CFrame.new(0, 0.15, 0), Color = CUERO },
+		{ Tamano = Vector3.new(0.14, 0.14, 0.6), Lugar = CFrame.new(0, 0.72, 0), Color = CUERO },
+		{ Tamano = Vector3.new(0.6, 0.18, 0.14), Lugar = CFrame.new(0, 0.2, 0.5), Color = LATON, Material = DE_METAL },
+		{ Tamano = Vector3.new(0.6, 0.18, 0.14), Lugar = CFrame.new(0, 0.2, -0.5), Color = LATON, Material = DE_METAL },
 	},
 	Ladrillo = {
 		{ Tamano = Vector3.new(0.6, 0.55, 1.2), Color = LADRILLO, Material = Enum.Material.Brick },
@@ -35,7 +38,7 @@ for i = 1, 12 do
 		Tamano = Vector3.new(0.28, 0.28, 0.75),
 		Lugar = CFrame.Angles(math.rad(30 * i), 0, 0) * CFrame.new(0, 1.25, 0),
 		Color = METAL,
-		Material = Enum.Material.Metal,
+		Material = DE_METAL,
 	})
 end
 for i = -2, 2 do
@@ -46,7 +49,7 @@ for i = -2, 2 do
 			Tamano = tamano,
 			Lugar = cuelga * lugar,
 			Color = color,
-			Material = Enum.Material.Metal,
+			Material = DE_METAL,
 			Forma = forma,
 		})
 	end
@@ -60,6 +63,7 @@ OBJETOS.Manojo = manojo
 local Objetos = {}
 
 Objetos.PARADO = CFrame.Angles(0, 0, math.rad(90)) -- los cilindros de Roblox vienen acostados
+Objetos.PUNTA_ABAJO = CFrame.Angles(math.rad(-43), 0, 0) -- la malla de la aguja viene inclinada
 
 local function crear(pieza: Pieza): Part
 	local parte = Instance.new("Part")
@@ -92,10 +96,15 @@ local function unir(piezas: { Pieza }): Part
 end
 
 -- Se lo pone en la mano, que mira hacia abajo con el brazo suelto. Las criaturas son una
--- sola malla: su mano es un hueso. Lo que no está arriba es una malla de ServerStorage.Objetos.
-function Objetos.EnLaMano(modelo: Model, nombre: string, mano: string, agarre: CFrame)
+-- sola malla: su mano es un hueso. Lo que no está arriba es una malla de ServerStorage.Objetos;
+-- "talla" la agranda para quien sea más grande.
+function Objetos.EnLaMano(modelo: Model, nombre: string, mano: string, agarre: CFrame, talla: number?)
 	local objeto = if OBJETOS[nombre] then unir(OBJETOS[nombre]) else ServerStorage.Objetos[nombre]:Clone()
 	objeto.Name = nombre
+	if talla then
+		objeto.Size *= talla
+		agarre = agarre.Rotation + agarre.Position * talla
+	end
 	local lugar = modelo:FindFirstChild(mano, true)
 	if lugar and lugar:IsA("Bone") then
 		local agarrado = Instance.new("Attachment")
@@ -111,6 +120,31 @@ function Objetos.EnLaMano(modelo: Model, nombre: string, mano: string, agarre: C
 		union.Parent = objeto
 	end
 	objeto.Parent = modelo
+end
+
+-- Una malla de ServerStorage.Objetos para llevarla en la mano o dejarla en el suelo.
+function Objetos.Suelto(nombre: string): BasePart
+	local objeto = ServerStorage.Objetos[nombre]:Clone() :: BasePart
+	objeto.Anchored = false
+	objeto.CanCollide = false
+	objeto.CanQuery = false
+	objeto.CanTouch = false
+	objeto.Massless = true
+	return objeto
+end
+
+-- La piedra de un poder. El color se lo pone quien la use.
+function Objetos.Piedra(): BasePart
+	local piedra = ReplicatedStorage:WaitForChild("Mallas").Roca:Clone() :: MeshPart
+	piedra.Size *= 0.9 / math.max(piedra.Size.X, piedra.Size.Y, piedra.Size.Z)
+	piedra.TextureID = ""
+	piedra.Material = Enum.Material.Slate
+	piedra.Anchored = false
+	piedra.CanCollide = false
+	piedra.CanQuery = false
+	piedra.CanTouch = false
+	piedra.Massless = true
+	return piedra
 end
 
 -- Un frasco de laboratorio con el líquido de ese color. La tapa queda hacia su +X.
@@ -133,7 +167,7 @@ function Objetos.Frasco(color: Color3, escala: number?): Part
 			Tamano = Vector3.new(0.24, 0.42, 0.42),
 			Lugar = CFrame.new(0.62, 0, 0),
 			Color = METAL,
-			Material = Enum.Material.Metal,
+			Material = DE_METAL,
 			Forma = Enum.PartType.Cylinder,
 		},
 	}

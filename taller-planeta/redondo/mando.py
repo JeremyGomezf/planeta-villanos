@@ -1,4 +1,5 @@
-"""El mando simulado de Studio: caminar, girar la cámara, fijar con R3 y bloquear con L2. La primera pulsación solo cambia a modo mando."""
+"""El mando simulado de Studio: caminar, girar la cámara, fijar con R3, bloquear con L2 y recorrer la barra con L1. La primera pulsación solo cambia a modo mando.
+Al mando simulado no se le puede pulsar la cruceta ni ABXY con el teclado: los poderes, la furia y el golpe se disparan desde su acción."""
 import sys; sys.path.insert(0,"redondo"); from ayuda import *
 t=time.time(); r,g=juega(); F=[]
 def mando(si): x=g.red.rpc("tools/call",{"name":"open_plugin","arguments":{"plugin_id":"ControlsEmulator","item_id":"Toggle","plugin_type":"Feature","data_model":"Standalone","open":si,"studio_id":g.id}},30); time.sleep(1); return str(x)[:60]
@@ -15,5 +16,13 @@ try:
         g.teclas(('d',k),('w',300),('u',k)); time.sleep(.15); print(n,g.cl(CAM))
     junto(g,"Vecino",11); time.sleep(.5); g.teclas(('p','H')); time.sleep(.6); print("R3:",g.cl(REG),g.cl(CAM)); g.teclas(('d','D'),('w',700)); print("de lado:",g.cl(VEL),g.cl(REG)); foto(g,"md_0"); F.append(("md_0","fijado con mando")); g.teclas(('u','D')); time.sleep(.2)
     g.teclas(('d','E'),('w',400)); print("L2:",g.cl(REG)); foto(g,"md_1"); F.append(("md_1","guardia con L2")); g.teclas(('u','E')); time.sleep(.3); print("suelta L2:",g.cl(REG)); g.teclas(('p','H')); time.sleep(.3); print("R3 otra vez:",g.cl(REG))
+    TOCA=lambda n: g.cl(f'local a=game.ReplicatedStorage.Combate["{n}"] local o={{}} for _,b in a:GetChildren() do if b.KeyCode.Name:find("Button") or b.KeyCode.Name:find("DPad") then o[#o+1]=b.KeyCode.Name end end a:Fire(true) task.wait(.1) a:Fire(false) return table.concat(o,",")').strip()
+    LISTOS=YO+'local o={} for k,v in c:GetAttributes() do if k:sub(1,6)=="Listo_" and v>workspace:GetServerTimeNow() then o[#o+1]=string.format("%s %.0f s",k:sub(7),v-workspace:GetServerTimeNow()) end end table.sort(o) local t=c:FindFirstChildOfClass("Tool") return table.concat(o,", ")..string.format("; desatado %.0f s; en la mano %s; vecino %.0f",math.max(0,(c:GetAttribute("DesatadoHasta") or 0)-workspace:GetServerTimeNow()),t and t.Name or "nada",workspace.Vecino.Humanoid.Health)'
+    g.sv('local m=workspace.Vecino m.Humanoid.MaxHealth=5000 m.Humanoid.Health=5000 return ""')
+    for n in ("Poder1","Poder2","Poder3","Poder4","Golpe"): junto(g,"Vecino",6); time.sleep(.5); print(n,TOCA(n),end=" -> "); time.sleep(1.6); print(g.sv(LISTOS))
+    g.sv(YO+'c:SetAttribute("Furia",100) return ""'); time.sleep(.3); print("Furia",TOCA("Furia"),end=" -> "); time.sleep(.8); print(g.sv(LISTOS))
+    en_servidor(g,'local S=game.ServerScriptService.Servidor local J=game.Players:GetPlayers()[1] require(S.Herramientas).DarArma(J,"Hacha") require(S.Frascos).Dar(J,"Fuerza")'); time.sleep(1.2)
+    for _ in range(8): g.teclas(('p','R')); time.sleep(.45); print("  L1:",g.sv(YO+'local t=c:FindFirstChildOfClass("Tool") return t and t.Name or "nada"'),end="")
+    print()
 finally: mando(False)
 time.sleep(.4); g.teclas(('d','W'),('w',400)); print("de vuelta al teclado:",g.cl(VEL)); g.teclas(('u','W')); print(avisos(g)); r.cerrar(); print(round(time.time()-t,1)); mosaico("mando",2,F)

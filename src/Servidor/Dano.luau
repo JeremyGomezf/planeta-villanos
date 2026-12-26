@@ -4,6 +4,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Compartido = ReplicatedStorage:WaitForChild("Compartido")
 local Ajustes = require(Compartido:WaitForChild("Ajustes"))
+local Armas = require(Compartido:WaitForChild("Armas"))
 local Esfera = require(Compartido:WaitForChild("Esfera"))
 local Estado = require(Compartido:WaitForChild("Estado"))
 local Zonas = require(Compartido:WaitForChild("Zonas"))
@@ -82,20 +83,23 @@ function Dano.Quebrar(c: Combatiente, segundos: number)
 	Combatiente.Poner(c, "AturdidoHasta", segundos)
 	c.Resiste = c.Aguante
 	Avisos.Efecto("Quebrado", { Personaje = c.Modelo, Segundos = segundos })
-	if not c.Gigante then
+	if c.Modelo:GetAttribute("Firme") and not c.Gigante then
 		c.Modelo:SetAttribute("Firme", false)
 		task.delay(segundos, c.Modelo.SetAttribute, c.Modelo, "Firme", true)
 	end
 end
 
--- Los grandes no se inmutan con cada golpe: van gastando aguante. Dice si este lo aguantó.
+-- Los grandes no se inmutan con cada golpe: van gastando aguante. Dice si este lo aguantó. A un
+-- jugador con coraza solo se le cae.
 local function aguanta(c: Combatiente, dano: number): boolean
 	if not c.Modelo:GetAttribute("Firme") then
 		return false
 	end
 	if not Estado.Activo(c.Modelo, "AturdidoHasta") then
 		c.Resiste -= dano
-		if c.Resiste <= 0 then
+		if c.Resiste <= 0 and c.Jugador then
+			c.Modelo:SetAttribute("Firme", false)
+		elseif c.Resiste <= 0 then
 			Dano.Quebrar(c, c.Quiebre)
 		end
 	end
@@ -105,6 +109,7 @@ end
 function Dano.Golpear(atacante: Combatiente, objetivo: Combatiente, ataque: Golpe): "Dado" | "Bloqueado" | "Nada"
 	if
 		not Combatiente.Vivo(objetivo)
+		or not Combatiente.SonRivales(atacante, objetivo)
 		or Estado.Activo(objetivo.Modelo, "IntocableHasta")
 		or (objetivo.Derribado and not ataque.PegaEnSuelo)
 	then
@@ -113,7 +118,8 @@ function Dano.Golpear(atacante: Combatiente, objetivo: Combatiente, ataque: Golp
 
 	local bloqueando = objetivo.Modelo:GetAttribute("Bloqueando")
 	if bloqueando and cubreLaGuardia(objetivo, ataque.Origen) then
-		if not ataque.RompeGuardia then
+		local arma = Armas.De(objetivo.Modelo)
+		if not ataque.RompeGuardia or (arma and arma.Aguanta) then
 			Avisos.Efecto("Bloqueado", { Objetivo = objetivo.Modelo, Origen = ataque.Origen })
 			return "Bloqueado"
 		end
@@ -135,6 +141,8 @@ function Dano.Golpear(atacante: Combatiente, objetivo: Combatiente, ataque: Golp
 	local hecho = vidaAntes - objetivo.Humanoide.Health
 	Combatiente.SumarFuria(culpable, hecho * Ajustes.Furia.PorDano)
 	Combatiente.SumarFuria(objetivo, hecho * Ajustes.Furia.PorRecibir)
+	Combatiente.SumarEscape(culpable, hecho * Ajustes.Escape.PorDano)
+	Combatiente.SumarEscape(objetivo, hecho * Ajustes.Escape.PorRecibir)
 
 	if not aguanta(objetivo, hecho) then
 		if ataque.Derribo then
