@@ -46,6 +46,7 @@ py -3.14 planeta/compone.py todo      # relieve y reparto de modelos
 py -3.14 planeta/voxel.py             # terreno plano
 py -3.14 redondo/celdas.py            # lo pasa a la esfera, en 16 paquetes, en redondo/paq
 py -3.14 redondo/aplica.py todo       # lo sube, asienta los modelos y pone el código
+py -3.14 redondo/cumbre.py            # la cima de El Núcleo, que se rehace cada vez que se sube el suelo
 py -3.14 guarda.py                    # guarda, sin publicar
 ```
 
@@ -115,7 +116,7 @@ Las fotos quedan en `redondo/fotos`.
 | `redondo/teclado.py`, `mando.py` | Caminar, cámara y botones con cada uno |
 | `redondo/celular.py iphone_16` | Lo mismo en un aparato táctil simulado; sin nada más, un celular Samsung |
 | `redondo/sube_cima.py` | Subir a pie a la cima de El Núcleo |
-| `redondo/carga.py` | Que nadie atraviese el planeta si el suelo tarda en cargar |
+| `redondo/sin_suelo.py` | Que nadie atraviese el planeta si el suelo tarda en cargar |
 | `redondo/aguante.py minutos=9` | Una partida larga: que la memoria, las piezas del mundo y los cuadros por segundo no se vayan |
 | `redondo/rinde.py "Ciudad Doble"` | Cuadros por segundo |
 | `redondo/quiebra.py`, `redondo/rompe.py Pino1` | Lo que se rompe del mapa, a golpes de verdad, y cómo se ve y vuelve |
